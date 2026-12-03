@@ -8,13 +8,20 @@
 /* ==================================================
    1. CSS VARIABLES
    ================================================== */
-
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
 :root {
     /* TODO: Create variables for the five colors */
-
+    primary-color: #6F8F72; 
+    secondary-color: #D79AA5;
+    --accent1: #D9B26F;
+    --accent2: #FAF6EF;
+    --accent3: #3F4A40;
     /* TODO: Create variables for heading and body fonts */
-
+    -heading-font: Georgia, serif;
+    --body-font: "Lato", sans-serif;
     /* TODO: Create variables for common spacing */
+     --spacing: 1rem;
+    --border-radius: 12px;
 
     /* TODO: Create variable for border radius */
 }
