@@ -34,48 +34,58 @@
 
 * {
     /* TODO: Box sizing */
-
+box-sizing: border-box;
     /* TODO: Reset margin and padding if needed */
 }
 
 body {
     /* TODO: Background color */
-
+background-color: var(--accent2);
     /* TODO: Text color */
+    color: var(--accent3);
 
     /* TODO: Font family */
+    font-family: var(--body-font);
 
     /* TODO: Font size */
+    font-size: 1rem;
 
     /* TODO: Line height */
+    line-height: 1.6;
 
     /* TODO: Margin */
+    margin: 0;
 }
 
 main {
     /* TODO: Maximum width */
-
+    max-width: 1200px;
     /* TODO: Center the main content */
-
+    margin: 0 auto;
     /* TODO: Padding */
+    padding: var(--spacing);
 }
 
 section {
     /* TODO: Space between sections */
+    margin-bottom: 2rem;
 
     /* TODO: Internal spacing */
 }
 
 img {
     /* TODO: Responsive image width */
-
+    max-width: 100%;
     /* TODO: Image height behavior */
+    height: auto;
 }
 
 a {
     /* TODO: Link color */
+    color: var(--accent3);
 
     /* TODO: Text decoration */
+    text-decoration: none;
 }
 
 
