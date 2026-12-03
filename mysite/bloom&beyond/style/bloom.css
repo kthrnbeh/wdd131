@@ -300,28 +300,32 @@ button:disabled {
 
 .category-card {
     /* TODO: Background color */
+    background-color: var(--accent2);
+    border: 1px solid var(--accent3);
+    border-radius: var(--border-radius);
+    padding:1.5rem;
+    text-align: center;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s ;
 
-    /* TODO: Border radius */
-
-    /* TODO: Padding */
-
-    /* TODO: Text alignment */
-
-    /* TODO: Box shadow */
 }
 
 .category-card img {
     /* TODO: Image width */
+    width:60px;
 
     /* TODO: Image height */
+    height: 60px;
 
     /* TODO: Object fit */
-
+    object-fit: contain;
     /* TODO: Border radius */
 }
 
 .category-card:hover {
     /* TODO: Hover effect */
+    background-color: #E5EDE3;
+    transform: translateY(-4px);
 }
 
 
@@ -712,6 +716,8 @@ footer a:hover {
 
     header {
         /* TODO: Adjust header layout */
+    h1,h2,h3{
+        font-size: 1.5rem;
     }
 
     nav {
@@ -720,6 +726,8 @@ footer a:hover {
 
     .category-grid {
         /* TODO: Reduce number of columns */
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .featured-grid,
@@ -744,18 +752,25 @@ footer a:hover {
 
     header {
         /* TODO: Mobile header layout */
+        flex-direction: column;
+        justify-content: space-between;
     }
 
     nav {
         /* TODO: Mobile navigation layout */
+        flex-direction: row;
+        gap:1rem;
+
     }
 
     main {
         /* TODO: Adjust mobile padding */
+        padding: 1.5rem;
     }
 
     h1 {
         /* TODO: Reduce heading size */
+        font-size: 2rem;
     }
 
     h2 {
@@ -768,6 +783,9 @@ footer a:hover {
 
     .category-grid {
         /* TODO: Mobile category columns */
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: var(--spacing);
     }
 
     .featured-grid,
