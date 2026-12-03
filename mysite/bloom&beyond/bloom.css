@@ -1,0 +1,771 @@
+
+/* ==================================================
+   BLOOM & BEYOND
+   Shared stylesheet for all five pages
+   ================================================== */
+
+
+/* ==================================================
+   1. CSS VARIABLES
+   ================================================== */
+
+:root {
+    /* TODO: Create variables for the five colors */
+
+    /* TODO: Create variables for heading and body fonts */
+
+    /* TODO: Create variables for common spacing */
+
+    /* TODO: Create variable for border radius */
+}
+
+
+/* ==================================================
+   2. GLOBAL STYLING
+   Applies to every page
+   ================================================== */
+
+* {
+    /* TODO: Box sizing */
+
+    /* TODO: Reset margin and padding if needed */
+}
+
+body {
+    /* TODO: Background color */
+
+    /* TODO: Text color */
+
+    /* TODO: Font family */
+
+    /* TODO: Font size */
+
+    /* TODO: Line height */
+
+    /* TODO: Margin */
+}
+
+main {
+    /* TODO: Maximum width */
+
+    /* TODO: Center the main content */
+
+    /* TODO: Padding */
+}
+
+section {
+    /* TODO: Space between sections */
+
+    /* TODO: Internal spacing */
+}
+
+img {
+    /* TODO: Responsive image width */
+
+    /* TODO: Image height behavior */
+}
+
+a {
+    /* TODO: Link color */
+
+    /* TODO: Text decoration */
+}
+
+
+/* ==================================================
+   3. TYPOGRAPHY
+   ================================================== */
+
+h1 {
+    /* TODO: Main heading font */
+
+    /* TODO: Font size */
+
+    /* TODO: Text color */
+
+    /* TODO: Alignment */
+}
+
+h2 {
+    /* TODO: Section heading styling */
+}
+
+h3 {
+    /* TODO: Card and smaller heading styling */
+}
+
+p {
+    /* TODO: Paragraph spacing */
+
+    /* TODO: Line height */
+}
+
+
+/* ==================================================
+   4. SHARED HEADER
+   All five pages
+   ================================================== */
+
+header {
+    /* TODO: Background color */
+
+    /* TODO: Display type */
+
+    /* TODO: Align logo and navigation */
+
+    /* TODO: Space between elements */
+
+    /* TODO: Padding */
+}
+
+header img {
+    /* TODO: Logo width */
+
+    /* TODO: Logo height */
+}
+
+
+/* ==================================================
+   5. SHARED NAVIGATION
+   ================================================== */
+
+nav {
+    /* TODO: Display type */
+
+    /* TODO: Direction */
+
+    /* TODO: Gap */
+
+    /* TODO: Alignment */
+}
+
+nav a {
+    /* TODO: Link color */
+
+    /* TODO: Font size */
+
+    /* TODO: Padding */
+
+    /* TODO: Text decoration */
+}
+
+nav a:hover {
+    /* TODO: Hover background or text color */
+}
+
+nav a[aria-current="page"] {
+    /* TODO: Highlight the current page */
+}
+
+
+/* ==================================================
+   6. SHARED BUTTONS
+   ================================================== */
+
+button {
+    /* TODO: Background color */
+
+    /* TODO: Text color */
+
+    /* TODO: Font family */
+
+    /* TODO: Padding */
+
+    /* TODO: Border */
+
+    /* TODO: Border radius */
+
+    /* TODO: Cursor */
+}
+
+button:hover {
+    /* TODO: Hover color */
+
+    /* TODO: Transition or visual effect */
+}
+
+button:focus-visible {
+    /* TODO: Visible keyboard focus indicator */
+}
+
+button:disabled {
+    /* TODO: Disabled button appearance */
+}
+
+.primary-button {
+    /* TODO: Main action button styling */
+}
+
+.secondary-button {
+    /* TODO: Secondary action button styling */
+}
+
+.favorite-button {
+    /* TODO: Favorite button styling */
+}
+
+.compare-button {
+    /* TODO: Compare button styling */
+}
+
+
+/* ==================================================
+   7. SHARED INTRODUCTION SECTIONS
+   ================================================== */
+
+#hero,
+#garden-intro,
+#crafting-intro,
+#faith-intro,
+#family-intro {
+    /* TODO: Shared background */
+
+    /* TODO: Text alignment */
+
+    /* TODO: Padding */
+
+    /* TODO: Border radius */
+
+    /* TODO: Layout */
+}
+
+
+/* ==================================================
+   8. SHARED SEARCH SECTION
+   ================================================== */
+
+#search {
+    /* TODO: Search section background */
+
+    /* TODO: Layout */
+
+    /* TODO: Alignment */
+
+    /* TODO: Padding */
+}
+
+#search input {
+    /* TODO: Input width */
+
+    /* TODO: Padding */
+
+    /* TODO: Border */
+
+    /* TODO: Border radius */
+
+    /* TODO: Font size */
+}
+
+#search button {
+    /* TODO: Search-specific button styling */
+}
+
+
+/* ==================================================
+   9. SHARED CATEGORY GRID
+   ================================================== */
+
+.category-grid {
+    /* TODO: CSS Grid */
+
+    /* TODO: Number of columns */
+
+    /* TODO: Gap between cards */
+}
+
+.category-card {
+    /* TODO: Background color */
+
+    /* TODO: Border radius */
+
+    /* TODO: Padding */
+
+    /* TODO: Text alignment */
+
+    /* TODO: Box shadow */
+}
+
+.category-card img {
+    /* TODO: Image width */
+
+    /* TODO: Image height */
+
+    /* TODO: Object fit */
+
+    /* TODO: Border radius */
+}
+
+.category-card:hover {
+    /* TODO: Hover effect */
+}
+
+
+/* ==================================================
+   10. SHARED FILTER SECTION
+   ================================================== */
+
+#filters {
+    /* TODO: Background color */
+
+    /* TODO: Padding */
+
+    /* TODO: Border radius */
+}
+
+#filter-form {
+    /* TODO: Grid or flexbox layout */
+
+    /* TODO: Gap */
+
+    /* TODO: Number of columns */
+}
+
+#filter-form label {
+    /* TODO: Label styling */
+
+    /* TODO: Label spacing */
+}
+
+#filter-form select {
+    /* TODO: Dropdown width */
+
+    /* TODO: Padding */
+
+    /* TODO: Background color */
+
+    /* TODO: Border */
+
+    /* TODO: Font size */
+}
+
+#filter-form button {
+    /* TODO: Filter button placement */
+}
+
+
+/* ==================================================
+   11. SHARED SURPRISE ME SECTION
+   ================================================== */
+
+#surprise {
+    /* TODO: Background color */
+
+    /* TODO: Text alignment */
+
+    /* TODO: Padding */
+
+    /* TODO: Border radius */
+}
+
+#surprise button {
+    /* TODO: Unique Surprise Me button appearance */
+}
+
+#surprise-result {
+    /* TODO: Result card appearance */
+
+    /* TODO: Spacing */
+}
+
+
+/* ==================================================
+   12. SHARED ACTIVITY GRIDS
+   ================================================== */
+
+.featured-grid,
+#activity-grid,
+#crafting-grid,
+#faith-grid,
+#family-grid {
+    /* TODO: CSS Grid */
+
+    /* TODO: Responsive columns */
+
+    /* TODO: Gap between cards */
+
+    /* TODO: Alignment */
+}
+
+
+/* ==================================================
+   13. SHARED ACTIVITY CARDS
+   JavaScript will generate these cards
+   ================================================== */
+
+.activity-card {
+    /* TODO: Background color */
+
+    /* TODO: Border */
+
+    /* TODO: Border radius */
+
+    /* TODO: Padding */
+
+    /* TODO: Box shadow */
+
+    /* TODO: Internal layout */
+}
+
+.activity-card img {
+    /* TODO: Image size */
+
+    /* TODO: Object fit */
+
+    /* TODO: Border radius */
+}
+
+.activity-card h3 {
+    /* TODO: Activity title styling */
+}
+
+.activity-card p {
+    /* TODO: Activity description styling */
+}
+
+.activity-details {
+    /* TODO: Time, difficulty, cost, and other details */
+}
+
+.card-buttons {
+    /* TODO: Arrange buttons inside each card */
+
+    /* TODO: Gap between buttons */
+}
+
+.activity-card:hover {
+    /* TODO: Card hover effect */
+}
+
+
+/* ==================================================
+   14. SHARED COMPARISON SECTION
+   ================================================== */
+
+#compare {
+    /* TODO: Section background */
+
+    /* TODO: Padding */
+
+    /* TODO: Border radius */
+}
+
+#compare-results {
+    /* TODO: Side-by-side comparison layout */
+
+    /* TODO: Grid columns */
+
+    /* TODO: Gap */
+}
+
+.compare-card {
+    /* TODO: Comparison card styling */
+}
+
+
+/* ==================================================
+   15. SHARED FAVORITES AND RESULTS
+   ================================================== */
+
+.favorite-active {
+    /* TODO: Appearance of selected favorite button */
+}
+
+.compare-active {
+    /* TODO: Appearance of selected compare button */
+}
+
+#empty-results {
+    /* TODO: Message alignment */
+
+    /* TODO: Message color */
+
+    /* TODO: Padding */
+}
+
+.results-count {
+    /* TODO: Results counter styling */
+}
+
+.hidden {
+    /* TODO: Hide elements from the page */
+}
+
+
+/* ==================================================
+   16. HOME PAGE
+   index.html
+   ================================================== */
+
+#hero {
+    /* TODO: Homepage-specific hero layout */
+
+    /* TODO: Hero image or background */
+
+    /* TODO: Welcome content placement */
+}
+
+#categories {
+    /* TODO: Homepage category section layout */
+}
+
+#featured {
+    /* TODO: Featured activity section styling */
+}
+
+
+/* ==================================================
+   17. GARDEN PAGE
+   garden.html
+   ================================================== */
+
+#garden-intro {
+    /* TODO: Garden-specific introductory styling */
+}
+
+#activities {
+    /* TODO: Garden activity section styling */
+}
+
+#activity-grid {
+    /* TODO: Garden-specific grid changes, if needed */
+}
+
+
+/* ==================================================
+   18. CRAFTING PAGE
+   crafting.html
+   ================================================== */
+
+#crafting-intro {
+    /* TODO: Crafting-specific introduction */
+}
+
+#crafting-categories {
+    /* TODO: Crafting category section styling */
+}
+
+#crafting-projects {
+    /* TODO: Crafting project section styling */
+}
+
+#crafting-grid {
+    /* TODO: Crafting-specific grid changes, if needed */
+}
+
+.materials-list {
+    /* TODO: Craft materials list styling */
+}
+
+#inspiration {
+    /* TODO: Shared creative or family inspiration styling */
+}
+
+
+/* ==================================================
+   19. FAITH PAGE
+   faith.html
+   ================================================== */
+
+#faith-intro {
+    /* TODO: Faith-specific introduction */
+}
+
+#faith-categories {
+    /* TODO: Faith category section styling */
+}
+
+#scripture-inspiration {
+    /* TODO: Scripture section background */
+
+    /* TODO: Text alignment */
+
+    /* TODO: Padding */
+
+    /* TODO: Border radius */
+}
+
+#scripture-result {
+    /* TODO: Scripture text styling */
+}
+
+#faith-activities {
+    /* TODO: Faith activities section styling */
+}
+
+#faith-grid {
+    /* TODO: Faith-specific grid changes, if needed */
+}
+
+#reflection {
+    /* TODO: Reflection section styling */
+}
+
+#resources {
+    /* TODO: Faith resource section styling */
+}
+
+#resources a {
+    /* TODO: Resource link styling */
+}
+
+
+/* ==================================================
+   20. FAMILY PAGE
+   family.html
+   ================================================== */
+
+#family-intro {
+    /* TODO: Family-specific introduction */
+}
+
+#family-categories {
+    /* TODO: Family category section styling */
+}
+
+#family-activities {
+    /* TODO: Family activity section styling */
+}
+
+#family-grid {
+    /* TODO: Family-specific grid changes, if needed */
+}
+
+#family-challenge {
+    /* TODO: Challenge section background */
+
+    /* TODO: Text alignment */
+
+    /* TODO: Padding */
+
+    /* TODO: Border radius */
+}
+
+#challenge-result {
+    /* TODO: Challenge text styling */
+}
+
+#conversation {
+    /* TODO: Conversation starter section styling */
+}
+
+#conversation-result {
+    /* TODO: Conversation question styling */
+}
+
+
+/* ==================================================
+   21. SHARED FOOTER
+   All five pages
+   ================================================== */
+
+footer {
+    /* TODO: Background color */
+
+    /* TODO: Text color */
+
+    /* TODO: Text alignment */
+
+    /* TODO: Padding */
+
+    /* TODO: Layout */
+}
+
+footer a {
+    /* TODO: Footer link styling */
+}
+
+footer a:hover {
+    /* TODO: Footer link hover effect */
+}
+
+
+/* ==================================================
+   22. RESPONSIVE DESIGN - TABLETS
+   ================================================== */
+
+@media screen and (max-width: 900px) {
+
+    header {
+        /* TODO: Adjust header layout */
+    }
+
+    nav {
+        /* TODO: Adjust navigation spacing */
+    }
+
+    .category-grid {
+        /* TODO: Reduce number of columns */
+    }
+
+    .featured-grid,
+    #activity-grid,
+    #crafting-grid,
+    #faith-grid,
+    #family-grid {
+        /* TODO: Adjust activity grid columns */
+    }
+
+    #filter-form {
+        /* TODO: Adjust filter layout */
+    }
+}
+
+
+/* ==================================================
+   23. RESPONSIVE DESIGN - MOBILE
+   ================================================== */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        /* TODO: Mobile header layout */
+    }
+
+    nav {
+        /* TODO: Mobile navigation layout */
+    }
+
+    main {
+        /* TODO: Adjust mobile padding */
+    }
+
+    h1 {
+        /* TODO: Reduce heading size */
+    }
+
+    h2 {
+        /* TODO: Reduce section heading size */
+    }
+
+    #search {
+        /* TODO: Mobile search layout */
+    }
+
+    .category-grid {
+        /* TODO: Mobile category columns */
+    }
+
+    .featured-grid,
+    #activity-grid,
+    #crafting-grid,
+    #faith-grid,
+    #family-grid {
+        /* TODO: Mobile activity columns */
+    }
+
+    #filter-form {
+        /* TODO: Stack filter elements */
+    }
+
+    #compare-results {
+        /* TODO: Mobile comparison layout */
+    }
+
+    .card-buttons {
+        /* TODO: Adjust button arrangement */
+    }
+
+    footer {
+        /* TODO: Mobile footer layout */
+    }
+}
