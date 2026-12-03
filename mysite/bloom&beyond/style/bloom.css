@@ -102,6 +102,17 @@ font-family: var(--heading-font);
 color: var(--accent3);
     /* TODO: Alignment */
 }
+h1{
+    font-size: 3.0rem;
+
+}
+h2{
+    font-size: 2rem;
+}
+h3{
+    font-size: 1.5rem;
+}
+
 
 
 
