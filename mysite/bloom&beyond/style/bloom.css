@@ -289,10 +289,13 @@ button:disabled {
 
 .category-grid {
     /* TODO: CSS Grid */
+    display: grid;
 
     /* TODO: Number of columns */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     /* TODO: Gap between cards */
+    gap: var(--spacing);
 }
 
 .category-card {
