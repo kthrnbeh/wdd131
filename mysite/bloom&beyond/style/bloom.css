@@ -93,23 +93,17 @@ a {
    3. TYPOGRAPHY
    ================================================== */
 
-h1 {
+h1,h2,h3 {
     /* TODO: Main heading font */
-
+font-family: var(--heading-font);
     /* TODO: Font size */
 
     /* TODO: Text color */
-
+color: var(--accent3);
     /* TODO: Alignment */
 }
 
-h2 {
-    /* TODO: Section heading styling */
-}
 
-h3 {
-    /* TODO: Card and smaller heading styling */
-}
 
 p {
     /* TODO: Paragraph spacing */
