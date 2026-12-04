@@ -385,24 +385,25 @@ font-size:0.9rem;
    ================================================== */
 
 #surprise {
-    /* TODO: Background color */
-
-    /* TODO: Text alignment */
-
-    /* TODO: Padding */
-
-    /* TODO: Border radius */
+    background-color: var(--accent2);
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+}
+#surprise button{
+    background-color: var(--secondary-color);
+    color: var(--accent3);
+    width: 100%;
+}
+#surprise button:hover{
+    background-color: var(--accent3);
+    color: var(--accent2);
+}
+#suprise result{
+    margin-top: 1rem;
 }
 
-#surprise button {
-    /* TODO: Unique Surprise Me button appearance */
-}
-
-#surprise-result {
-    /* TODO: Result card appearance */
-
-    /* TODO: Spacing */
-}
+    
 
 
 /* ==================================================
