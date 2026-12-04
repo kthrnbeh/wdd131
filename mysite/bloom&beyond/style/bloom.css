@@ -37,6 +37,16 @@
 box-sizing: border-box;
     /* TODO: Reset margin and padding if needed */
 }
+.brand img {
+    width: 230px;
+    height: auto;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
 
 body {
     /* TODO: Background color */
@@ -138,6 +148,7 @@ header {
     justify-content: center;
     gap:1rem;
     padding:1rem 2rem;
+    padding-bottom: 2.5rem;
     border-bottom: 1px solid var(--primary-color);
 }
 
@@ -259,9 +270,19 @@ button:disabled {
 /* ==================================================
    8. SHARED SEARCH SECTION
    ================================================== */
+.site-navigation{
+    margin-left:auto;
+    text-align: center;
+
+}
+.menu-toggle{
+    font-size: 1.25rem;
+    padding:0.9rem 1.5rem
+}
 #search{
     margin:0;
     max-width: 100%;
+    margin-left:1rem;
 }
 #search-form {
     display:flex;
@@ -823,6 +844,12 @@ footer a:hover {
    .featured-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .menu-toggle{
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%)
+    }
+
 }
 
 
@@ -833,10 +860,19 @@ footer a:hover {
 @media screen and (min-width: 900px) {
 
     header{
-        justify-content: space-between;
+        justify-content: flex-start;
+        gap:1rem;
+    }
+    .brand img{
+        width:230px;
+    }
+    .brand{
+        display:flex;
+        align-items:center;
+        gap:0.5rem;
     }
     nav a{
-        font-size: 0.75rem;
+        font-size: 1.2rem;
     }
     main {
         padding: 2rem;
@@ -863,5 +899,18 @@ footer a:hover {
     .featured-grid {
         grid-template-columns: repeat(4, minmax(4, 1fr));
     }
-
+    .site-navigation{
+        margin-left: auto;
+        align-self: flex-end;
+        margin-bottom: 1px;
+        transform:none;
+       
+    }
+    #search{
+        margin-left: auto;
+    }
+    .menu-toggle{
+        display: none;
+        margin-left:auto;
+    }
 }
