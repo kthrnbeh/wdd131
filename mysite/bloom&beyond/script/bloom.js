@@ -19,7 +19,6 @@ import{
 // TODO: Import additional modules if needed
 
 
-
 // ==================================================
 // 2. ACTIVITY DATA
 // Arrays and objects
@@ -29,50 +28,17 @@ import{
 // 3. ADDITIONAL DATA COLLECTIONS
 // ==================================================
 
-const scriptures = [
-
-    // TODO: Create scripture objects
-
-    // Scripture text
-    // Reference
-    // Spiritual topic
-
-];
-
-
-const reflectionPrompts = [
-
-    // TODO: Add spiritual reflection questions
-
-];
-
-
-const familyChallenges = [
-
-    // TODO: Add family challenges
-
-];
-
-
-const conversationStarters = [
-
-    // TODO: Add family conversation questions
-
-];
-
 
 
 // ==================================================
 // 4. COMBINE ACTIVITY COLLECTIONS
 // ==================================================
-
-// TODO: Create a collection containing all activities
-
-// TODO: Research the spread operator (...)
-
-// TODO: Make sure every activity has a unique ID
-
-// TODO: Identify activities to feature on the homepage
+const allActivities =[
+    ...gardenActivities,
+    ...craftingActivities,
+    ...faithActivities,
+    ...familyActivities
+];
 
 
 
