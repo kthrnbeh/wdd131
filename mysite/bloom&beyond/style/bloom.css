@@ -712,7 +712,7 @@ footer a:hover {
    22. RESPONSIVE DESIGN - TABLETS
    ================================================== */
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 699px) {
 
     header {
         /* TODO: Adjust header layout */
@@ -775,6 +775,10 @@ footer a:hover {
 
     h2 {
         /* TODO: Reduce section heading size */
+        font-size: 1.5rem;
+    }
+    h3{
+        font-size: 1.2rem;
     }
 
     #search {
@@ -783,9 +787,7 @@ footer a:hover {
 
     .category-grid {
         /* TODO: Mobile category columns */
-        display: grid;
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-        gap: var(--spacing);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .featured-grid,
@@ -794,10 +796,12 @@ footer a:hover {
     #faith-grid,
     #family-grid {
         /* TODO: Mobile activity columns */
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     #filter-form {
         /* TODO: Stack filter elements */
+        grid-template-columns: repeat(3,minmax(0, 1fr));
     }
 
     #compare-results {
