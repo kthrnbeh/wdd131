@@ -133,8 +133,7 @@ return `
             <a class="activity-button" href="${activity.url}">
             View Activity
             </a>  
-</article>
-;
+</article>`;
 }
 
 
@@ -500,18 +499,20 @@ function viewActivity(activityId) {
 
 function displayFeaturedActivities() {
 
-    // TODO: Select featured activities
+    const featuredGrid = document.querySelector("#featured-grid");
 
-    // TODO: Find the featured-grid container
+    if (!featuredGrid) return;
 
-    // TODO: Generate featured activity cards
+    featuredGrid.innerHTML = allActivities
+        .map(createActivityCard)
+        .join("");
 
 }
 
 
 function initializeHome() {
 
-    // TODO: Display featured activities
+    displayFeaturedActivities();
 
     // TODO: Connect homepage category links
 
@@ -698,15 +699,9 @@ function setupEventListeners() {
 
 function initializePage() {
 
-    // TODO: Detect the current page
-
-    // TODO: Load saved favorites
-
-    // TODO: Select the correct activity collection
-
-    // TODO: Call the correct page initialization function
-
-    // TODO: Set up event listeners
+    if (document.querySelector("#featured-grid")) {
+        initializeHome();
+    }
 
 }
 
@@ -716,6 +711,4 @@ function initializePage() {
 // 26. START THE PROGRAM
 // ==================================================
 
-// TODO: Call initializePage() when the HTML is ready
-
-// TODO: Research DOMContentLoaded
+initializePage();
