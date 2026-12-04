@@ -298,20 +298,18 @@ font-size:0.9rem;
     /* TODO: CSS Grid */
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    /* TODO: Number of columns */
-    
-
-    /* TODO: Gap between cards */
-    gap: var(--spacing);
+    gap:0.75rem;
 }
 
 .category-card {
-    /* TODO: Background color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:0.5rem;
     background-color: var(--accent2);
     border: 1px solid var(--accent3);
     border-radius: var(--border-radius);
-    padding:1.5rem;
+    padding: 0.75rem;
     text-align: center;
     display: block;
     transition: transform 0.2s, box-shadow 0.2s ;
@@ -319,17 +317,19 @@ font-size:0.9rem;
 }
 
 .category-card img {
-    /* TODO: Image width */
-    width:60px;
-
-    /* TODO: Image height */
-    height: 60px;
-
-    /* TODO: Object fit */
+    
+    width: 30px;
+    height: 30px;
     object-fit: contain;
-    /* TODO: Border radius */
+    flex-shrink: 0;
 }
-
+.category-card h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+.category-card p {
+    display: none;
+}
 .category-card:hover {
     /* TODO: Hover effect */
     background-color: #E5EDE3;
