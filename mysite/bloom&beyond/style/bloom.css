@@ -160,17 +160,15 @@ header span{
    5. SHARED NAVIGATION
    ================================================== */
 
-nav {
-    /* TODO: Display type */
-
-    /* TODO: Direction */
-
-    /* TODO: Gap */
-
-    /* TODO: Alignment */
+nav a{
+  color:var(--accent3);
+  font-size:1rem;
+  padding:0.5rem 0.75rem;
+  text-decoration:none;
+  border: radius 6px;
 }
 
-nav a {
+nav a:hover {
     /* TODO: Link color */
 
     /* TODO: Font size */
@@ -180,9 +178,6 @@ nav a {
     /* TODO: Text decoration */
 }
 
-nav a:hover {
-    /* TODO: Hover background or text color */
-}
 
 nav a[aria-current="page"] {
     /* TODO: Highlight the current page */
