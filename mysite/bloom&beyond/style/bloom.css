@@ -169,18 +169,14 @@ nav a{
 }
 
 nav a:hover {
-    /* TODO: Link color */
+ background-color: var(--accent1);
 
-    /* TODO: Font size */
-
-    /* TODO: Padding */
-
-    /* TODO: Text decoration */
 }
 
 
 nav a[aria-current="page"] {
-    /* TODO: Highlight the current page */
+    background-color: var(--secondary-color);
+    color:var(--accent2);
 }
 
 
@@ -188,21 +184,21 @@ nav a[aria-current="page"] {
    6. SHARED BUTTONS
    ================================================== */
 
-button {
+button,.btn {
     /* TODO: Background color */
+    display: inline-block;
+    background-color: var(--primary-color);
+    color:#152419;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-align: center;
 
-    /* TODO: Text color */
 
-    /* TODO: Font family */
-
-    /* TODO: Padding */
-
-    /* TODO: Border */
-
-    /* TODO: Border radius */
-
-    /* TODO: Cursor */
-}
 
 button:hover {
     /* TODO: Hover color */
