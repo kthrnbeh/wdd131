@@ -778,7 +778,15 @@ footer a:hover {
     main {
         padding: 1.5rem;
     }
-
+    h1{
+        font-size: 2.5rem;
+    }
+    h2{
+        font-size: 1.75rem;
+    }
+   .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 
@@ -788,12 +796,36 @@ footer a:hover {
 
 @media screen and (min-width: 900px) {
 
+    header{
+        justify-content: space-between;
+    }
+    nav a{
+        font-size: 0.75rem;
+    }
     main {
         padding: 2rem;
     }
+    h1{
+        font-size: 3rem;
+    }
+    h2{
+        font-size: 1.75rem;
+    }
+    #hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    .home-panels {
-        grid-template-columns: 1.35fr 1fr 1fr;
+    }
+    #hero-content{
+        text-align: left;
+    }
+    .hero-panels{
+        grid-template-columns:
+        minmax(0,1.35fr)
+        minmax(0,1fr)
+        minmax(0,1fr);
+    }
+    .featured-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
 }
