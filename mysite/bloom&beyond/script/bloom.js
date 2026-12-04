@@ -115,7 +115,7 @@ function getPageActivities(page) {
 
 
 
-// Purpose: Turn one activity object into the HTML card shown to visitors.
+// Purpose: Turn one activity object  from an Html card .
 
 function createActivityCard(activity) {
 return `
@@ -153,11 +153,10 @@ function displayActivities() {
 // 10. SEARCH FUNCTIONALITY
 // Purpose: Find activities that match words typed by the visitor.
 // ==================================================
-
-function searchActivities(activities, searchTerm) {
+// search activity titles, categories, and descriptions for matching key words. 
     function searchActivities(activities, searchTerm) {
-        const keyword = searchTerm.trim().tolowerCase();
-    }
+        const keyword = searchTerm.trim().toLowerCase();
+    
     return activities.filter(activity => 
         activity.title.toLowerCase().includes(keyword) ||
         activity.category.toLowerCase().includes(keyword)||
@@ -282,7 +281,7 @@ function selectCategory(category) {
 // 13. RANDOM SELECTION
 // Purpose: Select one random item for features such as Surprise Me.
 // ==================================================
-
+//returns a random item or null if nothing is there 
 function getRandomItem(items) {
 
     if(items.length==0){
@@ -312,10 +311,10 @@ function getRandomItem(items) {
 // 14. SURPRISE ME FUNCTIONALITY
 // Purpose: Choose and display a random activity for the visitor.
 // ==================================================
-
+// selects a random activity from all four categories
 function surpriseMe() {
     const activity =getRandomItem(allActivities);
-    displaySuprise(activity);
+    displaySurprise(activity);
 
     // TODO: Determine which page the visitor is on
 
@@ -333,7 +332,7 @@ function surpriseMe() {
 
 }
 
-
+// displays the randomly selected activity
 function displaySurprise(activity) {
     const result = document.querySelector("#suprise-result");
     if(!result) return;
@@ -509,7 +508,7 @@ function viewActivity(activityId) {
 // 19. HOME PAGE FUNCTIONALITY
 // Purpose: Load homepage-only features such as the featured activity cards.
 // ==================================================
-
+// generates and displayse the activity cards on the homepage
 function displayFeaturedActivities() {
 
     const featuredGrid = document.querySelector("#featured-grid");
@@ -522,15 +521,16 @@ function displayFeaturedActivities() {
         .join("");
 
 }
+//randomly selects and displays a daily bloom message
 function displayDailyBloom(){
     const result= document.querySelector(
         "#daily-bloom-result"
     );
     if (!result) return;
-    result.textContent=getRandom(dailyBlooms);
+    result.textContent=getRandomItem(dailyBlooms);
 }
 
-
+//loads homepage features
 function initializeHome() {
 
     displayFeaturedActivities();
@@ -717,7 +717,7 @@ function setupEventListeners() {
 // 25. INITIALIZE THE WEBSITE
 // Purpose: Start the correct JavaScript features when a page loads.
 // ==================================================
-
+// determines which page to initialize/use
 function initializePage() {
 
     if (document.querySelector("#featured-grid")) {
@@ -732,4 +732,5 @@ function initializePage() {
 // 26. START THE PROGRAM
 // Purpose: Begin the website setup after the JavaScript file loads.
 // ==================================================
+//starts the websites process 
 initializePage();
