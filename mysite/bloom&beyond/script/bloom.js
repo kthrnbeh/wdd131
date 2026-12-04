@@ -39,7 +39,7 @@ const allActivities =[
     ...faithActivities,
     ...familyActivities
 ];
-console.log(allActivities);
+
 
 
 
