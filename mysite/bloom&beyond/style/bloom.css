@@ -270,9 +270,10 @@ button:disabled {
     gap:0.5rem;
 }
 #search-form label {
-  align-self: right;
-   width: 100%;
-   font-size: 1.5rem;
+   
+    align-self: right;
+    width: 100%;
+    font-size: 1.5rem;
 }
 #search input {
     flex:1;
@@ -393,7 +394,7 @@ font-size:0.9rem;
 #surprise button{
     background-color: var(--secondary-color);
     color: var(--accent3);
-    width: 100%;
+   
 }
 #surprise button:hover{
     background-color: var(--accent3);
@@ -538,7 +539,7 @@ margin-top: auto;
    index.html
    ================================================== */
 
-#hero {
+.hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
@@ -582,6 +583,10 @@ margin-top: auto;
 #categories {
   text-align: center;
 }
+#daily-bloom, #surprise{
+    text-align: center;
+    padding:1rem;
+}
 #daily-bloom{
     text-align: center;
     background-color: var(--accent2);
@@ -591,11 +596,15 @@ margin-top: auto;
     border: 1px solid var(--primary-color);
     border-radius: 8px;
     padding: 1rem;
-    margin-top: 1rem;
+    margin-top: 1rem 0;
 }
 #daily-bloom-button {
     background-color: var(--primary-color);
     color: var(--accent3);
+    
+}
+#daily-bloom-button,#suprise-button{
+    width:auto;
 }
 
 #featured {
@@ -845,14 +854,14 @@ footer a:hover {
     .hero-content{
         text-align: left;
     }
-    .hero-panels{
+    .home-panels{
         grid-template-columns:
         minmax(0,1.35fr)
         minmax(0,1fr)
         minmax(0,1fr);
     }
     .featured-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(4, 1fr));
     }
 
 }
