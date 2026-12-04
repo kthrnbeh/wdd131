@@ -165,7 +165,7 @@ nav a{
   font-size:1rem;
   padding:0.5rem 0.75rem;
   text-decoration:none;
-  border: radius 6px;
+  border-radius: 6px;
 }
 
 nav a:hover {
@@ -197,6 +197,7 @@ button,.btn {
     border-radius: var(--border-radius);
     cursor: pointer;
     text-align: center;
+}
 
 
 
@@ -259,32 +260,21 @@ button:disabled {
    8. SHARED SEARCH SECTION
    ================================================== */
 
-#search {
-    /* TODO: Search section background */
-
-    /* TODO: Layout */
-
-    /* TODO: Alignment */
-
-    /* TODO: Padding */
-}
-
 #search input {
-    /* TODO: Input width */
+    flex:1;
+    min-width:0;
+    width: 180px;
+    padding:0.65rem;
+    border:1px solid var(--primary-color);
+    border-radius: 8px;
+    font-family: var(--body-font);
+    font-size: 1rem;
 
-    /* TODO: Padding */
-
-    /* TODO: Border */
-
-    /* TODO: Border radius */
-
-    /* TODO: Font size */
 }
-
 #search button {
-    /* TODO: Search-specific button styling */
+padding:0.65rem;
+font-size:0.9rem;
 }
-
 
 /* ==================================================
    9. SHARED CATEGORY GRID
