@@ -580,7 +580,22 @@ margin-top: auto;
 }
 
 #categories {
-    /* TODO: Homepage category section layout */
+  text-align: center;
+}
+#daily-bloom{
+    text-align: center;
+    background-color: var(--accent2);
+}
+#daily-bloom-result {
+    background-color:white;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+#daily-bloom-button {
+    background-color: var(--);
+    color: var(--accent3);
 }
 
 #featured {
