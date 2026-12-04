@@ -8,7 +8,12 @@
 // ==================================================
 // 1. IMPORTS
 // ==================================================
-
+import{
+    gardenActivities,
+    faithActivities,
+    craftingActivities,
+    familyActivities
+} from "./activities.js";
 // TODO: Import activity data when we create our data file
 
 // TODO: Import additional modules if needed
@@ -19,92 +24,6 @@
 // 2. ACTIVITY DATA
 // Arrays and objects
 // ==================================================
-
-// GARDEN ACTIVITIES
-
-const gardenActivities = [
-
-    // TODO: Create activity objects
-
-    // Possible object properties:
-    // id
-    // title
-    // description
-    // category
-    // mood
-    // time
-    // participants
-    // image
-    // instructions
-
-];
-
-
-// CRAFTING ACTIVITIES
-
-const craftingActivities = [
-
-    // TODO: Create crafting activity objects
-
-    // Possible object properties:
-    // id
-    // title
-    // description
-    // category
-    // difficulty
-    // time
-    // materials
-    // cost
-    // image
-    // instructions
-
-];
-
-
-// FAITH ACTIVITIES
-
-const faithActivities = [
-
-    // TODO: Create faith activity objects
-
-    // Possible object properties:
-    // id
-    // title
-    // description
-    // category
-    // topic
-    // scripture
-    // time
-    // age
-    // participants
-    // image
-    // instructions
-
-];
-
-
-// FAMILY ACTIVITIES
-
-const familyActivities = [
-
-    // TODO: Create family activity objects
-
-    // Possible object properties:
-    // id
-    // title
-    // description
-    // category
-    // age
-    // participants
-    // time
-    // cost
-    // location
-    // materials
-    // image
-    // instructions
-
-];
-
 
 // ==================================================
 // 3. ADDITIONAL DATA COLLECTIONS
