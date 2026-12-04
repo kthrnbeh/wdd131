@@ -507,6 +507,13 @@ function displayFeaturedActivities() {
         .join("");
 
 }
+function displayDailyBloom(){
+    const result= document.querySelector(
+        "#daily-bloom-result"
+    );
+    if (!result) return;
+    result.textContent=getRandom(dailyBlooms);
+}
 
 
 function initializeHome() {
