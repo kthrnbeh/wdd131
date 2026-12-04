@@ -200,11 +200,12 @@ button,.btn {
 
 
 
-button:hover {
-    /* TODO: Hover color */
-
-    /* TODO: Transition or visual effect */
+button:hover,.btn:hover {
+    background-color: var(--accent3);
+    color: var(--accent2);
 }
+
+    
 
 button:focus-visible {
     /* TODO: Visible keyboard focus indicator */
