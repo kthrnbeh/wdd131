@@ -18,14 +18,20 @@
 <body>
 
     <!-- ========== HEADER ========== -->
-    <header>
+    <header class="homepage-header">
 
         <!-- TODO: Add your logo -->
-        <img src="images/logo.svg" alt="Bloom &amp; Beyond logo" />
-        <span>Bloom &amp; Beyond</span>
+        <div class="brand">
+            <img src="images/logo.svg" alt="Bloom &amp; Beyond logo" />
+            <span>Bloom &amp; Beyond</span>
+        </div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation menu">
+            ☰ Menu
+        </button>
 
 
-        <nav>
+        <nav id="site-navigation" class="site-navigation">
             <a href="index.html">Home</a>
             <a href="garden.html">Garden</a>
             <a href="crafting.html">Crafting</a>
@@ -53,8 +59,9 @@
 
         <section id="hero">
 
-    <div class="hero-image">
-        <!-- Add your hero image here -->
+    <div class="hero-image" role="img" aria-label="Nature and lifestyle hero image">
+        <!-- Add your hero image here when one is selected -->
+        <span>Nature / lifestyle image</span>
     </div>
 
     <div class="hero-content">
@@ -114,6 +121,7 @@
 
 <!-- DAILY BLOOM -->
         <section id="daily-bloom">
+            <span class="panel-icon" aria-hidden="true">🍃</span>
             <h2>Daily Bloom</h2>
             <p>A small idea to help you flourish today.</p>
             <div id="daily-bloom-result">
@@ -124,6 +132,7 @@
 
         <!-- SECTION 4: SURPRISE ME -->
         <section id="surprise">
+            <span class="panel-icon" aria-hidden="true">🎁</span>
 
             <!-- TODO: Add heading -->
             <h2>Surprise Me!</h2>
