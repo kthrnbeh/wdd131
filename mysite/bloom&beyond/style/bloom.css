@@ -409,8 +409,16 @@ font-size:0.9rem;
 /* ==================================================
    12. SHARED ACTIVITY GRIDS
    ================================================== */
+.featured-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing);
+    align-items: stretch;
+}
 
-.featured-grid,
+
+
+
 #activity-grid,
 #crafting-grid,
 #faith-grid,
@@ -430,18 +438,9 @@ font-size:0.9rem;
    JavaScript will generate these cards
    ================================================== */
 
-.activity-card {
-    /* TODO: Background color */
+.activity-card p {
+    font-size: 0.95rem;
 
-    /* TODO: Border */
-
-    /* TODO: Border radius */
-
-    /* TODO: Padding */
-
-    /* TODO: Box shadow */
-
-    /* TODO: Internal layout */
 }
 
 .activity-card img {
@@ -461,17 +460,20 @@ font-size:0.9rem;
 }
 
 .activity-details {
-    /* TODO: Time, difficulty, cost, and other details */
+   font-size: 0.85rem;
+   color: var(--accent3);
 }
 
 .card-buttons {
-    /* TODO: Arrange buttons inside each card */
-
-    /* TODO: Gap between buttons */
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 0.5rem;
+margin-top: auto;
 }
 
 .activity-card:hover {
-    /* TODO: Card hover effect */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 
