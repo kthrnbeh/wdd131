@@ -644,12 +644,9 @@ margin-top: auto;
     margin-top: 1rem;
 }
 
-#activities {
-    /* TODO: Garden activity section styling */
-}
-
-#activity-grid {
-    /* TODO: Garden-specific grid changes, if needed */
+.activity-button:hover {
+    background-color: var(--secondary-color);
+    color: var(--accent2);
 }
 
 
