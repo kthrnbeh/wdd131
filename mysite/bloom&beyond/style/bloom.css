@@ -43,9 +43,24 @@ box-sizing: border-box;
 }
 .brand {
     display: flex;
+    flex-direction: column;
     align-items: center;
+    text-align: center;
     gap: 0.5rem;
     flex-shrink: 0;
+}
+.brand h1{
+    font-family: var(--heading-font);
+    font-size:1.5rem;
+    font-weight: 400;
+    line-height:1.1;
+    margin:0;
+}
+.brand p {
+    font-size:0.75rem;
+    font-style:italic;
+    line-height: 1.2;
+    margin:0;
 }
 
 body {
@@ -867,9 +882,9 @@ footer a:hover {
         width:230px;
     }
     .brand{
-        display:flex;
-        align-items:center;
-        gap:0.5rem;
+       flex-direction: column;
+       align-items: center;
+       gap:0;
     }
     nav a{
         font-size: 1.2rem;
