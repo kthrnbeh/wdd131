@@ -207,12 +207,14 @@ button:hover,.btn:hover {
 
     
 
-button:focus-visible {
-    /* TODO: Visible keyboard focus indicator */
+button:focus-visible,a:focus-visible,input:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 2px;
 }
 
 button:disabled {
-    /* TODO: Disabled button appearance */
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .primary-button {
