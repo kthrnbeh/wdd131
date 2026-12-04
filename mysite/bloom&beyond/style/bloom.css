@@ -290,9 +290,10 @@ button:disabled {
 .category-grid {
     /* TODO: CSS Grid */
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     /* TODO: Number of columns */
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    
 
     /* TODO: Gap between cards */
     gap: var(--spacing);
@@ -532,6 +533,11 @@ button:disabled {
 
     /* TODO: Welcome content placement */
 }
+.home-panels{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing);
+}
 
 #categories {
     /* TODO: Homepage category section layout */
@@ -708,111 +714,31 @@ footer a:hover {
 }
 
 
-/* ==================================================
+/*/* ==================================================
    22. RESPONSIVE DESIGN - TABLETS
    ================================================== */
-@media screen and (max-width: 699px) {
 
-    header {
-        /* TODO: Adjust header layout */
+@media screen and (min-width: 600px) {
 
-    h1, h2, h3 {
-        font-size: 1.5rem;
+    main {
+        padding: 1.5rem;
     }
 
-    nav {
-        /* TODO: Adjust navigation spacing */
-    }
-
-    .category-grid {
-        /* TODO: Reduce number of columns */
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .featured-grid,
-    #activity-grid,
-    #crafting-grid,
-    #faith-grid,
-    #family-grid {
-        /* TODO: Adjust activity grid columns */
-    }
-
-    #filter-form {
-        /* TODO: Adjust filter layout */
-    }
 }
 
 
 /* ==================================================
-   23. RESPONSIVE DESIGN - MOBILE
+   23. RESPONSIVE DESIGN - DESKTOP
    ================================================== */
 
-@media screen and (max-width: 600px) {
-
-    header {
-        /* TODO: Mobile header layout */
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    nav {
-        /* TODO: Mobile navigation layout */
-        flex-direction: row;
-        gap:1rem;
-
-    }
+@media screen and (min-width: 900px) {
 
     main {
-        /* TODO: Adjust mobile padding */
-        padding: 1.5rem;
+        padding: 2rem;
     }
 
-    h1 {
-        /* TODO: Reduce heading size */
-        font-size: 2rem;
+    .home-panels {
+        grid-template-columns: 1.35fr 1fr 1fr;
     }
 
-    h2 {
-        /* TODO: Reduce section heading size */
-        font-size: 1.5rem;
-    }
-    h3{
-        font-size: 1.2rem;
-    }
-
-    #search {
-        /* TODO: Mobile search layout */
-    }
-
-    .category-grid {
-        /* TODO: Mobile category columns */
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .featured-grid,
-    #activity-grid,
-    #crafting-grid,
-    #faith-grid,
-    #family-grid {
-        /* TODO: Mobile activity columns */
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    #filter-form {
-        /* TODO: Stack filter elements */
-        grid-template-columns: repeat(3,minmax(0, 1fr));
-    }
-
-    #compare-results {
-        /* TODO: Mobile comparison layout */
-    }
-
-    .card-buttons {
-        /* TODO: Adjust button arrangement */
-    }
-
-    footer {
-        /* TODO: Mobile footer layout */
-    }
 }
