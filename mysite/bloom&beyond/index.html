@@ -26,39 +26,12 @@
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="#categories">Explore</a>
             <a href="garden.html">Garden</a>
             <a href="crafting.html">Crafting</a>
             <a href="faith.html">Faith</a>
             <a href="family.html">Family</a>
         </nav>
-
-    </header>
-
-
-    <!-- ========== MAIN CONTENT ========== -->
-    <main>
-
-        <!-- SECTION 1: WELCOME / HERO -->
-        <section id="hero">
-
-            <!-- TODO: Add main heading -->
-             <h1>Welcome to Bloom & Beyond</h1>
-
-            <!-- TODO: Add your tagline -->
-            <p>Discover what makes you Bloom!</p>
-
-            <!-- TODO: Add a short introduction -->
-             <p>Bloom & Beyond is your ultimate destination for discovering new and old hobbies in a new and exciting way, with activities that will help you grow and thrive.</p>
-             
-
-            <!-- TODO: Add button linking to Explorer -->
-            <a href="#categories" class="btn">Explore Categories</a>
-        </section>
-
-
-        <!-- SECTION 2: SEARCH -->
-        <section id="search">
+         <section id="search">
 
             <!-- TODO: Add section heading -->
              <h2>Begin Here</h2>
@@ -75,14 +48,61 @@
 
         </section>
 
+    </header>
+
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+
+        <section id="hero">
+
+    <div class="hero-image">
+        <!-- Add your hero image here -->
+    </div>
+
+    <div class="hero-content">
+
+        <h1>Discover Your Bloom</h1>
+
+        <p>Discover what makes you flourish.</p>
+
+        <p>Bloom &amp; Beyond is your ultimate destination
+            for discovering new and old hobbies in a new
+            and exciting way, with activities that will
+            help you grow and thrive.</p>
+
+        <a href="#categories" class="btn">
+            Explore Activities
+        </a>
+
+    </div>
+
+</section>
+
+
+        <!-- SECTION 2: SEARCH -->
+       
+
 
         <!-- SECTION 3: EXPLORE CATEGORIES -->
+        <div class="home-panels">
         <section id="categories">
 
             <!-- TODO: Add section heading -->
-             <h3>Explore Your Interests</h3>
-
-            <div class="category-grid">
+             <h3>Explore Your Interests</h3>    
+              <div class="category-grid"></div>
+            <!-- TODO: Garden category card -->
+                    <a href="garden.html" class="category-card">
+                        <img src="images/garden-icon.svg" alt="Garden">
+                        <h3>Garden</h3>
+                        <p>Discover Inspiration</p>
+                    </a>
+                    <!-- TODO: Faith category card -->
+                    <a href="faith.html" class="category-card">
+                        <img src="images/faith-icon.svg" alt="Faith">
+                        <h3>Faith</h3>
+                        <p>Grow Spiritually</p>
+                    </a>
                     <!-- TODO: Crafting category card -->
                  <a href="crafting.html" class="category-card">
                     <img src="images/crafting-icon.svg" alt="Crafting">
@@ -95,23 +115,20 @@
                         <h3>Family</h3>
                         <p>Make meaningful memories</p>
                     </a>
-                <!-- TODO: Faith category card -->
-                    <a href="faith.html" class="category-card">
-                        <img src="images/faith-icon.svg" alt="Faith">
-                        <h3>Faith</h3>
-                        <p>Grow Spiritually</p>
-                    </a>
-                <!-- TODO: Garden category card -->
-                    <a href="garden.html" class="category-card">
-                        <img src="images/garden-icon.svg" alt="Garden">
-                        <h3>Garden</h3>
-                        <p>Discover Inspiration</p>
-                    </a>
-
+                
+                
             </div>
-
+           </div>  
         </section>
-
+        <!-- DAILY BLOOM -->
+        <section id="daily-bloom">
+            <h2>Daily Bloom</h2>
+            <p>Small idea to help you imagine, and then create.</p>
+            <div id="daily-bloom-result">
+                Take a moment to do something that brings you joy!
+            </div>
+            <button type="button" id="daily-bloom-button">New Daily Bloom</button> 
+        </section>
 
         <!-- SECTION 4: SURPRISE ME -->
         <section id="surprise">
