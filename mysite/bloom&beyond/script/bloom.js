@@ -123,32 +123,20 @@ function getPageActivities(page) {
 // ==================================================
 
 function createActivityCard(activity) {
+return `
+        <article class="activity-card">
 
-    // TODO: Receive one activity object
-
-    // TODO: Create the card container
-
-    // TODO: Add the activity-card class
-
-    // TODO: Display the activity image
-
-    // TODO: Display the activity title
-
-    // TODO: Display the activity description
-
-    // TODO: Display time and category
-
-    // TODO: Display additional details when available
-
-    // TODO: Add the view activity button
-
-    // TODO: Add the favorite button
-
-    // TODO: Add the compare button
-
-    // TODO: Return the completed card
-
+            <img src="${activity.image}"
+                 alt="${activity.title}">
+            <h3> "${activity.title}"</h3>
+            <p>"${activity.description}"</p>
+            <a class="activity-button" href="${activity.url}">
+            View Activity
+            </a>  
+</article>
+;
 }
+
 
 
 
