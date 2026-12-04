@@ -137,13 +137,25 @@ return `
 // Purpose: Filter featured activities and place their cards into the homepage grid.
 
 function displayActivities() {
-    const featuredGrid= document.querySelector("#featured-grid");
-    if(!featuredGrid){
+    const results = document.querySelector(
+        "#search-results"
+    );
+
+    if (!results) return;
+
+    if (activities.length === 0) {
+        results.textContent = "No matching activities found.";
         return;
     }
-    const featuredActivities= allActivities.filter(activity => activity.featured);
-    const cards= featuredActivities.map(createActivityCard);
-    featuredGrid.innerHTML = cards.join("");
+
+    results.innerHTML = `
+        <h2>Search Results</h2>
+
+        <div class="featured-grid">
+            ${activities.map(createActivityCard).join("")}
+        </div>
+    `;
+
 
 }
 
@@ -182,6 +194,20 @@ function displayActivities() {
 
 }
 
+function handleSearch(event) {
+    event.preventDefault();
+    const input= document.querySelector("#search-input");
+    const searchTerm =input.ariaValueMax.trim();
+    if(searchTerm ==="") {
+        document.querySelector("#search-results").textContent ="";
+        return;
+    }
+    const matches =searchActivities(
+        allActivities,
+        searchTerm
+    );
+    displayActivities(matches);
+}
 
 
 // ==================================================
