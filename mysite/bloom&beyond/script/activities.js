@@ -2,7 +2,7 @@ export const gardenActivities = [
     {
     id:1,
     title: "Grow an Herb Garden",
-    category: "garden",
+    category: "Garden",
      description:"Bring a little nature indoors by growing your own herbs.",
     mood:"Relaxed",
     time: 30,
@@ -20,10 +20,11 @@ export const faithActivities = [
     id:2,
     title: "Gratitude Journal",
     category: "Faith",
-     description:"Reflect on things you're greatful for",
+     description:"Reflect on things you're grateful for.",
     time: 30,
     image: "images/gratitude-journal.jpg",
-        url: "https://ggia.berkeley.edu/practice/gratitude_journal?utm_source=bloomandbeyond",
+    url: "https://ggia.berkeley.edu/practice/gratitude_journal?utm_source=bloomandbeyond",
+    featured: true
     },
     
 ];
@@ -32,11 +33,12 @@ export const craftingActivities = [
 {
     id:3,
     title: "Paper Flowers",
-    category: "Craft",
+    category: "Crafting",
     description:" Create beautiful decorations",
     time: 30,
     image: "images/paper-flowers.jpg",
     url: "https://www.thecraftaholicwitch.com/paper-flowers/?utm_source=bloomandbeyond",
+    featured: true
     },
 ];
 
@@ -48,6 +50,7 @@ export const familyActivities = [
     description:" Bond with your family through play.",
     time: 30,
     image: "images/family-game.jpg",
-    url: "https://familygameideas.com/guides/family-game-night/?utm_source=bloomandbeyond"
+    url: "https://familygameideas.com/guides/family-game-night/?utm_source=bloomandbeyond",
+    featured: true
     },
 ];

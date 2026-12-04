@@ -1,13 +1,4 @@
-
-// ==================================================
-// BLOOM & BEYOND
-// Shared JavaScript for all five pages
-// ==================================================
-
-
-// ==================================================
-// 1. IMPORTS
-// ==================================================
+//purpose to use the info in activities.js file
 import{
     gardenActivities,
     faithActivities,
@@ -24,15 +15,22 @@ import{
 // Arrays and objects
 // ==================================================
 
-// ==================================================
-// 3. ADDITIONAL DATA COLLECTIONS
-// ==================================================
+//purpose more daily bloom lines to run
+const dailyBlooms =[
+     "Take a moment to do something that brings you joy.",
+    "Create something beautiful today.",
+    "Spend time with someone you love.",
+    "Write down three things you are grateful for.",
+    "Make time for something that brings you peace.",
+    "Try something you have never done before.",
+    "Find a small way to serve someone today.",
+    "Joy comes to those who serve."
+
+];
 
 
 
-// ==================================================
-// 4. COMBINE ACTIVITY COLLECTIONS
-// ==================================================
+// purpose combines all four activity arrays into 1
 const allActivities =[
     ...gardenActivities,
     ...craftingActivities,
@@ -117,10 +115,8 @@ function getPageActivities(page) {
 
 
 
-// ==================================================
-// 8. CREATE ACTIVITY CARDS
-// DOM manipulation
-// ==================================================
+//purpose takes the info from activities and inserts them 
+//for each activity
 
 function createActivityCard(activity) {
 return `
@@ -128,8 +124,8 @@ return `
 
             <img src="${activity.image}"
                  alt="${activity.title}">
-            <h3> "${activity.title}"</h3>
-            <p>"${activity.description}"</p>
+            <h3> ${activity.title}</h3>
+            <p>${activity.description}</p>
             <a class="activity-button" href="${activity.url}">
             View Activity
             </a>  
@@ -139,27 +135,16 @@ return `
 
 
 
-// ==================================================
-// 9. DISPLAY ACTIVITIES
-// ==================================================
+//Filters the activities, in html and displays them in featured grid
 
-function displayActivities(activities) {
-
-    // TODO: Find the correct activity grid
-
-    // TODO: Clear previous results
-
-    // TODO: Check whether the array is empty
-
-    // TODO: Loop through the activities
-
-    // TODO: Call createActivityCard for each activity
-
-    // TODO: Add each card to the activity grid
-
-    // TODO: Update the results counter
-
-    // TODO: Display or hide the empty results message
+function displayActivities() {
+    const featuredGrid= document.querySelector("#featured-grid");
+    if(!featuredGrid){
+        return;
+    }
+    const featuredActivities= allActivities.filter(activity => activity.featured);
+    const cards= featuredActivities.map(createActivityCard);
+    featuredGrid.innerHTML.cards.join("");
 
 }
 
@@ -291,6 +276,13 @@ function selectCategory(category) {
 
 function getRandomItem(items) {
 
+    if(items.length==0){
+        return null;
+    }
+    const randomIndex = Math.floor(
+        Math.random() =items.length
+    );
+    return items[randomIndex]
     // TODO: Check whether the array is empty
 
     // TODO: Generate a random number
@@ -504,6 +496,7 @@ function displayFeaturedActivities() {
     if (!featuredGrid) return;
 
     featuredGrid.innerHTML = allActivities
+        filter(activity =>activity.featured)
         .map(createActivityCard)
         .join("");
 
@@ -710,5 +703,5 @@ function initializePage() {
 // ==================================================
 // 26. START THE PROGRAM
 // ==================================================
-
+displayFeaturedActivities();
 initializePage();
