@@ -1,21 +1,19 @@
-//purpose to use the info in activities.js file
+// Purpose: Import the activity data so this file can display it on the pages.
 import{
     gardenActivities,
     faithActivities,
     craftingActivities,
     familyActivities
 } from "./activities.js";
-// TODO: Import activity data when we create our data file
-
-// TODO: Import additional modules if needed
+// The imported arrays are kept in activities.js so the data and page behavior stay separate.
 
 
 // ==================================================
-// 2. ACTIVITY DATA
-// Arrays and objects
+// 2. DAILY BLOOM DATA
+// Purpose: Keep several short suggestions so the page can offer a new idea.
 // ==================================================
 
-//purpose more daily bloom lines to run
+// Purpose: Store the messages used by the Daily Bloom feature.
 const dailyBlooms =[
      "Take a moment to do something that brings you joy.",
     "Create something beautiful today.",
@@ -30,7 +28,7 @@ const dailyBlooms =[
 
 
 
-// purpose combines all four activity arrays into 1
+// Purpose: Combine every category into one list for searching and featured cards.
 const allActivities =[
     ...gardenActivities,
     ...craftingActivities,
@@ -43,6 +41,7 @@ const allActivities =[
 
 // ==================================================
 // 5. GLOBAL VARIABLES AND STATE
+// Purpose: Keep track of information that changes while the visitor uses the site.
 // ==================================================
 
 // TODO: Create a variable for the current page
@@ -63,7 +62,7 @@ const allActivities =[
 
 // ==================================================
 // 6. DOM ELEMENTS
-// Connect JavaScript to HTML
+// Purpose: Select HTML elements so JavaScript can read or update them.
 // ==================================================
 
 // TODO: Select the search input
@@ -88,6 +87,7 @@ const allActivities =[
 
 // ==================================================
 // 7. DETECT THE CURRENT PAGE
+// Purpose: Identify which page is open so the correct activities can be used.
 // ==================================================
 
 function detectPage() {
@@ -115,8 +115,7 @@ function getPageActivities(page) {
 
 
 
-//purpose takes the info from activities and inserts them 
-//for each activity
+// Purpose: Turn one activity object into the HTML card shown to visitors.
 
 function createActivityCard(activity) {
 return `
@@ -135,7 +134,7 @@ return `
 
 
 
-//Filters the activities, in html and displays them in featured grid
+// Purpose: Filter featured activities and place their cards into the homepage grid.
 
 function displayActivities() {
     const featuredGrid= document.querySelector("#featured-grid");
@@ -144,7 +143,7 @@ function displayActivities() {
     }
     const featuredActivities= allActivities.filter(activity => activity.featured);
     const cards= featuredActivities.map(createActivityCard);
-    featuredGrid.innerHTML.cards.join("");
+    featuredGrid.innerHTML = cards.join("");
 
 }
 
@@ -152,6 +151,7 @@ function displayActivities() {
 
 // ==================================================
 // 10. SEARCH FUNCTIONALITY
+// Purpose: Find activities that match words typed by the visitor.
 // ==================================================
 
 function searchActivities(activities, searchTerm) {
@@ -180,6 +180,7 @@ function searchActivities(activities, searchTerm) {
 
 // ==================================================
 // 11. FILTER FUNCTIONALITY
+// Purpose: Narrow activities using the choices selected by the visitor.
 // ==================================================
 
 function getSelectedFilters() {
@@ -253,6 +254,7 @@ function resetFilters() {
 
 // ==================================================
 // 12. CATEGORY SELECTION
+// Purpose: Let visitors choose a category and refresh the activity results.
 // ==================================================
 
 function selectCategory(category) {
@@ -271,7 +273,7 @@ function selectCategory(category) {
 
 // ==================================================
 // 13. RANDOM SELECTION
-// Reusable function
+// Purpose: Select one random item for features such as Surprise Me.
 // ==================================================
 
 function getRandomItem(items) {
@@ -280,7 +282,7 @@ function getRandomItem(items) {
         return null;
     }
     const randomIndex = Math.floor(
-        Math.random() =items.length
+        Math.random() * items.length
     );
     return items[randomIndex]
     // TODO: Check whether the array is empty
@@ -301,6 +303,7 @@ function getRandomItem(items) {
 
 // ==================================================
 // 14. SURPRISE ME FUNCTIONALITY
+// Purpose: Choose and display a random activity for the visitor.
 // ==================================================
 
 function surpriseMe() {
@@ -338,6 +341,7 @@ function displaySurprise(activity) {
 
 // ==================================================
 // 15. FAVORITES FUNCTIONALITY
+// Purpose: Save activities that the visitor wants to find again.
 // ==================================================
 
 function toggleFavorite(activityId) {
@@ -380,7 +384,7 @@ function displayFavorites() {
 
 // ==================================================
 // 16. LOCAL STORAGE
-// Save information between visits
+// Purpose: Keep saved favorites available after the visitor leaves and returns.
 // ==================================================
 
 function saveFavorites() {
@@ -410,6 +414,7 @@ function loadFavorites() {
 
 // ==================================================
 // 17. COMPARE ACTIVITIES
+// Purpose: Let visitors select activities and compare their details.
 // ==================================================
 
 function toggleComparison(activityId) {
@@ -462,6 +467,7 @@ function clearComparison() {
 
 // ==================================================
 // 18. ACTIVITY DETAILS
+// Purpose: Show more information when a visitor views an activity.
 // ==================================================
 
 function viewActivity(activityId) {
@@ -486,7 +492,7 @@ function viewActivity(activityId) {
 
 // ==================================================
 // 19. HOME PAGE FUNCTIONALITY
-// index.html
+// Purpose: Load homepage-only features such as the featured activity cards.
 // ==================================================
 
 function displayFeaturedActivities() {
@@ -496,7 +502,7 @@ function displayFeaturedActivities() {
     if (!featuredGrid) return;
 
     featuredGrid.innerHTML = allActivities
-        filter(activity =>activity.featured)
+        .filter(activity => activity.featured)
         .map(createActivityCard)
         .join("");
 
@@ -519,7 +525,7 @@ function initializeHome() {
 
 // ==================================================
 // 20. GARDEN PAGE FUNCTIONALITY
-// garden.html
+// Purpose: Prepare the garden page and its garden activity filters.
 // ==================================================
 
 function initializeGarden() {
@@ -540,7 +546,7 @@ function initializeGarden() {
 
 // ==================================================
 // 21. CRAFTING PAGE FUNCTIONALITY
-// crafting.html
+// Purpose: Prepare the crafting page and its crafting activity filters.
 // ==================================================
 
 function initializeCrafting() {
@@ -563,7 +569,7 @@ function initializeCrafting() {
 
 // ==================================================
 // 22. FAITH PAGE FUNCTIONALITY
-// faith.html
+// Purpose: Prepare the faith page, activities, scriptures, and reflections.
 // ==================================================
 
 function displayRandomScripture() {
@@ -606,7 +612,7 @@ function initializeFaith() {
 
 // ==================================================
 // 23. FAMILY PAGE FUNCTIONALITY
-// family.html
+// Purpose: Prepare the family page and its family activity features.
 // ==================================================
 
 function displayFamilyChallenge() {
@@ -651,7 +657,7 @@ function initializeFamily() {
 
 // ==================================================
 // 24. EVENT LISTENERS
-// Connect visitor actions to functions
+// Purpose: Connect clicks and form actions to the functions that respond to them.
 // ==================================================
 
 function setupEventListeners() {
@@ -687,7 +693,7 @@ function setupEventListeners() {
 
 // ==================================================
 // 25. INITIALIZE THE WEBSITE
-// Starting point of the JavaScript
+// Purpose: Start the correct JavaScript features when a page loads.
 // ==================================================
 
 function initializePage() {
@@ -702,6 +708,6 @@ function initializePage() {
 
 // ==================================================
 // 26. START THE PROGRAM
+// Purpose: Begin the website setup after the JavaScript file loads.
 // ==================================================
-displayFeaturedActivities();
 initializePage();

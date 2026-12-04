@@ -1,3 +1,4 @@
+// Purpose: Store garden activities so the website can display and link to them.
 export const gardenActivities = [
     {
     id:1,
@@ -15,6 +16,7 @@ export const gardenActivities = [
      
 ];
 
+// Purpose: Store faith activities so visitors can find reflective activities.
 export const faithActivities = [
      {
     id:2,
@@ -29,6 +31,7 @@ export const faithActivities = [
     
 ];
 
+// Purpose: Store crafting activities so visitors can find creative projects.
 export const craftingActivities = [
 {
     id:3,
@@ -42,6 +45,7 @@ export const craftingActivities = [
     },
 ];
 
+// Purpose: Store family activities so visitors can find activities to do together.
 export const familyActivities = [
     {
     id:4,
