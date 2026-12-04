@@ -307,6 +307,8 @@ function getRandomItem(items) {
 // ==================================================
 
 function surpriseMe() {
+    const activity =getRandomItem(allActivities);
+    displaySuprise(activity);
 
     // TODO: Determine which page the visitor is on
 
@@ -326,7 +328,13 @@ function surpriseMe() {
 
 
 function displaySurprise(activity) {
-
+    const result = document.querySelector("#suprise-result");
+    if(!result) return;
+    if(!activity){
+        result.textContent ="No activity available";
+        return;
+    }
+    result.innerHTML
     // TODO: Find the surprise-result container
 
     // TODO: Clear the previous suggestion
