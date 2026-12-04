@@ -155,7 +155,14 @@ function displayActivities() {
 // ==================================================
 
 function searchActivities(activities, searchTerm) {
-
+    function searchActivities(activities, searchTerm) {
+        const keyword = searchTerm.trim().tolowerCase();
+    }
+    return activities.filter(activity => 
+        activity.title.toLowerCase().includes(keyword) ||
+        activity.category.toLowerCase().includes(keyword)||
+        activity.description.toLowerCase().includes(keyword)
+    );
     // TODO: Convert the search term to lowercase
 
     // TODO: Remove unnecessary spaces
