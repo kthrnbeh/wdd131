@@ -92,24 +92,6 @@ function getPageActivities(page) {
 
 
 // Purpose: Generate one HTML activity card from an activity object.
-function createActivityCard(activity, inCollection = false) {
-    const saved = isFavorite(activity.id);
-    const completed = completedActivities.includes(activity.id);
-    return `
-        <article class="activity-card">
-            <img src="${activity.image}" alt="${activity.title}">
-            <h3>${activity.title}</h3>
-            <p>${activity.description}</p>
-            <p class="activity-details">${activity.time} minutes</p>
-            <div class="card-buttons">
-                ${activity.url ? `<a class="activity-button" href="${activity.url}">View Activity</a>` : ""}
-                <button type="button" class="favorite-button ${saved ? "favorite-active" : ""}"
-                    data-favorite="${activity.id}" aria-pressed="${saved}">${saved ? "Remove" : "Save Idea"}</button>
-                ${inCollection ? `<button type="button" class="complete-button" data-complete="${activity.id}"
-                    aria-pressed="${completed}">${completed ? "Mark Incomplete" : "Complete"}</button>` : ""}
-            </div>
-        </article>`;
-}
 
 
 
@@ -438,6 +420,55 @@ function viewActivity(activityId) {
     // TODO: Display additional resources if available
 
     // TODO: Decide how visitors close the activity details
+
+}
+function createActivityCard(activity, inGarden = false) {
+    const saved = isFavorite(activity.id);
+    const completed= completedActivities.includes(activity.id);
+    return `<article class="activity-card">
+        <img src="${activity.image}"
+                 alt="${activity.title}"
+                 loading="lazy">
+         <h3>${activity.title}</h3>
+
+            <p>${activity.description}</p>
+
+            <p class="activity-details">
+                ${activity.category} · ${activity.time} minutes
+            </p>
+
+            <div class="card-buttons">
+
+                ${activity.url ? `
+                    <a class="activity-button"
+                       href="${activity.url}">
+                        View Activity
+                    </a>
+                ` : ""}
+
+                <button type="button"
+                    class="favorite-button ${saved ? "favorite-active" : ""}"
+                    data-favorite="${activity.id}"
+                    aria-pressed="${saved}">
+
+                    ${saved ? "♥ Saved" : "♡ Save Idea"}
+
+                </button>
+
+                ${inGarden ? `
+                    <button type="button"
+                        class="complete-button"
+                        data-complete="${activity.id}">
+
+                        ${completed ? "Mark Incomplete" : "Complete"}
+
+                    </button>
+                ` : ""}
+
+            </div>
+
+        </article>
+    `;
 
 }
 
