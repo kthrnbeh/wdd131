@@ -289,7 +289,8 @@ function updateResults() {
         displayActivities(sortedActivities,"#family-grid");
         break;
      }
-
+     const counter=document.querySelector("#results-count");
+     if(counter){}
 
 
 }
