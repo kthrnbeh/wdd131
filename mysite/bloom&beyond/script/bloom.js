@@ -227,10 +227,24 @@ function getSelectedFilters() {
 
 // Purpose: Keep activities matching the category, mood, and maximum available time.
 function filterActivities(activities, filters) {
+    // Checks each activity against every applicable filter.
     return activities.filter(activity =>
         (!filters.interest || activity.category === filters.interest) &&
         (!filters.mood || activity.mood === filters.mood) &&
-        (!filters.time || activity.time <= Number(filters.time))
+        (!filters.time || activity.time <= Number(filters.time))&&
+        (!filters.materials ||
+            (Array.isArray(activity.materials)
+                ? activity.materials.includes(filters.materials)
+                : activity.materials === filters.materials)) &&
+        (!filters.difficulty || activity.difficulty === filters.difficulty) &&
+        (!filters.topic || activity.topic === filters.topic) &&
+        (!filters.ageGroup || activity.ageGroup === filters.ageGroup) &&
+        (!filters.budget || activity.budget === filters.budget) &&
+        (!filters.setting || activity.setting === filters.setting) &&
+        (!selectCategory || activity.type === selectCategory)
+        
+
+
     );
 }
 
