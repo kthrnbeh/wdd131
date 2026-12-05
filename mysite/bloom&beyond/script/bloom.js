@@ -584,7 +584,7 @@ function initializeHome() {
 // ==================================================
 
 function initializeGarden() {
-
+    displayActivities(gardenActivities,"#activity-grid");
     // TODO: Load Garden activities
 
     // TODO: Display Garden activity cards
@@ -605,6 +605,7 @@ function initializeGarden() {
 // ==================================================
 
 function initializeCrafting() {
+    displayActivities(craftingActivities, "#crafting-grid");  
 
     // TODO: Load crafting activities
 
@@ -648,6 +649,7 @@ function displayReflectionPrompt() {
 
 
 function initializeFaith() {
+    displayActivities(faithActivities, "#faith-grid");
 
     // TODO: Load faith activities
 
@@ -689,6 +691,7 @@ function displayConversationStarter() {
 
 
 function initializeFamily() {
+     displayActivities(familyActivities, "#family-grid");
 
     // TODO: Load family activities
 
