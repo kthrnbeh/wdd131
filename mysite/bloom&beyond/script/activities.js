@@ -1,5 +1,5 @@
-// Data guide: Keep IDs unique across all arrays. Reuse matching category and mood values.
-// TODO: For new filter fields, choose consistent property names in the data, HTML controls, and JavaScript.
+
+
 // Purpose: Store garden activities so the website can display and link to them.
 export const gardenActivities = [
     {
@@ -24,6 +24,7 @@ export const gardenActivities = [
         mood: "Creative",
         time: 20,
         image: "images/garden-wildflowers.jpg",
+        url: "",
         featured: false
     },
     {
@@ -34,6 +35,7 @@ export const gardenActivities = [
         mood: "Relaxed",
         time: 60,
         image: "images/butterfly-garden.jpg",
+        url: "",
         featured: false
     }
 ];
@@ -42,7 +44,7 @@ export const gardenActivities = [
 // Purpose: Store faith activities so visitors can find reflective activities.
 export const faithActivities = [
      {
-    id:2,
+    id:11,
     title: "Gratitude Journal",
     mood: "Reflective",
     category: "Faith",
@@ -52,13 +54,46 @@ export const faithActivities = [
     url: "https://ggia.berkeley.edu/practice/gratitude_journal?utm_source=bloomandbeyond",
     featured: true
     },
-    
+    {
+    id:12,
+    title: "Gratitude Journal",
+    mood: "Reflective",
+    category: "Faith",
+     description:"Reflect on things you're grateful for.",
+    time: 30,
+    image: "images/gratitude-journal-faith.jpg",
+    url: "https://ggia.berkeley.edu/practice/gratitude_journal?utm_source=bloomandbeyond",
+    featured: true
+    },
+     {
+        id: 13,
+        title: "Acts of service",
+        mood: "Relaxed",
+        category: "Faith",
+        type: "Outdoor Fun",
+        description: "Service one another",
+        time: 30,
+        ageGroup: "All Ages",
+        budget: "Free",
+        setting: "Outdoor",
+        image: "images/actsofservice-faith.jpg",
+        url: "",
+        featured: false
+    },
+    {
+        id: 14,
+        title: "Scripture Study",
+        category: "Faith",
+        mood: "Reflective",
+        description: "",
+        time: 30,
+        image: "images/scripturestudy-faith.jpg",
+        url: "",
+        featured: false
+    }
 ];
 
-// TODO: Add Scripture Study, Acts of Service, General Conference Study, and Family Scripture Study.
-// Include unique IDs, existing image paths, URLs chosen by you, featured status, topic, study time, and age group.
 
-// Purpose: Store crafting activities so visitors can find creative projects.
 export const craftingActivities = [
 {
     id:3,
@@ -71,26 +106,113 @@ export const craftingActivities = [
     url: "https://www.thecraftaholicwitch.com/paper-flowers/?utm_source=bloomandbeyond",
     featured: true
     },
-];
-
-// TODO: Add Watercolor Art and Floral Embroidery.
-// Include unique IDs, existing images, mood, featured status, materials, difficulty, season, and time.
-// Optional tutorial URLs should point to resources you have reviewed; cards already handle missing URLs.
-
-// Purpose: Store family activities so visitors can find activities to do together.
-export const familyActivities = [
     {
-    id:4,
-    title: "Family Game Night",
-    mood: "Energetic",
-    category: "Family",
-    description:" Bond with your family through play.",
+    id:10,
+    title: "Sewing",
+    mood: "Creative",
+    category: "Crafting",
+    description:"Sew a doll",
     time: 30,
-    image: "images/family-game.jpg",
-    url: "https://familygameideas.com/guides/family-game-night/?utm_source=bloomandbeyond",
+    image: "images/crafting-handmade.jpg",
+    url: "",
     featured: true
     },
+    {
+        id: 15,
+        title: "Watercolor Art",
+        category: "Crafting",
+        mood: "Creative",
+        description: "",
+        time: 30,
+        image: "images/watercolorart-crafing.jpg",
+        url: "",
+        featured: false
+    },
+    {
+        id: 16,
+        title: "Floral Embroidery",
+        category: "Crafting",
+        mood: "Creative",
+        description: "",
+        time: 30,
+        image: "images/flowerembrodiery-crafing.jpg",
+        url: "",
+        featured: false
+    }
 ];
 
-// TODO: Add Bake Together, Nature Walk, Blanket Fort, Family Picnic, and Conversation Starters.
-// Include unique IDs, existing image paths, URLs chosen by you, featured status, age group, budget, setting, participants, and time.
+
+
+export const familyActivities = [
+
+    // Family Game Night activity.
+    {
+        id: 4,
+        title: "Family Game Night",
+        mood: "Energetic",
+        category: "Family",
+        type: "Game Night",
+        description: "Bond with your family through play.",
+        time: 30,
+        ageGroup: "All Ages",
+        budget: "Free",
+        setting: "Indoor",
+        image: "images/family-game.jpg",
+        url: "https://familygameideas.com/guides/family-game-night/",
+        featured: true
+    },
+
+    // Baking activity.
+    {
+        id: 7,
+        title: "Bake Together",
+        mood: "Creative",
+        category: "Family",
+        type: "Cooking",
+        description: "Make delicious treats and memories together.",
+        time: 60,
+        ageGroup: "All Ages",
+        budget: "Low Cost",
+        setting: "Indoor",
+        image: "images/baketogether-fam.jpg",
+        url: "",
+        featured: false
+    },
+
+    // Outdoor nature activity.
+    {
+        id: 8,
+        title: "Nature Walk",
+        mood: "Relaxed",
+        category: "Family",
+        type: "Outdoor Fun",
+        description: "Explore nature and discover the beauty around you.",
+        time: 30,
+        ageGroup: "All Ages",
+        budget: "Free",
+        setting: "Outdoor",
+        image: "images/naturewalk-fam.jpg",
+        url: "",
+        featured: false
+    },
+    {
+        id: 9,
+        title: "Acts of service",
+        mood: "Relaxed",
+        category: "Family",
+        type: "Outdoor Fun",
+        description: "Service one another",
+        time: 30,
+        ageGroup: "All Ages",
+        budget: "Free",
+        setting: "Outdoor",
+        image: "images/actsofservice-faith.jpg",
+        url: "",
+        featured: false
+    }
+
+    
+
+
+
+];
