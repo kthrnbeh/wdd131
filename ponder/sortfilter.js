@@ -27,7 +27,7 @@ function searchFruit(item){
     return item.includes(searchTerm);
 }
 console.log(filterFruit);
-function compareFn(a,b) {
+function comparePrice(a,b) {
   if (a.price < b.price) {
     return -1;
   } else if (a.price > b.price) {
@@ -35,7 +35,7 @@ function compareFn(a,b) {
   }
  return 0;
 }
-function compareFn(a,b) {
+function compareProduct(a,b) {
   if (a.productName < b.productName) {
     return -1;
   } else if (a.productName > b.productName) {
@@ -59,7 +59,7 @@ const products = [
   }
 ];
 
-let productSort = products.sort(compareFn);
+let productSort = products.sort(compareProduct);
 console.log(productSort);
 
 

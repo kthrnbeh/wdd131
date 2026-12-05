@@ -732,6 +732,10 @@ function setupEventListeners() {
             menuButton.setAttribute("aria-expaned",isOpen);
 
         });
+        }
+        }
+        }
+        }
             
        
     
@@ -771,6 +775,7 @@ function setupEventListeners() {
 // ==================================================
 // determines which page to initialize/use
 function initializePage() {
+    setupEventListeners();
 
     if (document.querySelector("#featured-grid")) {
         initializeHome();
