@@ -274,6 +274,9 @@ function updateResults() {
         filters
     );
     const sortBy = document.querySelector("#sort")?.value || "";
+    const sortedActivities=sortedActivities(matches,sortBy);
+    
+    
     displayActivities(matches,"#activity-grid");
 
 
