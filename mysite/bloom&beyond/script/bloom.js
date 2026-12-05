@@ -252,9 +252,15 @@ function filterActivities(activities, filters) {
 function sortActivities(activities,sortBy){
     const sortedActivities =[...activities];
 switch(sortBy){
+    //sort by alphabet
     case "name":
         return sortActivities.sort((a,b) =>
         a.little.localCompare(b.title));
+    //sort by shortest to longest
+    case"time":
+    return sortedActivities.sort((a,b)=>a.time-b.time);
+    default:
+        return sortedActivities;
 }
 
 }
@@ -262,6 +268,7 @@ switch(sortBy){
 // Purpose: Filter all categories into the Garden discovery grid.
 function updateResults() {
     const filters =getSelectedFilters();
+    const page=detectPage();
     const matches =filterActivities(
         allActivities, filters
     );
