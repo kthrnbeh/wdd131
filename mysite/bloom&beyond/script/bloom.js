@@ -255,8 +255,9 @@ function filterActivities(activities, filters) {
         (!filters.setting ||
             activity.setting === filters.setting) &&
 
+        // Checks whether the activity matches the selected category button.
         (!selectedCategory ||
-            activity.type === selectedCategory)
+            activity.topic === selectedCategory)
     );
 }
 
@@ -376,16 +377,21 @@ function selectCategory(category) {
 // 13. RANDOM SELECTION
 // Purpose: Select one random item for features such as Surprise Me.
 // ==================================================
-// Purpose: Return a random item, or null when the list is empty.
+// Purpose: Select one random item from the supplied array.
 function getRandomItem(items) {
 
-    if(items.length==0){
+    // Stops the function if the array contains no items.
+    if (items.length === 0) {
         return null;
     }
+
+    // Generates a random whole number within the array's index range.
     const randomIndex = Math.floor(
         Math.random() * items.length
     );
-    return items[randomIndex]
+
+    // Returns the item located at the randomly selected index.
+    return items[randomIndex];
 }
 
 
@@ -560,15 +566,12 @@ function loadFavorites() {
 // Purpose: Show more information when a visitor views an activity.
 // ==================================================
 
-// Purpose:checks whether activity has been
-function viewActivity(activityId,inGarden=false) {
-
-
-}
 // Purpose: Build shared card HTML; inGarden enables completion controls.
 function createActivityCard(activity, inGarden = false) {
     const saved = isFavorite(activity.id);
     const completed= completedActivities.includes(activity.id);
+    // Generates the card using activity properties.
+    // Optional information is displayed only when it exists.
     return `<article class="activity-card">
         <img src="${activity.image}"
                  alt="${activity.title}"
@@ -579,6 +582,7 @@ function createActivityCard(activity, inGarden = false) {
 
             <p class="activity-details">
                 ${activity.category} · ${activity.time} minutes
+                ${activity.difficulty ? ` · ${activity.difficulty}` : ""}
             </p>
 
             <div class="card-buttons">
@@ -728,11 +732,6 @@ function initializeFaith() {
 // Purpose: Prepare the family page and its family activity features.
 // ==================================================
 
-// Purpose: Optional outline: display a separate family challenge if retained.
-function displayFamilyChallenge() {
-
-
-}
 
 
 // Purpose: Choose and display a family conversation question.
