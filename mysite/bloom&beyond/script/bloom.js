@@ -305,6 +305,10 @@ function resetFilters(event) {
         select.selectedIndex = 0;
     });
     selectCategory="";
+    document.querySelectorAll("[data-category]").forEach(button=>{
+        button.classList.remove("category-active");
+        button.setAttribute("aria-pressed", "false");
+    })
 }
 
 
