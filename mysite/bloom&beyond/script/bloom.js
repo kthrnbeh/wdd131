@@ -699,9 +699,7 @@ function initializeFaith() {
 // Purpose: Optional outline: display a separate family challenge if retained.
 function displayFamilyChallenge() {
 
-    // TODO: Call getRandomItem() with familyChallenges
-
-    // TODO: Display the selected challenge
+    
 
 }
 
@@ -709,9 +707,7 @@ function displayFamilyChallenge() {
 // Purpose: Outline: choose and display a family conversation question.
 function displayConversationStarter() {
 
-    // TODO: Create a conversationStarters collection, then choose a question with getRandomItem().
-
-    // TODO: Select #conversation-result, guard against a missing element, and display the question.
+    const result =document.querySelector("#conversation-results");
 
 }
 
