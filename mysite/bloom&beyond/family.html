@@ -182,8 +182,56 @@
             </select>
 
         </div>
+         <div class="filter-group">
+
+                    <label for="time">Available Time</label>
+
+                    <!-- Matches activities that fit within the selected time. -->
+                    <select id="time" name="time">
+
+                        <option value="">Any time</option>
+
+                        <option value="15">15 minutes</option>
+
+                        <option value="30">30 minutes</option>
+
+                        <option value="60">1 hour</option>
+
+                        <option value="120">2 hours</option>
+
+                    </select>
+
+                </div>
+        <div class="filter-group">
+            <label for="sort">Sort Activities</label>
+            <select id="sort" name="sort">
+                <option value="">Default order</option>
+                <option value="name">Alphabetical</option>
+                <option value="time">Shortest time</option>
+            </select>
+        </div>
     </form>
 
+</section>
+<section id="family-activities">
+    <h2>Make Meaningful Memories</h2>
+    <p>
+        Discover activities that bring your family together.
+    </p>
+    <p id="results-count" class="results-count" aria-live ="polite"></p>
+    <div id="family-grid" class="activity-grid" aria-live="polite"></div>
+</section>
+<section id="conversation">
+    <h2>Conversation Corner</h2>
+    <p>
+        Take a moment to listen, laugh,and learn something new about each other.
+    </p>
+    <div id="conversational-result" aria-live ="polite">
+        What is your favorite family memory?
+    </div>
+    <button type="button" id="conversation-button">
+        New Question
+    </button>
 </section>
 
 
