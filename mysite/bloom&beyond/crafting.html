@@ -50,13 +50,15 @@
     </header>
 
 
-    <!-- ========== MAIN CONTENT ========== -->
+   
     <main>
 
         <!-- SECTION 1: TODO: Add the Handmade Happiness hero content. -->
-        <section id="crafting-intro">
+        <section id="crafting-intro" class="page-intro">
 
-            <!-- TODO: Add a heading, existing image, and welcome text; reuse .page-intro, .hero-image, and .hero-content. -->
+            <!-- TODO: Add .page-intro to this section. Inside it, build .hero-image and .hero-content containers.
+                 Use images/crafting-handmade.jpg, the heading Handmade Happiness, and your own welcome text.
+                 Add a labeled .btn link pointing to #crafting-projects. Keep image and text inside this section. -->
 
         </section>
         <div id="search-results"></div>
@@ -66,7 +68,11 @@
         <section id="crafting-categories">
 
             <div class="category-grid">
-                <!-- TODO: Add Painting, Paper Crafts, Seasonal Crafts, and Handmade Gifts. -->
+                <!-- TODO: Add a heading such as Discover Your Creativity, then type="button" category controls.
+                     Suggested labels: Painting, Paper Crafts, Seasonal Crafts, Handmade Gifts.
+                     Each needs data-category and aria-pressed="false". Its data-category must exactly match activity.topic.
+                     First assign a topic to each craft in activities.js; add suitable activities for categories with no matches.
+                     Reuse .category-card. Use existing icons only where they fit; icons are optional. -->
 
             </div>
 
@@ -77,7 +83,13 @@
         <section id="filters">
 
             <form id="filter-form">
-                <!-- TODO: Add labeled dropdowns with an empty first option and submit/reset buttons. Match each field to an activity property; extend the shared JS to read these fields and target this page's grid. -->
+                <!-- TODO: Add a panel heading, then labeled dropdowns in .filter-group containers.
+                     IDs supported by JavaScript: materials, difficulty, season, time, and optional sort.
+                     Give every filter an empty first option. Match option values exactly to the data.
+                     In activities.js, add materials, difficulty, and season to each craft before testing these filters.
+                     time means maximum minutes. Optional sort values: name and time; empty means original order.
+                     Add a .filter-buttons container with a submit button (Find Projects) and a reset button.
+                     Existing JavaScript reads these fields and displays results in #crafting-grid. -->
 
             </form>
 
@@ -87,7 +99,10 @@
         <!-- SECTION 4: Add the What Can I Make? random craft generator. -->
         <section id="surprise">
 
-            <!-- TODO: Add a heading, description, and type="button" control with id="surprise-button" to reuse the shared generator listener. -->
+            <!-- TODO: Add What Can I Make?, a short invitation, and a type="button" control with id="surprise-button".
+                 Keep #surprise-result below the button; consider aria-live="polite" on the output.
+                 The shared generator already picks a craft matching the selected filters and category.
+                 Later, give this panel a rose background using CSS scoped to this page. -->
 
             <div id="surprise-result">
 
@@ -102,7 +117,10 @@
         <section id="crafting-projects">
 
             <div id="crafting-grid">
-                <!-- JavaScript will generate the project cards. -->
+                <!-- TODO: Add a section heading such as Recommended Craft Projects before this grid.
+                     Consider adding .activity-grid and aria-live="polite" to the grid.
+                     Optional: add a paragraph with id="results-count" outside the grid.
+                     Leave the grid empty; JavaScript supplies the cards, Save buttons, and empty-state message. -->
 
             </div>
 
@@ -118,7 +136,8 @@
         <!-- SECTION 6: Optional creative inspiration content. -->
         <section id="inspiration">
 
-            <!-- TODO: Add creative tips, quotes, or suitable existing images if required. -->
+            <!-- Optional: add your own short creative tip after the core page works.
+                 This section is not needed to match the screenshot; you may remove the empty section if you skip it. -->
 
         </section>
 

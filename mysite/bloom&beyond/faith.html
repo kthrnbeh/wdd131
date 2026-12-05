@@ -50,13 +50,31 @@
     </header>
 
 
+    <!--
+    PAGE OUTLINE - ROOTED IN FAITH
+    Keep: shared header, search, navigation, footer, buttons, and activity cards.
+    Target order: hero, paired Scripture and Reflection panels, topic buttons, study filters, activity cards, resources.
+    Personality: pale gold Scripture and Resources panels, a pale rose Reflection panel, and sage filters.
+    Layout goal: stack panels on small screens; place Scripture and Reflection side by side on wide screens.
+    TODO: Move the existing #scripture-inspiration and #reflection sections together below the hero.
+    Put both inside one wrapper you name; use that wrapper for the responsive two-panel layout.
+    Keep the shared search-results container available. Do not duplicate either section or its IDs.
+    TODO: Reuse shared fonts, spacing, buttons, cards, and rounded corners. Scope new panel styles to Faith.
+    The screenshot does not include a separate Surprise Me panel; you may remove its empty section.
+    The screenshot also needs no separate empty-results box; #faith-grid already displays that message.
+    TODO: Give this page its own browser title and short meta description.
+    JavaScript already supports these controls; finish the HTML and matching activity properties.
+    -->
+
     <!-- ========== MAIN CONTENT ========== -->
     <main>
 
         <!-- SECTION 1: TODO: Add the Rooted in Faith hero content. -->
         <section id="faith-intro">
 
-            <!-- TODO: Add a heading, existing faith image, and welcome text; reuse .page-intro, .hero-image, and .hero-content. -->
+            <!-- TODO: Add .page-intro to this section. Inside it, build .hero-image and .hero-content containers.
+                 Use images/faith-hero.jpg, the heading Rooted in Faith, and your own welcome text.
+                 Add a labeled .btn link pointing to #faith-activities. Keep image and text inside this section. -->
 
         </section>
         <div id="search-results"></div>
@@ -66,7 +84,11 @@
         <section id="faith-categories">
 
             <div class="category-grid">
-                <!-- TODO: Add the four required faith categories. -->
+                <!-- TODO: Add a heading and type="button" controls for the topics you choose.
+                     Suggested topics: Scripture Study, Prayer, Family Lessons, Service.
+                     Use .category-card, data-category, and aria-pressed="false" on each button.
+                     Each data-category value must exactly match activity.topic in activities.js.
+                     Add matching faith activities and topics before expecting every category to return cards. -->
 
             </div>
 
@@ -81,7 +103,10 @@
 
             </div>
 
-            <!-- TODO: Add the scripture reference and new-scripture button. -->
+            <!-- TODO: Add a panel heading and a type="button" control with id="scripture-button".
+                 Keep #scripture-result empty: JavaScript already supplies BOTH scripture text and reference.
+                 Label the button New Scripture. Consider aria-live="polite" on the output.
+                 Style the panel pale gold and its output white. Keep the existing ID when moving this section beside Reflection. -->
 
         </section>
 
@@ -90,7 +115,15 @@
         <section id="filters">
 
             <form id="filter-form">
-                <!-- TODO: Add labeled dropdowns with an empty first option and submit/reset buttons. Match each field to an activity property; extend the shared JS to read these fields and target this page's grid. -->
+                <!-- TODO: Add the heading Find Spiritual Inspiration before the form and labeled dropdowns inside .filter-group containers.
+                     Aim for one column on phones and three columns on wide screens, using the shared form styles.
+                     Supported IDs: topic, time (label it Study Time), age-group, and optional sort.
+                     Use an empty first option. Match values to activity.topic, activity.time, and activity.ageGroup.
+                     Add those missing properties to faith activities before testing the controls.
+                     time means maximum minutes. Optional sort values: name and time; empty means original order.
+                     Add .filter-buttons with a submit button (Find Activities) and a reset button.
+                     Topic dropdown and category buttons both apply: different topic choices will give no matches.
+                     Existing JavaScript displays the filtered cards in #faith-grid. -->
 
             </form>
 
@@ -100,7 +133,9 @@
         <!-- SECTION 5: Add a faith activity suggestion control. -->
         <section id="surprise">
 
-            <!-- TODO: Add a heading, description, and Surprise Me button. -->
+            <!-- Optional: keep this activity suggestion panel only if you want it in addition to Daily Scripture.
+                 If kept, add a heading, invitation, and type="button" control with id="surprise-button".
+                 #surprise-result displays an activity card, not a scripture. No new JavaScript generator is needed. -->
 
             <div id="surprise-result">
 
@@ -115,7 +150,10 @@
         <section id="faith-activities">
 
             <div id="faith-grid">
-                <!-- JavaScript will generate the activity cards. -->
+                <!-- TODO: Add a section heading before the grid, such as Grow in Faith.
+                     Consider .activity-grid and aria-live="polite" on this grid.
+                     Optional: add a paragraph with id="results-count" outside the grid.
+                     Leave the grid empty; JavaScript supplies the cards, Save buttons, and empty-state message. -->
 
             </div>
 
@@ -131,7 +169,12 @@
         <!-- SECTION 7: Personal Reflection panel using the existing ID. -->
         <section id="reflection">
 
-            <!-- TODO: Add the heading, prompt, and new-prompt button. -->
+            <!-- TODO: Add a Personal Reflection heading and your own short introduction.
+                 Add an empty output element with id="reflection-result" and optional aria-live="polite".
+                 Add a type="button" control with id="reflection-button".
+                 Label the button New Reflection. Style this panel pale rose and its output white.
+                 Move this existing section beside Daily Scripture below the hero; do not create a second Reflection section.
+                 JavaScript already chooses the first question and handles requests for another question. -->
 
         </section>
 
@@ -139,7 +182,10 @@
         <!-- SECTION 8: Add spiritual resource links using the existing ID. -->
         <section id="resources">
 
-            <!-- TODO: Add the heading and functional scripture, learning, and family links. -->
+            <!-- TODO: Add the heading Spiritual Resources and choose your own verified destination URLs.
+                 Screenshot labels: Scriptures, Come, Follow Me, Gospel Library, General Conference.
+                 Plan a pale gold panel with white links: one column on phones and two on wide screens.
+                 These are normal links, so they do not need JavaScript. Icons are optional. -->
 
         </section>
 
