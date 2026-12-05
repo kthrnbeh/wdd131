@@ -270,8 +270,10 @@ function updateResults() {
     const filters =getSelectedFilters();
     const page=detectPage();
     const matches =filterActivities(
-        allActivities, filters
+        allActivities(page), 
+        filters
     );
+    const sortBy = document.querySelector("#sort")?.value || "";
     displayActivities(matches,"#activity-grid");
 
 
