@@ -44,7 +44,7 @@ const allActivities =[
 // Purpose: Keep track of information that changes while the visitor uses the site.
 // ==================================================
 
-// TODO: Add only the shared state needed for the current page, filters, favorites, and comparison.
+// Store saved IDs, completed IDs, and the collection currently displayed in My Garden.
 let favoriteActivities=[];
 let completedActivities=[];
 let gardenView="saved";
@@ -55,7 +55,7 @@ let gardenView="saved";
 // Purpose: Select HTML elements so JavaScript can read or update them.
 // ==================================================
 
-// TODO: Select shared and page-specific elements only where a function needs them.
+// Elements are selected inside the functions that use them; shared pages may have different controls.
 
 
 
@@ -64,6 +64,7 @@ let gardenView="saved";
 // Purpose: Identify which page is open so the correct activities can be used.
 // ==================================================
 
+// Purpose: Identify the current HTML page from its URL.
 function detectPage() {
     const page=window.location.pathname.split("/").pop();
     return page || "index.html";
@@ -91,7 +92,6 @@ function getPageActivities(page) {
 
 
 
-// Purpose: Generate one HTML activity card from an activity object.
 
 
 
@@ -118,7 +118,7 @@ function displayActivities(activities,selector="#search-results") {
 // 10. SEARCH FUNCTIONALITY
 // Purpose: Find activities that match words typed by the visitor.
 // ==================================================
-// search activity titles, categories, and descriptions for matching key words. 
+// Purpose: Match search text against activity titles, categories, and descriptions.
     function searchActivities(activities, searchTerm) {
         const keyword = searchTerm.trim().toLowerCase();
     
@@ -129,8 +129,9 @@ function displayActivities(activities,selector="#search-results") {
     );
 }
 
+// Purpose: Read the shared search input and display matching cards.
 function handleSearch(event) {
-    // TODO: Search the current page's activities and handle pages without a results container.
+    // TODO: Decide whether child-page search should use getPageActivities(detectPage()); the missing-container guard is already present.
     event.preventDefault();
     const input= document.querySelector("#search-input");
     if (!input || !document.querySelector("#search-results")) return;
@@ -152,6 +153,7 @@ function handleSearch(event) {
 // Purpose: Narrow activities using the choices selected by the visitor.
 // ==================================================
 
+// Purpose: Read the Garden dropdowns; missing controls have no restriction.
 function getSelectedFilters() {
     return {
         interest: document.querySelector("#interest")?.value || "",
@@ -161,6 +163,7 @@ function getSelectedFilters() {
 }
 
 
+// Purpose: Keep activities matching the category, mood, and maximum available time.
 function filterActivities(activities, filters) {
     return activities.filter(activity =>
         (!filters.interest || activity.category === filters.interest) &&
@@ -170,6 +173,7 @@ function filterActivities(activities, filters) {
 }
 
 
+// Purpose: Filter all categories into the Garden discovery grid.
 function updateResults() {
     const filters =getSelectedFilters();
     const matches =filterActivities(
@@ -182,6 +186,7 @@ function updateResults() {
 }
 
 
+// Purpose: Restore the Garden dropdowns to their first options and refresh results.
 function resetFilters(event) {
     event.preventDefault();
     document.querySelectorAll("#filter-form select").forEach(select => {
@@ -197,6 +202,7 @@ function resetFilters(event) {
 // Purpose: Let visitors choose a category and refresh the activity results.
 // ==================================================
 
+// Purpose: Outline: apply a category choice when category controls are implemented.
 function selectCategory(category) {
     // TODO 1: Store the selected category in the filter state.
     // TODO 2: Update the category appearance and refresh the results.
@@ -209,7 +215,7 @@ function selectCategory(category) {
 // 13. RANDOM SELECTION
 // Purpose: Select one random item for features such as Surprise Me.
 // ==================================================
-//returns a random item or null if nothing is there 
+// Purpose: Return a random item, or null when the list is empty.
 function getRandomItem(items) {
 
     if(items.length==0){
@@ -258,6 +264,7 @@ function displaySurprise(activity) {
 // Purpose: Save activities that the visitor wants to find again.
 // ==================================================
 
+// Purpose: Add or remove a saved ID, persist it, and refresh collection controls.
 function toggleFavorite(activityId) {
     if (isFavorite(activityId)) {
         favoriteActivities = favoriteActivities.filter(id => id !== activityId);
@@ -273,6 +280,7 @@ function toggleFavorite(activityId) {
         button.textContent = saved ? "Remove" : "Save Idea";
     });
 }
+// Purpose: Toggle an activity ID in the completed collection and refresh My Garden.
 function toggleCompleted(activityId) {
     if (completedActivities.includes(activityId)) {
         completedActivities = completedActivities.filter(id => id !== activityId);
@@ -284,6 +292,7 @@ function toggleCompleted(activityId) {
 }
 
 
+// Purpose: Check whether an activity ID is saved.
 function isFavorite(activityId) {
 
 
@@ -292,6 +301,7 @@ function isFavorite(activityId) {
 }
 
 
+// Purpose: Display the selected saved or completed collection, including its empty state.
 function displayFavorites() {
     const grid = document.querySelector("#favorites-grid");
     const heading = document.querySelector("#collection-heading");
@@ -317,6 +327,7 @@ function displayFavorites() {
 // Purpose: Keep saved favorites available after the visitor leaves and returns.
 // ==================================================
 
+// Purpose: Store saved and completed ID arrays as JSON in local storage.
 function saveFavorites() {
     localStorage.setItem(
         "bloomFavorites",
@@ -333,6 +344,7 @@ function saveFavorites() {
 }
 
 
+// Purpose: Restore saved collections, falling back to empty arrays for invalid stored data.
 function loadFavorites() {
     try {
         const favorites = JSON.parse(localStorage.getItem("bloomFavorites"));
@@ -348,66 +360,15 @@ function loadFavorites() {
 
 
 // ==================================================
-// 17. COMPARE ACTIVITIES
-// Purpose: Let visitors select activities and compare their details.
-// ==================================================
-
-function toggleComparison(activityId) {
-
-    // TODO: Check whether the activity is already selected
-
-    // TODO: Add or remove the activity ID
-
-    // TODO: Limit the number of activities selected
-
-    // TODO: Update the compare button appearance
-
-    // TODO: Call displayComparison()
-
-}
-
-
-function displayComparison() {
-
-    // TODO: Find the selected activity objects
-
-    // TODO: Clear the previous comparison results
-
-    // TODO: Display selected activities side by side
-
-    // TODO: Compare titles
-
-    // TODO: Compare time
-
-    // TODO: Compare cost when available
-
-    // TODO: Compare difficulty when available
-
-    // TODO: Compare other relevant details
-
-}
-
-
-function clearComparison() {
-
-    // TODO: Empty the comparison array
-
-    // TODO: Clear the comparison results
-
-    // TODO: Reset the compare buttons
-
-}
-
-
-
-// ==================================================
 // 18. ACTIVITY DETAILS
 // Purpose: Show more information when a visitor views an activity.
 // ==================================================
 
+// Purpose: Outline: an optional on-page activity detail view.
 function viewActivity(activityId) {
 
-    // TODO: Find the activity using its ID
+    // TODO: First decide whether an on-page detail view is needed; existing cards already support external tutorial links.
+    // TODO: If you keep this feature, find the activity using its ID.
 
     // TODO: Research the find() array method
 
@@ -422,6 +383,7 @@ function viewActivity(activityId) {
     // TODO: Decide how visitors close the activity details
 
 }
+// Purpose: Build shared card HTML; inGarden enables completion controls.
 function createActivityCard(activity, inGarden = false) {
     const saved = isFavorite(activity.id);
     const completed= completedActivities.includes(activity.id);
@@ -478,7 +440,7 @@ function createActivityCard(activity, inGarden = false) {
 // 19. HOME PAGE FUNCTIONALITY
 // Purpose: Load homepage-only features such as the featured activity cards.
 // ==================================================
-// generates and displayse the activity cards on the homepage
+// Purpose: Display activities marked as featured on the homepage.
 function displayFeaturedActivities() {
 
     const featuredGrid = document.querySelector("#featured-grid");
@@ -491,7 +453,7 @@ function displayFeaturedActivities() {
         .join("");
 
 }
-//randomly selects and displays a daily bloom message
+// Purpose: Choose and display a Daily Bloom message.
 function displayDailyBloom(){
     const result= document.querySelector(
         "#daily-bloom-result"
@@ -500,16 +462,11 @@ function displayDailyBloom(){
     result.textContent=getRandomItem(dailyBlooms);
 }
 
-//loads homepage features
+// Purpose: Initialize the homepage cards and daily message; shared listeners are connected separately.
 function initializeHome() {
 
     displayFeaturedActivities();
     displayDailyBloom();
-    // TODO: Connect homepage category links
-
-    // TODO: Connect homepage search
-
-    // TODO: Connect homepage Surprise Me
 
 }
 
@@ -520,6 +477,7 @@ function initializeHome() {
 // Purpose: Prepare the garden page and its garden activity filters.
 // ==================================================
 
+// Purpose: Display discovery results and the selected personal collection.
 function initializeGarden() {
     updateResults();
     displayFavorites();
@@ -538,12 +496,9 @@ function initializeGarden() {
 // Purpose: Prepare the crafting page and its crafting activity filters.
 // ==================================================
 
+// Purpose: Display craft cards; remaining TODOs guide page-specific controls.
 function initializeCrafting() {
     displayActivities(craftingActivities, "#crafting-grid");  
-
-    // TODO: Load crafting activities
-
-    // TODO: Display crafting activity cards
 
     // TODO: Prepare craft type filters
 
@@ -551,7 +506,8 @@ function initializeCrafting() {
 
     // TODO: Prepare materials filters
 
-    // TODO: Prepare cost filters
+    // TODO: Keep filter names consistent across crafting.html, getSelectedFilters(), and the activity data.
+    // TODO: Add season and time filtering if included in your craft design.
 
 }
 
@@ -562,32 +518,31 @@ function initializeCrafting() {
 // Purpose: Prepare the faith page, activities, scriptures, and reflections.
 // ==================================================
 
+// Purpose: Outline: choose a scripture and display its text and reference.
 function displayRandomScripture() {
 
-    // TODO: Call getRandomItem() with the scriptures array
+    // TODO: Create a scripture collection with text and reference fields, then choose an entry with getRandomItem().
 
-    // TODO: Display the selected scripture
+    // TODO: Select #scripture-result, guard against a missing element, and display the selected text.
 
     // TODO: Display the scripture reference
 
 }
 
 
+// Purpose: Outline: choose and display a personal reflection question.
 function displayReflectionPrompt() {
 
-    // TODO: Call getRandomItem() with reflectionPrompts
+    // TODO: Create a reflectionPrompts collection, then choose a prompt with getRandomItem().
 
-    // TODO: Display the selected reflection question
+    // TODO: Add a prompt element in faith.html, then select it safely and display the question.
 
 }
 
 
+// Purpose: Display faith cards and outline scripture, reflection, and filter setup.
 function initializeFaith() {
     displayActivities(faithActivities, "#faith-grid");
-
-    // TODO: Load faith activities
-
-    // TODO: Display faith activity cards
 
     // TODO: Prepare spiritual topic filters
 
@@ -595,7 +550,7 @@ function initializeFaith() {
 
     // TODO: Display an initial reflection prompt
 
-    // TODO: Connect faith-specific buttons
+    // TODO: In setupEventListeners(), guard and connect the scripture and reflection buttons.
 
 }
 
@@ -606,6 +561,7 @@ function initializeFaith() {
 // Purpose: Prepare the family page and its family activity features.
 // ==================================================
 
+// Purpose: Optional outline: display a separate family challenge if retained.
 function displayFamilyChallenge() {
 
     // TODO: Call getRandomItem() with familyChallenges
@@ -615,21 +571,19 @@ function displayFamilyChallenge() {
 }
 
 
+// Purpose: Outline: choose and display a family conversation question.
 function displayConversationStarter() {
 
-    // TODO: Call getRandomItem() with conversationStarters
+    // TODO: Create a conversationStarters collection, then choose a question with getRandomItem().
 
-    // TODO: Display the selected question
+    // TODO: Select #conversation-result, guard against a missing element, and display the question.
 
 }
 
 
+// Purpose: Display family cards and outline filters and conversation setup.
 function initializeFamily() {
      displayActivities(familyActivities, "#family-grid");
-
-    // TODO: Load family activities
-
-    // TODO: Display family activity cards
 
     // TODO: Prepare age filters
 
@@ -637,11 +591,11 @@ function initializeFamily() {
 
     // TODO: Prepare indoor and outdoor filters
 
-    // TODO: Display an initial family challenge
+    // Optional: Initialize a Family Challenge only if you keep it separate from the Adventure Jar.
 
     // TODO: Display an initial conversation question
 
-    // TODO: Connect family-specific buttons
+    // TODO: In setupEventListeners(), guard and connect the conversation button; reuse surpriseMe() for the Adventure Jar.
 
 }
 
@@ -652,6 +606,7 @@ function initializeFamily() {
 // Purpose: Connect clicks and form actions to the functions that respond to them.
 // ==================================================
 
+// Purpose: Connect existing controls and delegated card buttons; guard page-specific elements.
 function setupEventListeners() {
 
     const searchForm = document.querySelector("#search-form");
@@ -695,6 +650,7 @@ function setupEventListeners() {
         gardenView = "completed";
         displayFavorites();
     });
+    // TODO: Before connecting child-page filters, read their fields and route results to their own grid; updateResults currently targets Garden.
     const filterForm =document.querySelector("#filter-form");
     if(filterForm){
         filterForm.addEventListener("submit",event =>{
@@ -703,6 +659,7 @@ function setupEventListeners() {
         });
         filterForm.addEventListener("reset",resetFilters);
     }
+    // TODO: These tab listeners repeat the listeners above. Keep one listener for each tab.
     const savedTab = document.querySelector("#saved-tab");
     const completedTab =document.querySelector("#completed-tab");
     if (savedTab){
@@ -714,6 +671,7 @@ function setupEventListeners() {
     }
     if(completedTab){
         completedTab.addEventListener('click',()=>{
+            // TODO: Update gardenView here; gardenActivities is imported activity data and cannot be reassigned.
             gardenActivities="completed";
             displayFavorites();
         });
@@ -730,7 +688,7 @@ function setupEventListeners() {
 // 25. INITIALIZE THE WEBSITE
 // Purpose: Start the correct JavaScript features when a page loads.
 // ==================================================
-// determines which page to initialize/use
+// Purpose: Load saved IDs, connect shared controls, and initialize the current page.
 function initializePage() {
     loadFavorites();
     setupEventListeners();
@@ -759,6 +717,6 @@ function initializePage() {
 // 26. START THE PROGRAM
 // Purpose: Begin the website setup after the JavaScript file loads.
 // ==================================================
-//starts the websites process 
+// Start the page after this module and its imports have loaded.
 
 initializePage();

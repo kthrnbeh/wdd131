@@ -1,3 +1,5 @@
+// Data guide: Keep IDs unique across all arrays. Reuse matching category and mood values.
+// TODO: For new filter fields, choose consistent property names in the data, HTML controls, and JavaScript.
 // Purpose: Store garden activities so the website can display and link to them.
 export const gardenActivities = [
     {
@@ -72,7 +74,8 @@ export const craftingActivities = [
 ];
 
 // TODO: Add Watercolor Art and Floral Embroidery.
-// Include unique IDs, existing image paths, URLs chosen by you, featured status, materials, difficulty, season, and time.
+// Include unique IDs, existing images, mood, featured status, materials, difficulty, season, and time.
+// Optional tutorial URLs should point to resources you have reviewed; cards already handle missing URLs.
 
 // Purpose: Store family activities so visitors can find activities to do together.
 export const familyActivities = [

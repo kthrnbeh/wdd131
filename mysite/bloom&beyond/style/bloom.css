@@ -220,21 +220,13 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.primary-button {
-    /* TODO: Add the primary-button styles if this class is used. */
-}
 
-.secondary-button {
-    /* TODO: Add the secondary-button styles if this class is used. */
-}
 
-.favorite-button {
-    /* TODO: Add favorite-button styles when favorite controls are implemented. */
-}
 
-.compare-button {
-    /* TODO: Add compare-button styles if optional comparison is kept. */
-}
+
+
+
+
 
 
 /* ==================================================
@@ -471,21 +463,13 @@ margin-top: auto;
 }
 
 
-/* ==================================================
-   14. SHARED COMPARISON SECTION
-   ================================================== */
 
-#compare {
-    /* TODO: Add styling only if optional comparison is kept. */
-}
 
-#compare-results {
-    /* TODO: Add a comparison layout only if optional comparison is kept. */
-}
 
-.compare-card {
-    /* TODO: Add comparison card styling only if optional comparison is kept. */
-}
+
+
+
+
 
 
 /* ==================================================
@@ -497,13 +481,9 @@ margin-top: auto;
    color: var(--accent3);
 }
 
-.compare-active {
-    /* TODO: Add selected comparison styling only if optional comparison is kept. */
-}
 
-#empty-results {
-    /* TODO: Add shared alignment, color, and spacing for no-results messages. */
-}
+
+/* TODO (#empty-results): Add shared alignment, color, and spacing for no-results messages. */
 
 .results-count {
     font-size: 0.9rem;
@@ -687,29 +667,17 @@ margin-top: auto;
    crafting.html
    ================================================== */
 
-#crafting-intro {
-    /* TODO: Add the Crafting hero layout. */
-}
+/* TODO: Reuse .page-intro in crafting.html before adding page-specific hero styles. */
 
-#crafting-categories {
-    /* TODO: Add layout for the crafting category cards. */
-}
+/* TODO (#crafting-categories): Add layout for the crafting category cards. */
 
-#crafting-projects {
-    /* TODO: Add layout for crafting results and empty states. */
-}
+/* TODO (#crafting-projects): Add layout for crafting results and empty states. */
 
-#crafting-grid {
-    /* TODO: Add crafting-specific grid changes only if needed. */
-}
 
-.materials-list {
-    /* TODO: Style materials only when crafting data uses this element. */
-}
 
-#inspiration {
-    /* TODO: Style optional inspiration content if it is kept. */
-}
+/* TODO (.materials-list): Style materials only when crafting data uses this element. */
+
+/* TODO (#inspiration): Style optional inspiration content if it is kept. */
 
 
 /* ==================================================
@@ -717,41 +685,23 @@ margin-top: auto;
    faith.html
    ================================================== */
 
-#faith-intro {
-    /* TODO: Add the Faith hero layout. */
-}
+/* TODO: Reuse .page-intro in faith.html before adding page-specific hero styles. */
 
-#faith-categories {
-    /* TODO: Add layout for the faith category cards. */
-}
+/* TODO (#faith-categories): Add layout for the faith category cards. */
 
-#scripture-inspiration {
-    /* TODO: Style the Daily Scripture panel. */
-}
+/* TODO (#scripture-inspiration): Style the Daily Scripture panel. */
 
-#scripture-result {
-    /* TODO: Style the displayed scripture text and reference. */
-}
+/* TODO (#scripture-result): Style the displayed scripture text and reference. */
 
-#faith-activities {
-    /* TODO: Add layout for faith results and empty states. */
-}
+/* TODO (#faith-activities): Add layout for faith results and empty states. */
 
-#faith-grid {
-    /* TODO: Add faith-specific grid changes only if needed. */
-}
 
-#reflection {
-    /* TODO: Style the Personal Reflection panel. */
-}
 
-#resources {
-    /* TODO: Style the spiritual resource links section. */
-}
+/* TODO (#reflection): Style the Personal Reflection panel. */
 
-#resources a {
-    /* TODO: Style resource links for clear, accessible interaction. */
-}
+/* TODO (#resources): Style the spiritual resource links section. */
+
+/* TODO (#resources a): Style resource links for clear, accessible interaction. */
 
 
 /* ==================================================
@@ -759,37 +709,21 @@ margin-top: auto;
    family.html
    ================================================== */
 
-#family-intro {
-    /* TODO: Add the Family hero layout. */
-}
+/* TODO: Reuse .page-intro in family.html before adding page-specific hero styles. */
 
-#family-categories {
-    /* TODO: Add layout for the family category cards. */
-}
+/* TODO (#family-categories): Add layout for the family category cards. */
 
-#family-activities {
-    /* TODO: Add layout for family results and empty states. */
-}
+/* TODO (#family-activities): Add layout for family results and empty states. */
 
-#family-grid {
-    /* TODO: Add family-specific grid changes only if needed. */
-}
 
-#family-challenge {
-    /* TODO: Style this optional feature only if it is kept. */
-}
 
-#challenge-result {
-    /* TODO: Style the optional challenge result. */
-}
+/* TODO (#family-challenge): Style this optional feature only if it is kept. */
 
-#conversation {
-    /* TODO: Style the Conversation Corner section. */
-}
+/* TODO (#challenge-result): Style the optional challenge result. */
 
-#conversation-result {
-    /* TODO: Style the displayed conversation question. */
-}
+/* TODO (#conversation): Style the Conversation Corner section. */
+
+/* TODO (#conversation-result): Style the displayed conversation question. */
 
 
 /* ==================================================
