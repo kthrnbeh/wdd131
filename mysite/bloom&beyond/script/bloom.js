@@ -811,7 +811,13 @@ function setupEventListeners() {
         filterForm.addEventListener("reset",resetFilters);
     }
     const sort=document.querySelector("#sort");
-
+    if (sort){
+        sort.addEventListener("change",updateResults);
+    }
+document.querySelectorAll('#site-navigation a').forEach(link => {
+    const linkedPage =link.getAttribute('href');
+    
+})
 }
        
     
