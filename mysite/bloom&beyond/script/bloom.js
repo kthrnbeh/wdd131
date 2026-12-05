@@ -247,6 +247,7 @@ function filterActivities(activities, filters) {
             activity.topic === filters.topic) &&
 
         (!filters.ageGroup ||
+            activity.ageGroup === "All Ages" ||
             activity.ageGroup === filters.ageGroup) &&
 
         (!filters.budget ||
