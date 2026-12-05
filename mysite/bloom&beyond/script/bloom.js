@@ -663,8 +663,9 @@ function displayRandomScripture() {
     const result=document.querySelector("#scripture-result");
     if(!result)return;
     const scripture=getRandomItem(scriptures);
-    
-
+    if(!scripture) return;
+    result.innerHtml `<block>$[scripture.text]<block>
+    <p>$[scripture.reference]</p>`;
 
 }
 
