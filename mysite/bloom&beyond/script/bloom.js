@@ -226,14 +226,10 @@ function handleSearch(event) {
 // ==================================================
 
 function getSelectedFilters() {
-
-    // TODO: Read the selected form values
-
-    // TODO: Identify which filters exist on this page
-
-    // TODO: Store the selected values in an object
-
-    // TODO: Return the filter object
+    return{
+        interest:document("#interest")?.value|| "",
+        mood:document.querySelector("#mood")?.value ||
+    }
 
 }
 
