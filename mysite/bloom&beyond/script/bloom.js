@@ -373,7 +373,6 @@ function surpriseMe() {
     const activity = getRandomItem(activities);
     displaySurprise(activity);
 
-    // TODO: Decide whether Surprise Me should use selected filters.
 
 }
 
@@ -443,9 +442,15 @@ function displayFavorites() {
     if (!grid || !heading) return;
     const showingCompleted = gardenView === "completed";
     heading.textContent = showingCompleted ? "Completed Activities" : "Ideas Waiting to Bloom";
+
     const ids = showingCompleted ? completedActivities :
         favoriteActivities.filter(id => !completedActivities.includes(id));
+
     const activities = allActivities.filter(activity => ids.includes(activity.id));
+    const savedTab =document.querySelector("#saved-tab");
+    const completedTab=document.querySelector("#completed-tab");
+    
+
     if (activities.length === 0) {
         grid.innerHTML = `<p class="empty-message">${showingCompleted
             ? "Your completed activities will appear here."
