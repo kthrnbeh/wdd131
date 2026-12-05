@@ -197,7 +197,7 @@ function displayActivities() {
 function handleSearch(event) {
     event.preventDefault();
     const input= document.querySelector("#search-input");
-    const searchTerm =input.ariaValueMax.trim();
+    const searchTerm = input.value.trim();
     if(searchTerm ==="") {
         document.querySelector("#search-results").textContent ="";
         return;
