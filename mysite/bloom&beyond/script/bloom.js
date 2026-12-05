@@ -515,23 +515,9 @@ function loadFavorites() {
 // Purpose: Show more information when a visitor views an activity.
 // ==================================================
 
-// Purpose: Outline: an optional on-page activity detail view.
+// Purpose:checks whether activity has been saved
 function viewActivity(activityId,inGarden=false) {
-
-    // TODO: First decide whether an on-page detail view is needed; existing cards already support external tutorial links.
-    // TODO: If you keep this feature, find the activity using its ID.
-
-    // TODO: Research the find() array method
-
-    // TODO: Display the full activity information
-
-    // TODO: Display instructions
-
-    // TODO: Display materials if available
-
-    // TODO: Display additional resources if available
-
-    // TODO: Decide how visitors close the activity details
+const saved=isFavorite(avtivity.id);
 
 }
 // Purpose: Build shared card HTML; inGarden enables completion controls.
