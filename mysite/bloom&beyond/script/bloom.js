@@ -248,6 +248,16 @@ function filterActivities(activities, filters) {
     );
 }
 
+// Purpose: Sort activities alphabetically or by their estimated time
+function sortActivities(activities,sortBy){
+    const sortedActivities =[...activities];
+switch(sortBy){
+    case "name":
+        return sortActivities.sort((a,b) =>
+        a.little.localCompare(b.title));
+}
+
+}
 
 // Purpose: Filter all categories into the Garden discovery grid.
 function updateResults() {
