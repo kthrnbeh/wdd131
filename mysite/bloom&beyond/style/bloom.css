@@ -286,9 +286,15 @@ button:disabled {
    8. SHARED SEARCH SECTION
    ================================================== */
 .site-navigation{
+    display: auto;
     margin-left:auto;
     text-align: center;
 
+}
+.site-navigation.open{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 .menu-toggle{
     font-size: 1.25rem;
@@ -914,13 +920,14 @@ footer a:hover {
     .featured-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .site-navigation{
-        margin-left: auto;
-        align-self: flex-end;
-        margin-bottom: 1px;
-        transform:none;
-       
-    }
+ .site-navigation,
+.site-navigation.open {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    margin-left: auto;
+    gap: 0.5rem;
+}
     #search{
         margin-left: auto;
     }
