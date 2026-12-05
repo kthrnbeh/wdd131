@@ -326,7 +326,10 @@ function selectCategory(category) {
    } else{
     selectCategory=category;
    }
-   
+   document.querySelector("[data-category]").forEach(button =>{
+    const active=button.dataset.category === selectedCategory;
+   })
+
 }
 
 
