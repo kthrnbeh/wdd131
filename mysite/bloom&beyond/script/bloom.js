@@ -95,14 +95,11 @@ let gardenView="saved";
 let selectedCategory="";
 
 
-// ==================================================
-// 6. DOM ELEMENTS
-// Purpose: Select HTML elements so JavaScript can read or update them.
-// ==================================================
 
 
 
-==================================================
+
+
 // 7. DETECT THE CURRENT PAGE
 // Purpose: Identify which page is open so the correct activities can be used.
 // ==================================================
@@ -132,10 +129,6 @@ function getPageActivities(page) {
     }
 
 }
-
-
-
-
 
 
 
@@ -211,9 +204,23 @@ function handleSearch(event) {
 // Purpose: Read the Garden dropdowns; missing controls have no restriction.
 function getSelectedFilters() {
     return {
+        //garden filters
         interest: document.querySelector("#interest")?.value || "",
         mood: document.querySelector("#mood")?.value || "",
-        time: document.querySelector("#time")?.value || ""
+        time: document.querySelector("#time")?.value || "",
+
+        //crafting filters
+        materials:document.querySelector("#materials")?.value ||"",
+        difficulty:document.querySelector("#difficulty")?.value ||"",
+        season:document.querySelector("#season")?.value ||"",
+
+        //faith filters
+        topic:document.querySelector("#topic")?.value ||"", 
+        ageGroup:document.querySelector("#ageGroup")?.value ||"",
+        
+        //family filters
+        budget:document.querySelector("#budget")?.value ||"",
+        setting:document.querySelector("#setting")?.value ||"",
     };
 }
 
