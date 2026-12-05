@@ -682,15 +682,10 @@ function displayReflectionPrompt() {
 
 // Purpose: Display faith cards and outline scripture, reflection, and filter setup.
 function initializeFaith() {
-    displayActivities(faithActivities, "#faith-grid");
+  updateResults();
+  displayRandomScripture();
+  displayReflectionPrompt();
 
-    // TODO: Prepare spiritual topic filters
-
-    // TODO: Display an initial scripture
-
-    // TODO: Display an initial reflection prompt
-
-    // TODO: In setupEventListeners(), guard and connect the scripture and reflection buttons.
 
 }
 
