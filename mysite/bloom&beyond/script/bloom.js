@@ -790,5 +790,5 @@ function initializePage() {
 // Purpose: Begin the website setup after the JavaScript file loads.
 // ==================================================
 //starts the websites process 
-displayDailyBloom();
+
 initializePage();
