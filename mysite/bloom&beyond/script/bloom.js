@@ -734,10 +734,17 @@ function initializeFamily() {
 function setupEventListeners() {
 
     const searchForm = document.querySelector("#search-form");
+
     const dailyBloomButton = document.querySelector("#daily-bloom-button");
+
     const surpriseButton = document.querySelector("#surprise-button");
+    
     const menuButton = document.querySelector(".menu-toggle");
+    
     const navigation = document.querySelector("#site-navigation");
+    const scripureButton =document.querySelector("#scripture=button");
+    const reflectionButton =document.querySelector("#reflection-button");
+     const conversationButton =document.querySelector("#convo-button")
 
     if (searchForm) {
         searchForm.addEventListener("submit", handleSearch);
@@ -759,6 +766,7 @@ function setupEventListeners() {
             menuButton.setAttribute("aria-expanded", isOpen);
 
         });
+    
     }
     document.addEventListener("click", event => {
         const favorite = event.target.closest("[data-favorite]");
@@ -774,7 +782,7 @@ function setupEventListeners() {
         gardenView = "completed";
         displayFavorites();
     });
-    // TODO: Before connecting child-page filters, read their fields and route results to their own grid; updateResults currently targets Garden.
+    
     const filterForm =document.querySelector("#filter-form");
     if(filterForm){
         filterForm.addEventListener("submit",event =>{
