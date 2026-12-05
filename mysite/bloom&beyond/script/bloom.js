@@ -703,35 +703,25 @@ function setupEventListeners() {
         });
         filterForm.addEventListener("reset",resetFilters);
     }
+    const savedTab = document.querySelector("#saved-tab");
+    const completedTab =document.querySelector("#completed-tab");
+    if (savedTab){
+        savedTab.addEventListener('click',() =>{
+            gardenView ="saved";
+            displayFavorites();
+        });
+
+    }
+    if(completedTab){
+        completedTab.addEventListener('click',()=>{
+            gardenActivities="completed";
+            displayFavorites();
+        });
+    }
 }
        
     
-    
-    // TODO: Check whether each HTML element exists
-    // before adding its event listener
-
-    // TODO: Listen for search input or search button clicks
-
-    // TODO: Listen for filter form submission
-
-    // TODO: Prevent unwanted page refreshes
-
-    // TODO: Listen for reset filter button clicks
-
-    // TODO: Listen for Surprise Me button clicks
-
-    // TODO: Listen for category selection
-
-    // TODO: Handle dynamically generated favorite buttons
-
-    // TODO: Handle dynamically generated compare buttons
-
-    // TODO: Handle activity details buttons
-
-    // TODO: Listen for clear comparison button clicks
-
-    // TODO: Connect page-specific event listeners
-
+   
 
 
 
