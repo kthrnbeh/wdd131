@@ -5,25 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- TODO: Add page title -->
-     <title>Bloom & Beyond - Garden</title>
+    <title>Bloom & Beyond</title>
 
-    <!-- TODO: Link CSS file -->
     <link rel="stylesheet" href="style/bloom.css">
-     <script src="script/bloom.js" type="module"></script>
-
-    <!-- TODO: Add Google Fonts -->
+    <script src="script/bloom.js" type="module"></script>
 
 </head>
 
 <body>
 
-    <!-- ========== HEADER ========== -->
-    <header>
+    <header class="homepage-header">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation menu">
+            ☰ Menu
+        </button>
 
-        <!-- TODO: Add logo -->
+        <div class="brand">
+            <img src="images/logo.svg" alt="Bloom &amp; Beyond logo" />
+            <h1>Bloom & Beyond</h1>
+            <p>Discover how you flourish</p>
+        </div>
 
-        <nav>
+        <nav id="site-navigation" class="site-navigation">
             <a href="index.html">Home</a>
             <a href="garden.html">Garden</a>
             <a href="crafting.html">Crafting</a>
@@ -31,6 +33,13 @@
             <a href="family.html">Family</a>
         </nav>
 
+        <section id="search">
+            <form id="search-form">
+                <label for="search-input">Find Your Inspiration</label>
+                <input type="search" id="search-input" placeholder="Search activities...">
+                <button type="submit">Search</button>
+            </form>
+        </section>
     </header>
 
 
