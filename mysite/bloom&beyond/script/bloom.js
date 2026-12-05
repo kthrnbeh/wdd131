@@ -810,6 +810,7 @@ function setupEventListeners() {
         });
         filterForm.addEventListener("reset",resetFilters);
     }
+    const sort=document.querySelector("#sort");
 
 }
        
