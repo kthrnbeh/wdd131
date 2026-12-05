@@ -152,7 +152,7 @@ return `
 
 // Purpose: Filter featured activities and place their cards into the homepage grid.
 
-function displayActivities(activities) {
+function displayActivities(activities,selector="#search-results") {
     const results = document.querySelector(
         "#search-results"
     );
@@ -164,13 +164,7 @@ function displayActivities(activities) {
         return;
     }
 
-    results.innerHTML = `
-        <h2>Search Results</h2>
-
-        <div class="featured-grid">
-            ${activities.map(createActivityCard).join("")}
-        </div>
-    `;
+    results.innerHTML = activities.map(createActivityCard).join("");
 
 
 }
