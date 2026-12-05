@@ -912,13 +912,19 @@ footer a:hover {
     .featured-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
- .site-navigation,
-.site-navigation.open {
-    display: flex;
-    flex-direction: row;
-    width: auto;
-    margin-left: auto;
-    gap: 0.5rem;
+    #activity-grid,
+    #crafting-grid,
+    #faith-grid,
+    #family-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-navigation,
+    .site-navigation.open {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        margin-left: auto;
+        gap: 0.5rem;
 }
     #search{
         margin-left: auto;
