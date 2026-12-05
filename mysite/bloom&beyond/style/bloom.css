@@ -312,8 +312,6 @@ button:disabled {
     gap:0.5rem;
 }
 #search-form label {
-   
-    align-self: right;
     width: 100%;
     font-size: 1.5rem;
 }
@@ -354,7 +352,6 @@ font-size:0.9rem;
     border-radius: var(--border-radius);
     padding: 0.75rem;
     text-align: center;
-    display: block;
     transition: transform 0.2s, box-shadow 0.2s ;
 
 }
@@ -442,7 +439,7 @@ font-size:0.9rem;
     background-color: var(--accent3);
     color: var(--accent2);
 }
-#suprise result{
+#surprise-result{
     margin-top: 1rem;
 }
 
@@ -581,7 +578,7 @@ margin-top: auto;
    index.html
    ================================================== */
 
-.hero {
+#hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
@@ -638,14 +635,14 @@ margin-top: auto;
     border: 1px solid var(--primary-color);
     border-radius: 8px;
     padding: 1rem;
-    margin-top: 1rem 0;
+    margin: 1rem 0;
 }
 #daily-bloom-button {
     background-color: var(--primary-color);
     color: var(--accent3);
     
 }
-#daily-bloom-button,#suprise-button{
+#daily-bloom-button,#surprise-button{
     width:auto;
 }
 
@@ -904,7 +901,7 @@ footer a:hover {
     h2{
         font-size: 1.75rem;
     }
-    .hero {
+    #hero {
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
     }
