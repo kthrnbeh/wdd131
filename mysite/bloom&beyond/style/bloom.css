@@ -850,9 +850,13 @@ footer a:hover {
     h2{
         font-size: 1.75rem;
     }
-   .featured-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+   .featured-grid,
+    #activity-grid,
+    #crafting-grid,
+    #faith-grid,
+    #family-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
     .menu-toggle{
         position:absolute;
         left:50%;
