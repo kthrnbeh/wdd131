@@ -97,7 +97,8 @@ function getPageActivities(page) {
 
 
 // Purpose: Place activity cards in the results container supplied by the caller.
-function displayActivities(activities,selector="#search-results") {
+function displayActivities(activities, selector = "#search-results") {
+
     const results = document.querySelector(selector);
 
     if (!results) return;
@@ -107,9 +108,20 @@ function displayActivities(activities,selector="#search-results") {
         return;
     }
 
-    results.innerHTML = activities.map(activity => createActivityCard(activity)).join("");
+    const cards = activities
+        .map(activity => createActivityCard(activity))
+        .join("");
 
-
+    if (selector === "#search-results") {
+        results.innerHTML = `
+            <h2>Search Results</h2>
+            <div class="activity-grid">
+                ${cards}
+            </div>
+        `;
+    } else {
+        results.innerHTML = cards;
+    }
 }
 
 
@@ -277,7 +289,7 @@ function toggleFavorite(activityId) {
         const saved = isFavorite(activityId);
         button.classList.toggle("favorite-active", saved);
         button.setAttribute("aria-pressed", saved);
-        button.textContent = saved ? "Remove" : "Save Idea";
+        button.textContent = saved ? "♥ Saved" : "♡ Save Idea";
     });
 }
 // Purpose: Toggle an activity ID in the completed collection and refresh My Garden.
@@ -659,23 +671,7 @@ function setupEventListeners() {
         });
         filterForm.addEventListener("reset",resetFilters);
     }
-    // TODO: These tab listeners repeat the listeners above. Keep one listener for each tab.
-    const savedTab = document.querySelector("#saved-tab");
-    const completedTab =document.querySelector("#completed-tab");
-    if (savedTab){
-        savedTab.addEventListener('click',() =>{
-            gardenView ="saved";
-            displayFavorites();
-        });
 
-    }
-    if(completedTab){
-        completedTab.addEventListener('click',()=>{
-            // TODO: Update gardenView here; gardenActivities is imported activity data and cannot be reassigned.
-            gardenActivities="completed";
-            displayFavorites();
-        });
-    }
 }
        
     
