@@ -488,19 +488,20 @@ function saveFavorites() {
 }catch(error){
     console.warn("unable to save activities, error.",error)
 }
-
-
-
 }
 
 
-// Purpose: Restore saved collections, falling back to empty arrays for invalid stored data.
+// Purpose: Atempts to retrieve previously saved info.
 function loadFavorites() {
     try {
         const favorites = JSON.parse(localStorage.getItem("bloomFavorites"));
+
         const completed = JSON.parse(localStorage.getItem("bloomCompleted"));
+
         favoriteActivities = Array.isArray(favorites) ? favorites : [];
+
         completedActivities = Array.isArray(completed) ? completed : [];
+
     } catch (error) {
         favoriteActivities = [];
         completedActivities = [];
@@ -515,7 +516,7 @@ function loadFavorites() {
 // ==================================================
 
 // Purpose: Outline: an optional on-page activity detail view.
-function viewActivity(activityId) {
+function viewActivity(activityId,inGarden=false) {
 
     // TODO: First decide whether an on-page detail view is needed; existing cards already support external tutorial links.
     // TODO: If you keep this feature, find the activity using its ID.
