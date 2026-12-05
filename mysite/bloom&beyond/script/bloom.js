@@ -453,6 +453,10 @@ function displayFavorites() {
         saveTab.classList.toggle('active',!showingCompleted);
         savedTab.setAttribute("aria-pressed",!showingCompleted);
     }
+    if(completedTab){
+        completedTab.classList.toggle("active",showingCompleted);
+        completedTab.setAttribute("aria-pressed",showingCompleted)
+    }
 
     if (activities.length === 0) {
         grid.innerHTML = `<p class="empty-message">${showingCompleted
