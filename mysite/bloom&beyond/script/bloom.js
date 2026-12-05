@@ -321,9 +321,12 @@ function resetFilters(event) {
 
 // Purpose: Outline: apply a category choice when category controls are implemented.
 function selectCategory(category) {
-    // TODO 1: Store the selected category in the filter state.
-    // TODO 2: Update the category appearance and refresh the results.
-
+   if(selectedCategory=== category){
+    selectCategory="";
+   } else{
+    selectCategory=category;
+   }
+   
 }
 
 
