@@ -367,6 +367,8 @@ function getRandomItem(items) {
 // ==================================================
 function surpriseMe() {
     const activities = getPageActivities(detectPage());
+    const filters =getSelectedFilters();
+    
     const activity = getRandomItem(activities);
     displaySurprise(activity);
 
