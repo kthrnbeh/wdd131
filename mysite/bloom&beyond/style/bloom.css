@@ -449,7 +449,10 @@ font-size:0.9rem;
 /* ==================================================
    12. SHARED ACTIVITY GRIDS
    ================================================== */
-.featured-grid {
+.featured-grid, #activity-grid,
+#crafting-grid,
+#faith-grid,
+#family-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing);
@@ -459,18 +462,6 @@ font-size:0.9rem;
 
 
 
-#activity-grid,
-#crafting-grid,
-#faith-grid,
-#family-grid {
-    /* TODO: CSS Grid */
-
-    /* TODO: Responsive columns */
-
-    /* TODO: Gap between cards */
-
-    /* TODO: Alignment */
-}
 
 
 /* ==================================================
