@@ -449,7 +449,10 @@ function displayFavorites() {
     const activities = allActivities.filter(activity => ids.includes(activity.id));
     const savedTab =document.querySelector("#saved-tab");
     const completedTab=document.querySelector("#completed-tab");
-    
+    if(saveTab){
+        saveTab.classList.toggle('active',!showingCompleted);
+        savedTab.setAttribute("aria-pressed",!showingCompleted);
+    }
 
     if (activities.length === 0) {
         grid.innerHTML = `<p class="empty-message">${showingCompleted
