@@ -44,19 +44,7 @@ const allActivities =[
 // Purpose: Keep track of information that changes while the visitor uses the site.
 // ==================================================
 
-// TODO: Create a variable for the current page
-
-// TODO: Create a variable for the current activities
-
-// TODO: Create a variable for filtered activities
-
-// TODO: Create an array for favorite activities
-
-// TODO: Create an array for selected comparison activities
-
-// TODO: Create a variable for the search value
-
-// TODO: Create an object for selected filters
+// TODO: Add only the shared state needed for the current page, filters, favorites, and comparison.
 
 
 
@@ -65,23 +53,7 @@ const allActivities =[
 // Purpose: Select HTML elements so JavaScript can read or update them.
 // ==================================================
 
-// TODO: Select the search input
-
-// TODO: Select the search button
-
-// TODO: Select the filter form
-
-// TODO: Select the Surprise Me button
-
-// TODO: Select the Surprise Me result container
-
-// TODO: Select the activity grid for the current page
-
-// TODO: Select the empty results container
-
-// TODO: Select the comparison results container
-
-// TODO: Select additional page-specific elements
+// TODO: Select shared and page-specific elements only where a function needs them.
 
 
 
@@ -94,17 +66,10 @@ function detectPage() {
     const page=window.location.pathname.split("/").pop();
     return page || "index.html";
 
-    // TODO: Determine which HTML page is open
-
-    // TODO: Research window.location.pathname
-
-    // TODO: Identify Home, Garden, Crafting, Faith, or Family
-
-    // TODO: Return the current page
-
 }
 
 
+// Purpose: Return the activity array that belongs to the current page.
 function getPageActivities(page) {
     switch(page){
         case "garden.html":
@@ -120,19 +85,11 @@ function getPageActivities(page) {
 
     }
 
-
-    // TODO: Check which page was passed into the function
-
-    // TODO: Select the appropriate activity array
-
-    // TODO: Return that activity array
-
 }
 
 
 
-// Purpose: Turn one activity object  from an Html card .
-
+// Purpose: Generate one HTML activity card from an activity object.
 function createActivityCard(activity) {
 return `
         <article class="activity-card">
@@ -150,9 +107,9 @@ return `
 
 
 
-// Purpose: Filter featured activities and place their cards into the homepage grid.
-
+// Purpose: Place activity cards in the results container supplied by the caller.
 function displayActivities(activities,selector="#search-results") {
+    // TODO: Use the selector parameter instead of the hardcoded search-results selector.
     const results = document.querySelector(
         "#search-results"
     );
@@ -184,27 +141,10 @@ function displayActivities(activities,selector="#search-results") {
         activity.category.toLowerCase().includes(keyword)||
         activity.description.toLowerCase().includes(keyword)
     );
-    // TODO: Convert the search term to lowercase
-
-    // TODO: Remove unnecessary spaces
-
-    // TODO: Search through the activity array
-
-    // TODO: Check activity titles
-
-    // TODO: Check activity descriptions
-
-    // TODO: Check categories
-
-    // TODO: Research includes()
-
-    // TODO: Research filter()
-
-    // TODO: Return matching activities
-
 }
 
 function handleSearch(event) {
+    // TODO: Search the current page's activities and handle pages without a results container.
     event.preventDefault();
     const input= document.querySelector("#search-input");
     const searchTerm = input.value.trim();
@@ -225,66 +165,43 @@ function handleSearch(event) {
 // Purpose: Narrow activities using the choices selected by the visitor.
 // ==================================================
 
+// Purpose: Read the filter values that are available on the current page.
 function getSelectedFilters() {
+    // TODO: Fix the incomplete filter object and add only fields used by the current page.
     return{
         interest:document("#interest")?.value|| "",
         mood:document.querySelector("#mood")?.value ||
+        time:
     }
 
 }
 
 
+// Purpose: Return activities that match the selected filter values.
 function filterActivities(activities, filters) {
+    const selectedFilters = Object.entries(filters).filter(([, value]) =>
+        value !== "" && value !== null && value !== undefined
+    );
 
-    // TODO: Loop through the activities using filter()
-
-    // TODO: Check the category
-
-    // TODO: Check the available time
-
-    // TODO: Check the mood, if applicable
-
-    // TODO: Check difficulty, if applicable
-
-    // TODO: Check cost, if applicable
-
-    // TODO: Check age group, if applicable
-
-    // TODO: Check participants, if applicable
-
-    // TODO: Ignore filters that were not selected
-
-    // TODO: Return matching activities
+    return activities.filter(activity => selectedFilters.every(([property, value]) =>
+        String(activity[property]).toLowerCase() === String(value).toLowerCase()
+    ));
 
 }
 
 
+// Purpose: Combine the current search and filter choices before displaying results.
 function updateResults() {
-
-    // TODO: Get the activities for the current page
-
-    // TODO: Get the current search value
-
-    // TODO: Get the selected filters
-
-    // TODO: Apply the search function
-
-    // TODO: Apply the filter function
-
-    // TODO: Display the final results
+    // TODO 1: Get the current page activities, search value, and selected filters.
+    // TODO 2: Apply search and filters, then display the final results in that page's grid.
 
 }
 
 
+// Purpose: Clear the current filters and refresh the activity results.
 function resetFilters() {
-
-    // TODO: Reset the filter form
-
-    // TODO: Clear selected filter values
-
-    // TODO: Clear the search value if desired
-
-    // TODO: Call updateResults()
+    // TODO 1: Reset the current filter form and search value.
+    // TODO 2: Refresh the activity results.
 
 }
 
@@ -295,15 +212,10 @@ function resetFilters() {
 // Purpose: Let visitors choose a category and refresh the activity results.
 // ==================================================
 
+// Purpose: Store a selected category and refresh the activity results.
 function selectCategory(category) {
-
-    // TODO: Receive the selected category
-
-    // TODO: Update the category filter
-
-    // TODO: Highlight the selected category
-
-    // TODO: Call updateResults()
+    // TODO 1: Store the selected category in the filter state.
+    // TODO 2: Update the category appearance and refresh the results.
 
 }
 
@@ -323,18 +235,6 @@ function getRandomItem(items) {
         Math.random() * items.length
     );
     return items[randomIndex]
-    // TODO: Check whether the array is empty
-
-    // TODO: Generate a random number
-
-    // TODO: Research Math.random()
-
-    // TODO: Research Math.floor()
-
-    // TODO: Use the random number as an array index
-
-    // TODO: Return the selected item
-
 }
 
 
@@ -343,29 +243,17 @@ function getRandomItem(items) {
 // 14. SURPRISE ME FUNCTIONALITY
 // Purpose: Choose and display a random activity for the visitor.
 // ==================================================
-// selects a random activity from all four categories
 function surpriseMe() {
     const activities = getPageActivities(detectPage());
     const activity = getRandomItem(activities);
     dailySuprise(activity);
 
-    // TODO: Determine which page the visitor is on
-
-    // TODO: Get the available activities
-
-    // TODO: Decide whether to respect selected filters
-
-    // TODO: Call getRandomItem()
-
-    // TODO: Handle the situation when no activities match
-
-    // TODO: Display the selected activity
-
-    // TODO: Allow the visitor to generate another activity
+    // TODO: Replace the undefined dailySuprise call with the intended display function.
+    // TODO: Decide whether Surprise Me should use selected filters.
 
 }
 
-// displays the randomly selected activity
+// Purpose: Display a randomly selected activity or a no-results message.
 function displaySurprise(activity) {
 
     const result = document.querySelector("#surprise-result");
@@ -387,39 +275,25 @@ function displaySurprise(activity) {
 // Purpose: Save activities that the visitor wants to find again.
 // ==================================================
 
+// Purpose: Add or remove one activity from the visitor's favorites.
 function toggleFavorite(activityId) {
-
-    // TODO: Check whether the activity is already saved
-
-    // TODO: Add it if it is not saved
-
-    // TODO: Remove it if it is already saved
-
-    // TODO: Update local storage
-
-    // TODO: Update the appearance of favorite buttons
+    // TODO 1: Add or remove the activity ID from the favorites state.
+    // TODO 2: Save the state and update visible favorite buttons.
 
 }
 
 
+// Purpose: Check whether one activity ID is saved as a favorite.
 function isFavorite(activityId) {
-
-    // TODO: Check whether an ID exists in the favorites array
-
-    // TODO: Return true or false
+    // TODO: Return whether the activity ID is present in the favorites state.
 
 }
 
 
+// Purpose: Display the visitor's saved activities or an empty-state message.
 function displayFavorites() {
-
-    // TODO: Retrieve saved activity IDs
-
-    // TODO: Find the matching activity objects
-
-    // TODO: Display the saved activities
-
-    // TODO: Display a message if no favorites exist
+    // TODO 1: Find saved activity objects by ID.
+    // TODO 2: Display the saved cards or an empty-state message.
 
 }
 
@@ -430,26 +304,16 @@ function displayFavorites() {
 // Purpose: Keep saved favorites available after the visitor leaves and returns.
 // ==================================================
 
+// Purpose: Save the favorites state in local storage.
 function saveFavorites() {
-
-    // TODO: Convert favorites into JSON
-
-    // TODO: Research JSON.stringify()
-
-    // TODO: Save favorites using localStorage.setItem()
+    // TODO: Convert the favorites state to JSON and save it with localStorage.
 
 }
 
 
+// Purpose: Load the saved favorites state from local storage.
 function loadFavorites() {
-
-    // TODO: Retrieve favorites using localStorage.getItem()
-
-    // TODO: Research JSON.parse()
-
-    // TODO: Handle the situation when nothing is saved
-
-    // TODO: Restore the favorites array
+    // TODO: Read the saved JSON, handle missing data, and restore the favorites state.
 
 }
 
@@ -457,52 +321,27 @@ function loadFavorites() {
 
 // ==================================================
 // 17. COMPARE ACTIVITIES
-// Purpose: Let visitors select activities and compare their details.
+// Purpose: Let visitors select activities and compare their details. Optional feature.
 // ==================================================
 
+// Purpose: Add or remove one activity from the optional comparison list.
 function toggleComparison(activityId) {
-
-    // TODO: Check whether the activity is already selected
-
-    // TODO: Add or remove the activity ID
-
-    // TODO: Limit the number of activities selected
-
-    // TODO: Update the compare button appearance
-
-    // TODO: Call displayComparison()
+    // TODO 1: Add or remove the activity ID and enforce the assignment's selection limit.
+    // TODO 2: Update button states and refresh the comparison display.
 
 }
 
 
+// Purpose: Display the selected activities for the optional comparison feature.
 function displayComparison() {
-
-    // TODO: Find the selected activity objects
-
-    // TODO: Clear the previous comparison results
-
-    // TODO: Display selected activities side by side
-
-    // TODO: Compare titles
-
-    // TODO: Compare time
-
-    // TODO: Compare cost when available
-
-    // TODO: Compare difficulty when available
-
-    // TODO: Compare other relevant details
+    // TODO: Display the selected activity objects and compare their available details.
 
 }
 
 
+// Purpose: Clear the optional comparison list and its visible results.
 function clearComparison() {
-
-    // TODO: Empty the comparison array
-
-    // TODO: Clear the comparison results
-
-    // TODO: Reset the compare buttons
+    // TODO: Clear comparison state, displayed results, and selected button styles.
 
 }
 
@@ -510,24 +349,12 @@ function clearComparison() {
 
 // ==================================================
 // 18. ACTIVITY DETAILS
-// Purpose: Show more information when a visitor views an activity.
+// Purpose: Show more information when a visitor views an activity. Candidate for removal if unused.
 // ==================================================
 
 function viewActivity(activityId) {
 
-    // TODO: Find the activity using its ID
-
-    // TODO: Research the find() array method
-
-    // TODO: Display the full activity information
-
-    // TODO: Display instructions
-
-    // TODO: Display materials if available
-
-    // TODO: Display additional resources if available
-
-    // TODO: Decide how visitors close the activity details
+    // TODO: Confirm whether this function is still used; external tutorial links may make it unnecessary.
 
 }
 
@@ -537,7 +364,7 @@ function viewActivity(activityId) {
 // 19. HOME PAGE FUNCTIONALITY
 // Purpose: Load homepage-only features such as the featured activity cards.
 // ==================================================
-// generates and displayse the activity cards on the homepage
+// Purpose: Generate and display featured activity cards on the homepage.
 function displayFeaturedActivities() {
 
     const featuredGrid = document.querySelector("#featured-grid");
@@ -550,7 +377,7 @@ function displayFeaturedActivities() {
         .join("");
 
 }
-//randomly selects and displays a daily bloom message
+// Purpose: Select and display a random Daily Bloom message.
 function displayDailyBloom(){
     const result= document.querySelector(
         "#daily-bloom-result"
@@ -559,17 +386,11 @@ function displayDailyBloom(){
     result.textContent=getRandomItem(dailyBlooms);
 }
 
-//loads homepage features
+// Purpose: Start the homepage features that are already available.
 function initializeHome() {
 
     displayFeaturedActivities();
     displayDailyBloom();
-    // TODO: Connect homepage category links
-
-    // TODO: Connect homepage search
-
-    // TODO: Connect homepage Surprise Me
-
 }
 
 
@@ -581,15 +402,8 @@ function initializeHome() {
 
 function initializeGarden() {
     displayActivities(gardenActivities,"#activity-grid");
-    // TODO: Load Garden activities
-
-    // TODO: Display Garden activity cards
-
-    // TODO: Prepare mood filters
-
-    // TODO: Prepare interest filters
-
-    // TODO: Prepare available time filters
+    // TODO: Connect interest, mood, and time filters to the results.
+    // TODO: Connect saved activity display; completed activities remain optional.
 
 }
 
@@ -602,18 +416,8 @@ function initializeGarden() {
 
 function initializeCrafting() {
     displayActivities(craftingActivities, "#crafting-grid");  
-
-    // TODO: Load crafting activities
-
-    // TODO: Display crafting activity cards
-
-    // TODO: Prepare craft type filters
-
-    // TODO: Prepare difficulty filters
-
-    // TODO: Prepare materials filters
-
-    // TODO: Prepare cost filters
+    // TODO: Connect craft type, difficulty, materials, season, and cost filters.
+    // TODO: Reuse surpriseMe() for the random craft generator.
 
 }
 
@@ -625,39 +429,23 @@ function initializeCrafting() {
 // ==================================================
 
 function displayRandomScripture() {
-
-    // TODO: Call getRandomItem() with the scriptures array
-
-    // TODO: Display the selected scripture
-
-    // TODO: Display the scripture reference
+    // TODO 1: Create or import the scripture collection and choose one item.
+    // TODO 2: Display its text and reference in the existing scripture elements.
 
 }
 
 
 function displayReflectionPrompt() {
-
-    // TODO: Call getRandomItem() with reflectionPrompts
-
-    // TODO: Display the selected reflection question
+    // TODO 1: Create the reflection prompt collection and choose one prompt.
+    // TODO 2: Display it in the existing reflection section.
 
 }
 
 
 function initializeFaith() {
     displayActivities(faithActivities, "#faith-grid");
-
-    // TODO: Load faith activities
-
-    // TODO: Display faith activity cards
-
-    // TODO: Prepare spiritual topic filters
-
-    // TODO: Display an initial scripture
-
-    // TODO: Display an initial reflection prompt
-
-    // TODO: Connect faith-specific buttons
+    // TODO: Connect topic, study-time, and age-group filters.
+    // TODO: Connect scripture, reflection, and other faith-specific buttons.
 
 }
 
@@ -669,41 +457,23 @@ function initializeFaith() {
 // ==================================================
 
 function displayFamilyChallenge() {
-
-    // TODO: Call getRandomItem() with familyChallenges
-
-    // TODO: Display the selected challenge
+    // TODO: Keep this optional and separate from the Adventure Jar feature.
 
 }
 
 
 function displayConversationStarter() {
-
-    // TODO: Call getRandomItem() with conversationStarters
-
-    // TODO: Display the selected question
+    // TODO 1: Create the conversation starter collection and choose one question.
+    // TODO 2: Display it in the existing conversation result element.
 
 }
 
 
 function initializeFamily() {
      displayActivities(familyActivities, "#family-grid");
-
-    // TODO: Load family activities
-
-    // TODO: Display family activity cards
-
-    // TODO: Prepare age filters
-
-    // TODO: Prepare budget filters
-
-    // TODO: Prepare indoor and outdoor filters
-
-    // TODO: Display an initial family challenge
-
-    // TODO: Display an initial conversation question
-
-    // TODO: Connect family-specific buttons
+    // TODO: Connect age, budget, and indoor/outdoor filters.
+    // TODO: Reuse surpriseMe() for the Adventure Jar.
+    // TODO: Connect the conversation starter button; Family Challenge remains optional.
 
 }
 
@@ -743,38 +513,8 @@ function setupEventListeners() {
 
         });
     }
+    // TODO: Add guarded listeners for filters, favorites, and page-specific controls.
 }
-       
-    
-    
-    // TODO: Check whether each HTML element exists
-    // before adding its event listener
-
-    // TODO: Listen for search input or search button clicks
-
-    // TODO: Listen for filter form submission
-
-    // TODO: Prevent unwanted page refreshes
-
-    // TODO: Listen for reset filter button clicks
-
-    // TODO: Listen for Surprise Me button clicks
-
-    // TODO: Listen for category selection
-
-    // TODO: Handle dynamically generated favorite buttons
-
-    // TODO: Handle dynamically generated compare buttons
-
-    // TODO: Handle activity details buttons
-
-    // TODO: Listen for clear comparison button clicks
-
-    // TODO: Connect page-specific event listeners
-
-
-
-
 
 // ==================================================
 // 25. INITIALIZE THE WEBSITE

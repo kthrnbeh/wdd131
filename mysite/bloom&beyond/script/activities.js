@@ -16,6 +16,9 @@ export const gardenActivities = [
      
 ];
 
+// TODO: Add Press Wildflowers and Butterfly Garden with unique IDs, existing image paths,
+// URLs chosen by you, featured status, mood, time, and any garden filter properties.
+
 // Purpose: Store faith activities so visitors can find reflective activities.
 export const faithActivities = [
      {
@@ -31,6 +34,9 @@ export const faithActivities = [
     
 ];
 
+// TODO: Add Scripture Study, Acts of Service, General Conference Study, and Family Scripture Study.
+// Include unique IDs, existing image paths, URLs chosen by you, featured status, topic, study time, and age group.
+
 // Purpose: Store crafting activities so visitors can find creative projects.
 export const craftingActivities = [
 {
@@ -45,6 +51,9 @@ export const craftingActivities = [
     },
 ];
 
+// TODO: Add Watercolor Art and Floral Embroidery.
+// Include unique IDs, existing image paths, URLs chosen by you, featured status, materials, difficulty, season, and time.
+
 // Purpose: Store family activities so visitors can find activities to do together.
 export const familyActivities = [
     {
@@ -58,3 +67,6 @@ export const familyActivities = [
     featured: true
     },
 ];
+
+// TODO: Add Bake Together, Nature Walk, Blanket Fort, Family Picnic, and Conversation Starters.
+// Include unique IDs, existing image paths, URLs chosen by you, featured status, age group, budget, setting, participants, and time.

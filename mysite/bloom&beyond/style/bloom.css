@@ -10,20 +10,19 @@
    ================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
 :root {
-    /* TODO: Create variables for the five colors */
+    /* Shared colors. */
     --primary-color: #6F8F72;
     --secondary-color: #D79AA5;
     --accent1: #D9B26F;
     --accent2: #FAF6EF;
     --accent3: #3F4A40;
-    /* TODO: Create variables for heading and body fonts */
+    /* Shared heading and body fonts. */
     --heading-font: Georgia, serif;
     --body-font: "Lato", sans-serif;
-    /* TODO: Create variables for common spacing */
+    /* Shared spacing and corner radius. */
      --spacing: 1rem;
     --border-radius: 12px;
 
-    /* TODO: Create variable for border radius */
 }
 
 
@@ -33,9 +32,8 @@
    ================================================== */
 
 * {
-    /* TODO: Box sizing */
+    /* Keep element sizing predictable. */
 box-sizing: border-box;
-    /* TODO: Reset margin and padding if needed */
 }
 .brand img {
     width: 230px;
@@ -64,52 +62,36 @@ box-sizing: border-box;
 }
 
 body {
-    /* TODO: Background color */
+    /* Set the shared page colors and typography. */
 background-color: var(--accent2);
-    /* TODO: Text color */
     color: var(--accent3);
-
-    /* TODO: Font family */
     font-family: var(--body-font);
-
-    /* TODO: Font size */
     font-size: 1rem;
-
-    /* TODO: Line height */
     line-height: 1.6;
-
-    /* TODO: Margin */
     margin: 0;
 }
 
 main {
-    /* TODO: Maximum width */
+    /* Center the shared page content and limit its width. */
     max-width: 1200px;
-    /* TODO: Center the main content */
     margin: 0 auto;
-    /* TODO: Padding */
     padding: var(--spacing);
 }
 
 section {
-    /* TODO: Space between sections */
+    /* Give sections consistent separation. */
     margin-bottom: 2rem;
-
-    /* TODO: Internal spacing */
 }
 
 img {
-    /* TODO: Responsive image width */
+    /* Keep images within their containers. */
     max-width: 100%;
-    /* TODO: Image height behavior */
     height: auto;
 }
 
 a {
-    /* TODO: Link color */
+    /* Use the shared link appearance. */
     color: var(--accent3);
-
-    /* TODO: Text decoration */
     text-decoration: none;
 }
 
@@ -119,13 +101,9 @@ a {
    ================================================== */
 
 h1,h2,h3 {
-    /* TODO: Main heading font */
+    /* Use the shared heading style. */
 font-family: var(--heading-font);
-    /* TODO: Font size */
-
-    /* TODO: Text color */
 color: var(--accent3);
-    /* TODO: Alignment */
 }
 h1{
     font-size: 2.5rem;
@@ -168,10 +146,8 @@ header {
 }
 
 header img {
-    /* TODO: Logo width */
+    /* Size the shared logo. */
     width: 80px;
-
-    /* TODO: Logo height */
     height: auto;
 }
 header span{
@@ -211,7 +187,7 @@ nav a[aria-current="page"] {
    ================================================== */
 
 button,.btn {
-    /* TODO: Background color */
+    /* Shared button appearance. */
     display: inline-block;
     background-color: var(--primary-color);
     color:#152419;
@@ -245,19 +221,19 @@ button:disabled {
 }
 
 .primary-button {
-    /* TODO: Main action button styling */
+    /* TODO: Add the primary-button styles if this class is used. */
 }
 
 .secondary-button {
-    /* TODO: Secondary action button styling */
+    /* TODO: Add the secondary-button styles if this class is used. */
 }
 
 .favorite-button {
-    /* TODO: Favorite button styling */
+    /* TODO: Add favorite-button styles when favorite controls are implemented. */
 }
 
 .compare-button {
-    /* TODO: Compare button styling */
+    /* TODO: Add compare-button styles if optional comparison is kept. */
 }
 
 
@@ -270,15 +246,7 @@ button:disabled {
 #crafting-intro,
 #faith-intro,
 #family-intro {
-    /* TODO: Shared background */
-
-    /* TODO: Text alignment */
-
-    /* TODO: Padding */
-
-    /* TODO: Border radius */
-
-    /* TODO: Layout */
+    /* TODO: Add shared styling for category-page heroes without changing the homepage hero. */
 }
 
 
@@ -339,7 +307,7 @@ font-size:0.9rem;
    ================================================== */
 
 .category-grid {
-    /* TODO: CSS Grid */
+    /* Shared responsive category grid. */
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap:0.75rem;
@@ -374,7 +342,7 @@ font-size:0.9rem;
     display: none;
 }
 .category-card:hover {
-    /* TODO: Hover effect */
+    /* Lift the card on hover. */
     background-color: #E5EDE3;
     transform: translateY(-4px);
 }
@@ -385,41 +353,23 @@ font-size:0.9rem;
    ================================================== */
 
 #filters {
-    /* TODO: Background color */
-
-    /* TODO: Padding */
-
-    /* TODO: Border radius */
+    /* TODO: Add the shared filter panel appearance. */
 }
 
 #filter-form {
-    /* TODO: Grid or flexbox layout */
-
-    /* TODO: Gap */
-
-    /* TODO: Number of columns */
+    /* TODO: Add the shared filter form layout and spacing. */
 }
 
 #filter-form label {
-    /* TODO: Label styling */
-
-    /* TODO: Label spacing */
+    /* TODO: Add accessible label spacing and styling. */
 }
 
 #filter-form select {
-    /* TODO: Dropdown width */
-
-    /* TODO: Padding */
-
-    /* TODO: Background color */
-
-    /* TODO: Border */
-
-    /* TODO: Font size */
+    /* TODO: Add shared select sizing, spacing, and colors. */
 }
 
 #filter-form button {
-    /* TODO: Filter button placement */
+    /* TODO: Add shared filter-button placement. */
 }
 
 
@@ -477,22 +427,6 @@ font-size:0.9rem;
 
 }
 
-.activity-card img {
-    /* TODO: Image size */
-
-    /* TODO: Object fit */
-
-    /* TODO: Border radius */
-}
-
-.activity-card h3 {
-    /* TODO: Activity title styling */
-}
-
-.activity-card p {
-    /* TODO: Activity description styling */
-}
-
 .activity-details {
    font-size: 0.85rem;
    color: var(--accent3);
@@ -516,23 +450,15 @@ margin-top: auto;
    ================================================== */
 
 #compare {
-    /* TODO: Section background */
-
-    /* TODO: Padding */
-
-    /* TODO: Border radius */
+    /* TODO: Add styling only if optional comparison is kept. */
 }
 
 #compare-results {
-    /* TODO: Side-by-side comparison layout */
-
-    /* TODO: Grid columns */
-
-    /* TODO: Gap */
+    /* TODO: Add a comparison layout only if optional comparison is kept. */
 }
 
 .compare-card {
-    /* TODO: Comparison card styling */
+    /* TODO: Add comparison card styling only if optional comparison is kept. */
 }
 
 
@@ -546,15 +472,11 @@ margin-top: auto;
 }
 
 .compare-active {
-    /* TODO: Appearance of selected compare button */
+    /* TODO: Add selected comparison styling only if optional comparison is kept. */
 }
 
 #empty-results {
-    /* TODO: Message alignment */
-
-    /* TODO: Message color */
-
-    /* TODO: Padding */
+    /* TODO: Add shared alignment, color, and spacing for no-results messages. */
 }
 
 .results-count {
@@ -698,27 +620,27 @@ margin-top: auto;
    ================================================== */
 
 #crafting-intro {
-    /* TODO: Crafting-specific introduction */
+    /* TODO: Add the Crafting hero layout. */
 }
 
 #crafting-categories {
-    /* TODO: Crafting category section styling */
+    /* TODO: Add layout for the crafting category cards. */
 }
 
 #crafting-projects {
-    /* TODO: Crafting project section styling */
+    /* TODO: Add layout for crafting results and empty states. */
 }
 
 #crafting-grid {
-    /* TODO: Crafting-specific grid changes, if needed */
+    /* TODO: Add crafting-specific grid changes only if needed. */
 }
 
 .materials-list {
-    /* TODO: Craft materials list styling */
+    /* TODO: Style materials only when crafting data uses this element. */
 }
 
 #inspiration {
-    /* TODO: Shared creative or family inspiration styling */
+    /* TODO: Style optional inspiration content if it is kept. */
 }
 
 
@@ -728,45 +650,39 @@ margin-top: auto;
    ================================================== */
 
 #faith-intro {
-    /* TODO: Faith-specific introduction */
+    /* TODO: Add the Faith hero layout. */
 }
 
 #faith-categories {
-    /* TODO: Faith category section styling */
+    /* TODO: Add layout for the faith category cards. */
 }
 
 #scripture-inspiration {
-    /* TODO: Scripture section background */
-
-    /* TODO: Text alignment */
-
-    /* TODO: Padding */
-
-    /* TODO: Border radius */
+    /* TODO: Style the Daily Scripture panel. */
 }
 
 #scripture-result {
-    /* TODO: Scripture text styling */
+    /* TODO: Style the displayed scripture text and reference. */
 }
 
 #faith-activities {
-    /* TODO: Faith activities section styling */
+    /* TODO: Add layout for faith results and empty states. */
 }
 
 #faith-grid {
-    /* TODO: Faith-specific grid changes, if needed */
+    /* TODO: Add faith-specific grid changes only if needed. */
 }
 
 #reflection {
-    /* TODO: Reflection section styling */
+    /* TODO: Style the Personal Reflection panel. */
 }
 
 #resources {
-    /* TODO: Faith resource section styling */
+    /* TODO: Style the spiritual resource links section. */
 }
 
 #resources a {
-    /* TODO: Resource link styling */
+    /* TODO: Style resource links for clear, accessible interaction. */
 }
 
 
@@ -776,41 +692,35 @@ margin-top: auto;
    ================================================== */
 
 #family-intro {
-    /* TODO: Family-specific introduction */
+    /* TODO: Add the Family hero layout. */
 }
 
 #family-categories {
-    /* TODO: Family category section styling */
+    /* TODO: Add layout for the family category cards. */
 }
 
 #family-activities {
-    /* TODO: Family activity section styling */
+    /* TODO: Add layout for family results and empty states. */
 }
 
 #family-grid {
-    /* TODO: Family-specific grid changes, if needed */
+    /* TODO: Add family-specific grid changes only if needed. */
 }
 
 #family-challenge {
-    /* TODO: Challenge section background */
-
-    /* TODO: Text alignment */
-
-    /* TODO: Padding */
-
-    /* TODO: Border radius */
+    /* TODO: Style this optional feature only if it is kept. */
 }
 
 #challenge-result {
-    /* TODO: Challenge text styling */
+    /* TODO: Style the optional challenge result. */
 }
 
 #conversation {
-    /* TODO: Conversation starter section styling */
+    /* TODO: Style the Conversation Corner section. */
 }
 
 #conversation-result {
-    /* TODO: Conversation question styling */
+    /* TODO: Style the displayed conversation question. */
 }
 
 
