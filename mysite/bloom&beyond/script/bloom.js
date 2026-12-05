@@ -766,6 +766,18 @@ function setupEventListeners() {
             menuButton.setAttribute("aria-expanded", isOpen);
 
         });
+    if (scriptureButton){
+        scripureButton.addEventListener("click",displayRandomScripture);
+    }
+    if (reflectionButton){
+        reflectionButton.addEventListener("click",displayReflectionPrompt);
+    }
+    if (conversationButton){
+        conversationButton.addEventListener("click",displayConversationStarter);
+    }
+
+
+
     
     }
     document.addEventListener("click", event => {
