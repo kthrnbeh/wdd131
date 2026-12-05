@@ -155,7 +155,7 @@ p{
    ================================================== */
 
 header {
-    /* TODO: Background color */
+    position:relative;
     background-color: var(--accent2);
     display: flex;
     flex-wrap: wrap;
@@ -286,19 +286,22 @@ button:disabled {
    8. SHARED SEARCH SECTION
    ================================================== */
 .site-navigation{
-    display: auto;
-    margin-left:auto;
+    display: none;
+    width:100%;
     text-align: center;
 
 }
 .site-navigation.open{
     display: flex;
     flex-direction: column;
-    width: 100%;
+    gap: 0.5rem;
 }
 .menu-toggle{
-    font-size: 1.25rem;
-    padding:0.9rem 1.5rem
+    position:absolute;
+    top:1rem;
+    left:1rem;
+    font-size:1rem;
+    padding:0.5rem 0.75rem;
 }
 #search{
     margin:0;
@@ -857,11 +860,7 @@ footer a:hover {
     #family-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-    .menu-toggle{
-        position:absolute;
-        left:50%;
-        transform:translateX(-50%)
-    }
+  
 
 }
 
