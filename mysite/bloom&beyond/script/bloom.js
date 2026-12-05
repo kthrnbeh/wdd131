@@ -360,21 +360,17 @@ function surpriseMe() {
 
 // displays the randomly selected activity
 function displaySurprise(activity) {
-    const result = document.querySelector("#suprise-result");
-    if(!result) return;
-    if(!activity){
-        result.textContent ="No activity available";
+
+    const result = document.querySelector("#surprise-result");
+
+    if (!result) return;
+
+    if (!activity) {
+        result.textContent = "No activities available.";
         return;
     }
-    result.innerHTML
-    // TODO: Find the surprise-result container
 
-    // TODO: Clear the previous suggestion
-
-    // TODO: Create the activity card
-
-    // TODO: Display the new suggestion
-
+    result.innerHTML = createActivityCard(activity);
 }
 
 
