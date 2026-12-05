@@ -787,9 +787,21 @@ function setupEventListeners() {
 // determines which page to initialize/use
 function initializePage() {
     setupEventListeners();
-
-    if (document.querySelector("#featured-grid")) {
-        initializeHome();
+    switch(detectPage()){
+        case "garden.html":
+            initializeGarden();
+            break;
+        case "crafting.html":
+            initializeCrafting();
+            break;
+        case "faith.html":
+            initializeFaith();
+            break;
+        case "family.html":
+            initializeFamily();
+            break;
+        default:
+            initializeHome();
     }
 
 }
