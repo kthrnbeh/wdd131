@@ -149,8 +149,15 @@
 </section>
 <section id='filters'>
     <h2>Find the perfect Family Activity</h2>
-    <p>Quality time = Good Times</p>
     <form id="filter-form">
+         <div class="filter-group">
+            <label for="sort">Sort Activities</label>
+            <select id="sort" name="sort">
+                <option value="">Default order</option>
+                <option value="name">Alphabetical</option>
+                <option value="time">Shortest time</option>
+            </select>
+        </div>
         <div class="filter-group">
             <label for="age-group">Age Group</label>
             <select id="age-group" name="ageGroup">
@@ -173,7 +180,7 @@
 
         </div>
         <div class="filter-group">
-            <label for="setting"></label>
+            <label for="setting">Location</label>
             <select id="setting" name="setting">
             <option value="">Any location</option>
             <option value="Indoor">Indoor</option>
@@ -202,14 +209,7 @@
                     </select>
 
                 </div>
-        <div class="filter-group">
-            <label for="sort">Sort Activities</label>
-            <select id="sort" name="sort">
-                <option value="">Default order</option>
-                <option value="name">Alphabetical</option>
-                <option value="time">Shortest time</option>
-            </select>
-        </div>
+       
     </form>
 
 </section>
