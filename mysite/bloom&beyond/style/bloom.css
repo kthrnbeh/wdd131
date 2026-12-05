@@ -338,7 +338,10 @@ font-size:0.9rem;
     background-color: #E5EDE3;
     transform: translateY(-4px);
 }
-
+.category-card.category-active{
+    background-color: var(--accent3);
+    color:var(--accent2)
+}
 
 /* ==================================================
    10. SHARED FILTER SECTION
