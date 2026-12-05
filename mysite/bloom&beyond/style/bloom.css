@@ -241,12 +241,12 @@ button:disabled {
    7. SHARED INTRODUCTION SECTIONS
    ================================================== */
 
-#hero,
-#garden-intro,
-#crafting-intro,
-#faith-intro,
-#family-intro {
-    /* TODO: Add shared styling for category-page heroes without changing the homepage hero. */
+.page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
 }
 
 
@@ -353,23 +353,48 @@ font-size:0.9rem;
    ================================================== */
 
 #filters {
-    /* TODO: Add the shared filter panel appearance. */
+    background-color: #E5EDE3;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
 }
 
 #filter-form {
-    /* TODO: Add the shared filter form layout and spacing. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 #filter-form label {
-    /* TODO: Add accessible label spacing and styling. */
+    font-weight: bold;
 }
 
 #filter-form select {
-    /* TODO: Add shared select sizing, spacing, and colors. */
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    color: var(--accent3);
+    background-color: white;
 }
 
-#filter-form button {
-    /* TODO: Add shared filter-button placement. */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    grid-column: 1 / -1;
+}
+
+#filter-form button[type="reset"] {
+    background-color: var(--accent2);
+    border: 1px solid var(--primary-color);
 }
 
 
@@ -402,7 +427,8 @@ font-size:0.9rem;
 /* ==================================================
    12. SHARED ACTIVITY GRIDS
    ================================================== */
-.featured-grid, #activity-grid,
+.featured-grid,
+.activity-grid, #activity-grid,
 #crafting-grid,
 #faith-grid,
 #family-grid {
@@ -573,6 +599,48 @@ margin-top: auto;
    17. GARDEN PAGE
    garden.html
    ================================================== */
+
+#my-collection {
+    padding: 1.5rem;
+    border: 1px solid var(--primary-color);
+    border-radius: var(--border-radius);
+}
+
+.garden-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#saved-tab {
+    background-color: #E5EDE3;
+    color: var(--accent3);
+}
+
+#completed-tab {
+    background-color: var(--accent1);
+    color: var(--accent3);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 2rem 1rem;
+    grid-column: 1 / -1;
+}
+
+.favorite-button {
+    background-color: var(--accent2);
+    border: 1px solid var(--primary-color);
+}
+
+.favorite-button.favorite-active {
+    background-color: var(--secondary-color);
+}
+
+.complete-button {
+    background-color: var(--accent1);
+}
 
 .activity-card {
    display: flex;
@@ -753,6 +821,7 @@ footer a:hover {
    ================================================== */
 
 @media screen and (min-width: 600px) {
+    #filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     main {
         padding: 1.5rem;
@@ -763,6 +832,7 @@ footer a:hover {
     h2{
         font-size: 1.75rem;
     }
+   .activity-grid,
    .featured-grid,
     #activity-grid,
     #crafting-grid,
@@ -780,6 +850,8 @@ footer a:hover {
    ================================================== */
 
 @media screen and (min-width: 900px) {
+    .page-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #filter-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     header{
         justify-content: flex-start;
@@ -821,6 +893,7 @@ footer a:hover {
     .featured-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    .activity-grid,
     #activity-grid,
     #crafting-grid,
     #faith-grid,

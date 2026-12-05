@@ -23,119 +23,167 @@
             <img src="images/logo.svg" alt="Bloom &amp; Beyond logo" />
             <h1>Bloom &amp; Beyond</h1>
             <p>Discover how you flourish</p>
+
         </div>
+
+
+
 
         <nav id="site-navigation" class="site-navigation">
             <a href="index.html">Home</a>
-            <a href="garden.html">Garden</a>
+            <a href="garden.html" aria-current="page">Garden</a>
             <a href="crafting.html">Crafting</a>
             <a href="faith.html">Faith</a>
             <a href="family.html">Family</a>
         </nav>
 
         <section id="search">
+
             <form id="search-form">
                 <label for="search-input">Find Your Inspiration</label>
                 <input type="search" id="search-input" placeholder="Search activities...">
                 <button type="submit">Search</button>
             </form>
+
         </section>
+
     </header>
 
 
     <!-- ========== MAIN CONTENT ========== -->
     <main>
 
-        <!-- SECTION 1: Garden introduction is complete. -->
-        <section id="garden-intro" class="page-intro">
-            <div class="hero-image">
-                 <img src="images/garden-hero-image.jpg" 
-                 alt="a cottage with a garden">
-            </div>
-                <div class="hero-content">
-        <h1>MY Garden</h1>
-        <p>
-            A collection of ideas waiting to bloom. Plant new interests, nurture your hobbies, and celebrate your growth.
-        </p>
-    </div>
+    <!-- 1. GARDEN INTRODUCTION -->
+    <section id="garden-intro" class="page-intro">
+
+        <div class="hero-image">
+            <img src="images/garden-hero-image.jpg"
+                 alt="A cottage with a garden">
+        </div>
+
+        <div class="hero-content">
+            <h1>My Garden</h1>
+
+            <p>A collection of ideas waiting to bloom.
+                Plant new interests, nurture your hobbies,
+                and celebrate your growth.</p>
+
+            <a href="#my-collection" class="btn">
+                Explore My Garden
+            </a>
+        </div>
+
+    </section>
 
 
-
-        </section>
-
-        <!-- TODO: Add a Saved Ideas section that can display favorites from all four categories. -->
-        <!-- TODO: Add an optional Completed Activities section for personal progress tracking. -->
-
-        <!-- SECTION 2: TODO: Remove this empty duplicate search section; keep the header search form. -->
-        <section id="search">
-        </section>
+    <!-- 2. SEARCH RESULTS -->
+    <div id="search-results"></div>
 
 
-        <!-- SECTION 3: Add interest, mood, and time filter controls. -->
-        <section id="filters">
+    <!-- 3. PERSONAL COLLECTION -->
+    <section id="my-collection">
 
-            <form id="filter-form">
-                <!-- TODO: Add the filter controls and apply/reset buttons. -->
+        <div class="garden-tabs">
 
-            </form>
+            <button type="button" id="saved-tab">
+                Saved Ideas
+            </button>
 
-        </section>
+            <button type="button" id="completed-tab">
+                Completed Activities
+            </button>
 
+        </div>
 
-        <!-- SECTION 4: Add the random activity suggestion controls. -->
-        <section id="surprise">
+        <h2 id="collection-heading">Ideas Waiting to Bloom</h2>
 
-            <!-- TODO: Add a heading, description, and Surprise Me button. -->
+        <div id="favorites-grid" class="activity-grid"></div>
 
-            <div id="surprise-result">
-
-                <!-- JavaScript will display a random activity -->
-
-            </div>
-
-        </section>
+    </section>
 
 
-        <!-- SECTION 5: Display Garden activity cards and an empty-results message. -->
-        <section id="activities">
+    <!-- 4. FILTERS -->
+    <section id="filters">
 
-            <div id="activity-grid">
-                <!-- JavaScript will generate the activity cards. -->
+        <h2>Find Your Inspiration</h2>
 
-            </div>
+        <form id="filter-form">
 
-            <div id="empty-results">
+            <div class="filter-group">
 
-                <!-- TODO: Add the no-results message. -->
+                <label for="interest">Interest</label>
 
-            </div>
-
-        </section>
-
-
-        <!-- SECTION 6: Optional comparison feature. -->
-        <section id="compare">
-
-            <div id="compare-results">
-                <!-- TODO: Display selected activities if comparison is required. -->
+                <select id="interest" name="interest">
+                    <option value="">All interests</option>
+                    <option value="Garden">Garden</option>
+                    <option value="Crafting">Crafting</option>
+                    <option value="Faith">Faith</option>
+                    <option value="Family">Family</option>
+                </select>
 
             </div>
 
-            <!-- TODO: Add a clear comparison button if this optional feature is kept. -->
+            <div class="filter-group">
 
-        </section>
+                <label for="mood">Mood</label>
 
-    </main>
+                <select id="mood" name="mood">
+                    <option value="">Any mood</option>
+                    <option value="Relaxed">Relaxed</option>
+                    <option value="Creative">Creative</option>
+                    <option value="Reflective">Reflective</option>
+                    <option value="Energetic">Energetic</option>
+                </select>
+
+            </div>
+
+            <div class="filter-group">
+
+                <label for="time">Available time</label>
+
+                <select id="time" name="time">
+                    <option value="">Any time</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="120">2 hours</option>
+                </select>
+
+            </div>
+
+            <div class="filter-buttons">
+
+                <button type="submit">Find Activities</button>
+
+                <button type="reset">Reset</button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- 5. DISCOVER ACTIVITIES -->
+    <section id="activities">
+
+        <h2>Discover New Ideas</h2>
+
+        <div id="activity-grid" class="activity-grid"></div>
+
+    </section>
+
+</main>
 
 
     <!-- ========== FOOTER ========== -->
     <footer>
 
-        <p>Bloom &amp; Beyond | Find Joy &bull;
-            Be Creative &bull; Deepen Faith &bull;
-            Connect as a Family</p>
+    <p>Bloom &amp; Beyond | Find Joy &bull;
+        Be Creative &bull; Deepen Faith &bull;
+        Connect as a Family</p>
 
-    </footer>
+</footer>
 
 
 

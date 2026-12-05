@@ -45,7 +45,9 @@ const allActivities =[
 // ==================================================
 
 // TODO: Add only the shared state needed for the current page, filters, favorites, and comparison.
-
+let favoriteActivities=[];
+let completedActivities=[];
+let gardenView="saved";
 
 
 // ==================================================
@@ -90,18 +92,23 @@ function getPageActivities(page) {
 
 
 // Purpose: Generate one HTML activity card from an activity object.
-function createActivityCard(activity) {
-return `
+function createActivityCard(activity, inCollection = false) {
+    const saved = isFavorite(activity.id);
+    const completed = completedActivities.includes(activity.id);
+    return `
         <article class="activity-card">
-
-            <img src="${activity.image}"
-                 alt="${activity.title}">
-            <h3> ${activity.title}</h3>
+            <img src="${activity.image}" alt="${activity.title}">
+            <h3>${activity.title}</h3>
             <p>${activity.description}</p>
-            <a class="activity-button" href="${activity.url}">
-            View Activity
-            </a>  
-</article>`;
+            <p class="activity-details">${activity.time} minutes</p>
+            <div class="card-buttons">
+                ${activity.url ? `<a class="activity-button" href="${activity.url}">View Activity</a>` : ""}
+                <button type="button" class="favorite-button ${saved ? "favorite-active" : ""}"
+                    data-favorite="${activity.id}" aria-pressed="${saved}">${saved ? "Remove" : "Save Idea"}</button>
+                ${inCollection ? `<button type="button" class="complete-button" data-complete="${activity.id}"
+                    aria-pressed="${completed}">${completed ? "Mark Incomplete" : "Complete"}</button>` : ""}
+            </div>
+        </article>`;
 }
 
 
@@ -109,10 +116,7 @@ return `
 
 // Purpose: Place activity cards in the results container supplied by the caller.
 function displayActivities(activities,selector="#search-results") {
-    // TODO: Use the selector parameter instead of the hardcoded search-results selector.
-    const results = document.querySelector(
-        "#search-results"
-    );
+    const results = document.querySelector(selector);
 
     if (!results) return;
 
@@ -121,7 +125,7 @@ function displayActivities(activities,selector="#search-results") {
         return;
     }
 
-    results.innerHTML = activities.map(createActivityCard).join("");
+    results.innerHTML = activities.map(activity => createActivityCard(activity)).join("");
 
 
 }
@@ -147,6 +151,7 @@ function handleSearch(event) {
     // TODO: Search the current page's activities and handle pages without a results container.
     event.preventDefault();
     const input= document.querySelector("#search-input");
+    if (!input || !document.querySelector("#search-results")) return;
     const searchTerm = input.value.trim();
     if(searchTerm ==="") {
         document.querySelector("#search-results").textContent ="";
@@ -166,43 +171,41 @@ function handleSearch(event) {
 // ==================================================
 
 function getSelectedFilters() {
-    // TODO: Fix the incomplete filter object and add only fields used by the current page.
-    return{
-        interest:document.querySelector("#interest")?.value|| "",
-        mood:document.querySelector("#mood")?.value ||"",
-        time:document.querySelector("#time")?.value ||"",
-    }
-
+    return {
+        interest: document.querySelector("#interest")?.value || "",
+        mood: document.querySelector("#mood")?.value || "",
+        time: document.querySelector("#time")?.value || ""
+    };
 }
 
 
 function filterActivities(activities, filters) {
-    return activities.filter(activity =>{
-        const matchesInterest =
-        !filters.interest ||activity.category === filter.interest;
-        const matchesMood =
-        !filters.mood ||activity.mood === filter.mood;
-        const matchesTime =
-        !filters.time ||activity.time <= Number (filter.time);
-        return matchesInterest && matchesMood && matchesTime;
-    });
-    // TODO 1: Compare each selected filter with the matching activity property.
-    // TODO 2: Ignore empty filters and return only matching activities.
-
+    return activities.filter(activity =>
+        (!filters.interest || activity.category === filters.interest) &&
+        (!filters.mood || activity.mood === filters.mood) &&
+        (!filters.time || activity.time <= Number(filters.time))
+    );
 }
 
 
 function updateResults() {
-    // TODO 1: Get the current page activities, search value, and selected filters.
-    // TODO 2: Apply search and filters, then display the final results in that page's grid.
+    const filters =getSelectedFilters();
+    const matches =filterActivities(
+        allActivities, filters
+    );
+    displayActivities(matches,"#activity-grid");
+
+
 
 }
 
 
-function resetFilters() {
-    // TODO 1: Reset the current filter form and search value.
-    // TODO 2: Refresh the activity results.
-
+function resetFilters(event) {
+    event.preventDefault();
+    document.querySelectorAll("#filter-form select").forEach(select => {
+        select.selectedIndex = 0;
+    });
+    updateResults();
 }
 
 
@@ -245,9 +248,8 @@ function getRandomItem(items) {
 function surpriseMe() {
     const activities = getPageActivities(detectPage());
     const activity = getRandomItem(activities);
-    dailySuprise(activity);
+    displaySurprise(activity);
 
-    // TODO: Replace the undefined dailySuprise call with the intended display function.
     // TODO: Decide whether Surprise Me should use selected filters.
 
 }
@@ -275,39 +277,55 @@ function displaySurprise(activity) {
 // ==================================================
 
 function toggleFavorite(activityId) {
-
-    // TODO: Check whether the activity is already saved
-
-    // TODO: Add it if it is not saved
-
-    // TODO: Remove it if it is already saved
-
-    // TODO: Update local storage
-
-    // TODO: Update the appearance of favorite buttons
-
+    if (isFavorite(activityId)) {
+        favoriteActivities = favoriteActivities.filter(id => id !== activityId);
+    } else {
+        favoriteActivities.push(activityId);
+    }
+    saveFavorites();
+    displayFavorites();
+    document.querySelectorAll(`[data-favorite="${activityId}"]`).forEach(button => {
+        const saved = isFavorite(activityId);
+        button.classList.toggle("favorite-active", saved);
+        button.setAttribute("aria-pressed", saved);
+        button.textContent = saved ? "Remove" : "Save Idea";
+    });
+}
+function toggleCompleted(activityId) {
+    if (completedActivities.includes(activityId)) {
+        completedActivities = completedActivities.filter(id => id !== activityId);
+    } else {
+        completedActivities.push(activityId);
+    }
+    saveFavorites();
+    displayFavorites();
 }
 
 
 function isFavorite(activityId) {
 
-    // TODO: Check whether an ID exists in the favorites array
 
-    // TODO: Return true or false
+    return favoriteActivities.includes(activityId)
 
 }
 
 
 function displayFavorites() {
-
-    // TODO: Retrieve saved activity IDs
-
-    // TODO: Find the matching activity objects
-
-    // TODO: Display the saved activities
-
-    // TODO: Display a message if no favorites exist
-
+    const grid = document.querySelector("#favorites-grid");
+    const heading = document.querySelector("#collection-heading");
+    if (!grid || !heading) return;
+    const showingCompleted = gardenView === "completed";
+    heading.textContent = showingCompleted ? "Completed Activities" : "Ideas Waiting to Bloom";
+    const ids = showingCompleted ? completedActivities :
+        favoriteActivities.filter(id => !completedActivities.includes(id));
+    const activities = allActivities.filter(activity => ids.includes(activity.id));
+    if (activities.length === 0) {
+        grid.innerHTML = `<p class="empty-message">${showingCompleted
+            ? "Your completed activities will appear here."
+            : "Your garden is waiting to grow. Save an activity to get started."}</p>`;
+        return;
+    }
+    grid.innerHTML = activities.map(activity => createActivityCard(activity, true)).join("");
 }
 
 
@@ -318,26 +336,31 @@ function displayFavorites() {
 // ==================================================
 
 function saveFavorites() {
+    localStorage.setItem(
+        "bloomFavorites",
+        JSON.stringify(favoriteActivities)
+    );
+    localStorage.setItem(
+        "bloomCompleted",
+        JSON.stringify(completedActivities)
+    );
 
-    // TODO: Convert favorites into JSON
 
-    // TODO: Research JSON.stringify()
 
-    // TODO: Save favorites using localStorage.setItem()
 
 }
 
 
 function loadFavorites() {
-
-    // TODO: Retrieve favorites using localStorage.getItem()
-
-    // TODO: Research JSON.parse()
-
-    // TODO: Handle the situation when nothing is saved
-
-    // TODO: Restore the favorites array
-
+    try {
+        const favorites = JSON.parse(localStorage.getItem("bloomFavorites"));
+        const completed = JSON.parse(localStorage.getItem("bloomCompleted"));
+        favoriteActivities = Array.isArray(favorites) ? favorites : [];
+        completedActivities = Array.isArray(completed) ? completed : [];
+    } catch (error) {
+        favoriteActivities = [];
+        completedActivities = [];
+    }
 }
 
 
@@ -433,7 +456,7 @@ function displayFeaturedActivities() {
 
     featuredGrid.innerHTML = allActivities
         .filter(activity => activity.featured)
-        .map(createActivityCard)
+        .map(activity => createActivityCard(activity))
         .join("");
 
 }
@@ -467,16 +490,13 @@ function initializeHome() {
 // ==================================================
 
 function initializeGarden() {
-    displayActivities(gardenActivities,"#activity-grid");
-    // TODO: Load Garden activities
+    updateResults();
+    displayFavorites();
 
-    // TODO: Display Garden activity cards
 
-    // TODO: Prepare mood filters
 
-    // TODO: Prepare interest filters
 
-    // TODO: Prepare available time filters
+
 
 }
 
@@ -630,6 +650,28 @@ function setupEventListeners() {
 
         });
     }
+    document.addEventListener("click", event => {
+        const favorite = event.target.closest("[data-favorite]");
+        const complete = event.target.closest("[data-complete]");
+        if (favorite) toggleFavorite(Number(favorite.dataset.favorite));
+        if (complete) toggleCompleted(Number(complete.dataset.complete));
+    });
+    document.querySelector("#saved-tab")?.addEventListener("click", () => {
+        gardenView = "saved";
+        displayFavorites();
+    });
+    document.querySelector("#completed-tab")?.addEventListener("click", () => {
+        gardenView = "completed";
+        displayFavorites();
+    });
+    const filterForm =document.querySelector("#filter-form");
+    if(filterForm){
+        filterForm.addEventListener("submit",event =>{
+            event.preventDefault();
+            updateResults();
+        });
+        filterForm.addEventListener("reset",resetFilters);
+    }
 }
        
     
@@ -669,6 +711,7 @@ function setupEventListeners() {
 // ==================================================
 // determines which page to initialize/use
 function initializePage() {
+    loadFavorites();
     setupEventListeners();
     switch(detectPage()){
         case "garden.html":

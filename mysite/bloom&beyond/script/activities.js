@@ -14,16 +14,35 @@ export const gardenActivities = [
    
     
      
+    {
+        id: 5,
+        title: "Press Wildflowers",
+        category: "Garden",
+        description: "Preserve the beauty of flowers by pressing them between the pages of a book.",
+        mood: "Creative",
+        time: 20,
+        image: "images/garden-wildflowers.jpg",
+        featured: false
+    },
+    {
+        id: 6,
+        title: "Create a Butterfly Garden",
+        category: "Garden",
+        description: "Plant nectar-rich flowers to attract butterflies and other pollinators.",
+        mood: "Relaxed",
+        time: 60,
+        image: "images/butterfly-garden.jpg",
+        featured: false
+    }
 ];
 
-// TODO: Add Press Wildflowers and Butterfly Garden with unique IDs, existing image paths,
-// URLs chosen by you, featured status, mood, time, and any garden filter properties.
 
 // Purpose: Store faith activities so visitors can find reflective activities.
 export const faithActivities = [
      {
     id:2,
     title: "Gratitude Journal",
+    mood: "Reflective",
     category: "Faith",
      description:"Reflect on things you're grateful for.",
     time: 30,
@@ -42,6 +61,7 @@ export const craftingActivities = [
 {
     id:3,
     title: "Paper Flowers",
+    mood: "Creative",
     category: "Crafting",
     description:" Create beautiful decorations",
     time: 30,
@@ -59,6 +79,7 @@ export const familyActivities = [
     {
     id:4,
     title: "Family Game Night",
+    mood: "Energetic",
     category: "Family",
     description:" Bond with your family through play.",
     time: 30,
