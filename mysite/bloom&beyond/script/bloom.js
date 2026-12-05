@@ -309,6 +309,7 @@ function resetFilters(event) {
         button.classList.remove("category-active");
         button.setAttribute("aria-pressed", "false");
     })
+    updateResults();
 }
 
 
