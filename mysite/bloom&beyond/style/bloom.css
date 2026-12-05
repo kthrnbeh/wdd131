@@ -923,7 +923,9 @@ footer a:hover {
         flex-direction: row;
         width: auto;
         margin-left: auto;
-        gap: 0.5rem;
+        align-self: flex-end;
+        margin-bottom: 1px;
+      
 }
     #search{
         margin-left: auto;
