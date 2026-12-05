@@ -476,6 +476,7 @@ function displayFavorites() {
 
 // Purpose: Store saved and completed ID arrays as JSON in local storage.
 function saveFavorites() {
+    try{
     localStorage.setItem(
         "bloomFavorites",
         JSON.stringify(favoriteActivities)
@@ -484,7 +485,7 @@ function saveFavorites() {
         "bloomCompleted",
         JSON.stringify(completedActivities)
     );
-
+}
 
 
 
