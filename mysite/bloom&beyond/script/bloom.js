@@ -661,6 +661,10 @@ function initializeCrafting() {
 // Purpose: Outline: choose a scripture and display its text and reference.
 function displayRandomScripture() {
     const result=document.querySelector("#scripture-result");
+    if(!result)return;
+    const scripture=getRandomItem(scriptures);
+    
+
 
 }
 
