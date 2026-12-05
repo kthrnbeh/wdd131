@@ -91,6 +91,8 @@ const allActivities =[
 // ==================================================
 
 function detectPage() {
+    const page=window.location.pathname.split("/").pop();
+    return page || "index.html";
 
     // TODO: Determine which HTML page is open
 
@@ -104,6 +106,20 @@ function detectPage() {
 
 
 function getPageActivities(page) {
+    switch(page){
+        case "garden.html":
+            return gardenActivities;
+        case "crafting.html":
+            return craftingActivities;
+        case "faith.html":
+            return faithActivities;
+        case "family.html":
+            return familyActivities;
+        default:
+            return allActivities;
+
+    }
+
 
     // TODO: Check which page was passed into the function
 
@@ -339,8 +355,9 @@ function getRandomItem(items) {
 // ==================================================
 // selects a random activity from all four categories
 function surpriseMe() {
-    const activity =getRandomItem(allActivities);
-    displaySurprise(activity);
+    const activities = getPageActivities(detectPage());
+    const activity = getRandomItem(activities);
+    dailySuprise(activity);
 
     // TODO: Determine which page the visitor is on
 
