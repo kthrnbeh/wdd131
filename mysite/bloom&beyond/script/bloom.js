@@ -709,7 +709,33 @@ function initializeFamily() {
 // ==================================================
 
 function setupEventListeners() {
+    const searchForm=document.querySelector("#search-form");
+    const dailyBloomButton =document.querySelector("#daily-bloom-button");
+    const supriseButton=document.querySelector("#suprise-button");
+    const menuButton=document.querySelector(".menu-toggle");
+    const navigation=document.querySelector("#site-navigation");
+    if(searchForm){
+        searchForm.addEventListener(
+            "submit", handleSearch
+        );
+         if(dailyBloomButton){
+        dailyBloomButton.addEventListener(
+            "click", handleSearch
+        ); 
+        if(supriseButton){
+            supriseButton.addEventListener(
+            "click", handleSearch
+        ); 
+        if(menuButton && navigation){
+        menuButton.addEventListener("click",()=> {
+            const isOpen= navigation.classList.toggle("open");
+            menuButton.setAttribute("aria-expaned",isOpen);
 
+        });
+            
+       
+    
+    
     // TODO: Check whether each HTML element exists
     // before adding its event listener
 
