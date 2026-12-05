@@ -672,10 +672,10 @@ function displayRandomScripture() {
 
 // Purpose: Outline: choose and display a personal reflection question.
 function displayReflectionPrompt() {
+    const result=document.querySelector("#reflection-result");
 
-    // TODO: Create a reflectionPrompts collection, then choose a prompt with getRandomItem().
-
-    // TODO: Add a prompt element in faith.html, then select it safely and display the question.
+    if(!results)return
+    result.textContent=getRandomItem(reflectionPrompts)
 
 }
 
