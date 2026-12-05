@@ -485,6 +485,8 @@ function saveFavorites() {
         "bloomCompleted",
         JSON.stringify(completedActivities)
     );
+}catch(error){
+    console.warn("unable to save activities, error.",error)
 }
 
 
