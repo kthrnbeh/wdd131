@@ -708,25 +708,18 @@ function displayFamilyChallenge() {
 function displayConversationStarter() {
 
     const result =document.querySelector("#conversation-results");
+     if(!results)return
+    result.textContent=getRandomItem(conversationStarters)
+    
 
 }
 
 
 // Purpose: Display family cards and outline filters and conversation setup.
 function initializeFamily() {
-     displayActivities(familyActivities, "#family-grid");
+   updateResults();
+   displayConversationStarter();
 
-    // TODO: Prepare age filters
-
-    // TODO: Prepare budget filters
-
-    // TODO: Prepare indoor and outdoor filters
-
-    // Optional: Initialize a Family Challenge only if you keep it separate from the Adventure Jar.
-
-    // TODO: Display an initial conversation question
-
-    // TODO: In setupEventListeners(), guard and connect the conversation button; reuse surpriseMe() for the Adventure Jar.
 
 }
 
