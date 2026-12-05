@@ -304,7 +304,7 @@ function resetFilters(event) {
     document.querySelectorAll("#filter-form select").forEach(select => {
         select.selectedIndex = 0;
     });
-    updateResults();
+    selectCategory="";
 }
 
 
