@@ -340,7 +340,7 @@ font-size:0.9rem;
 }
 .category-card.category-active{
     background-color: var(--accent3);
-    color:var(--accent2)
+    color:var(--accent3)
 }
 
 /* ==================================================
