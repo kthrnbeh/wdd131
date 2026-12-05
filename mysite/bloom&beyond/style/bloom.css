@@ -602,6 +602,11 @@ margin-top: auto;
     background-color: var(--accent1);
     color: var(--accent3);
 }
+.garden-tabs button [aria-pressed ="true"] {
+    outline:3px solid (var(--accent3));
+    outline-offset: 2px;
+
+}
 
 .empty-message {
     text-align: center;
