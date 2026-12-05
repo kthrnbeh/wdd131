@@ -107,17 +107,6 @@ export const craftingActivities = [
     featured: true
     },
     {
-    id:10,
-    title: "Sewing",
-    mood: "Creative",
-    category: "Crafting",
-    description:"Sew a doll",
-    time: 30,
-    image: "images/crafting-handmade.jpg",
-    url: "",
-    featured: true
-    },
-    {
         id: 15,
         title: "Watercolor Art",
         category: "Crafting",
