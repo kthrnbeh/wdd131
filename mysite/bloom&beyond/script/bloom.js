@@ -275,9 +275,20 @@ function updateResults() {
     );
     const sortBy = document.querySelector("#sort")?.value || "";
     const sortedActivities=sortedActivities(matches,sortBy);
-    
-    
-    displayActivities(matches,"#activity-grid");
+     switch(page){
+        case"garden.html":
+        displayActivities(sortedActivities,"#activity-grid");
+        break;
+        case"crafting.html":
+        displayActivities(sortedActivities,"#crafting-grid");
+        break;
+        case"faith.html":
+        displayActivities(sortedActivities,"#faith-grid");
+        break;
+        case"family.html":
+        displayActivities(sortedActivities,"#family-grid");
+        break;
+     }
 
 
 
