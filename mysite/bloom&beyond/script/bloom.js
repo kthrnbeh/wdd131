@@ -290,7 +290,9 @@ function updateResults() {
         break;
      }
      const counter=document.querySelector("#results-count");
-     if(counter){}
+     if(counter){
+        counter.textContent =`${sortActivities.length} activities found`;
+     }
 
 
 }
