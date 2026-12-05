@@ -327,8 +327,17 @@ function selectCategory(category) {
     selectCategory=category;
    }
    document.querySelector("[data-category]").forEach(button =>{
-    const active=button.dataset.category === selectedCategory;
-   })
+    // Checks whether the button represents the selected category.
+        const active = button.dataset.category === selectedCategory;
+
+       
+        button.classList.toggle("category-active", active);
+
+        
+        button.setAttribute("aria-pressed", active);
+    });
+    updateResults();
+
 
 }
 
