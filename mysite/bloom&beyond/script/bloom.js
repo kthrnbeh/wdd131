@@ -816,8 +816,12 @@ function setupEventListeners() {
     }
 document.querySelectorAll('#site-navigation a').forEach(link => {
     const linkedPage =link.getAttribute('href');
-    
-})
+    if(linkedPage ==detectPage()){
+        link.setAttribute("aria-current","page");
+    }else{
+        link.removeAttribute("aria-current");
+    }
+});
 }
        
     
