@@ -634,10 +634,6 @@ function initializeGarden() {
     displayFavorites();
 
 
-
-
-
-
 }
 
 
@@ -651,14 +647,7 @@ function initializeGarden() {
 function initializeCrafting() {
     displayActivities(craftingActivities, "#crafting-grid");  
 
-    // TODO: Prepare craft type filters
 
-    // TODO: Prepare difficulty filters
-
-    // TODO: Prepare materials filters
-
-    // TODO: Keep filter names consistent across crafting.html, getSelectedFilters(), and the activity data.
-    // TODO: Add season and time filtering if included in your craft design.
 
 }
 
@@ -671,12 +660,7 @@ function initializeCrafting() {
 
 // Purpose: Outline: choose a scripture and display its text and reference.
 function displayRandomScripture() {
-
-    // TODO: Create a scripture collection with text and reference fields, then choose an entry with getRandomItem().
-
-    // TODO: Select #scripture-result, guard against a missing element, and display the selected text.
-
-    // TODO: Display the scripture reference
+    const result=document.querySelector("#scripture-result");
 
 }
 
