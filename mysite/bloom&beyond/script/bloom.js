@@ -136,7 +136,7 @@ return `
 
 // Purpose: Filter featured activities and place their cards into the homepage grid.
 
-function displayActivities() {
+function displayActivities(activities) {
     const results = document.querySelector(
         "#search-results"
     );
