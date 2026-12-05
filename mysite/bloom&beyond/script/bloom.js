@@ -25,6 +25,50 @@ const dailyBlooms =[
     "Joy comes to those who serve."
 
 ];
+const scriptures =[
+     {
+        text: "Be still, and know that I am God.",
+        reference: "Psalm 46:10"
+    },
+    {
+        text: "I can do all things through Christ which strengtheneth me.",
+        reference: "Philippians 4:13"
+    },
+    {
+        text: "Men are, that they might have joy.",
+        reference: "2 Nephi 2:25"
+    },
+    {
+        text: "When ye are in the service of your fellow beings ye are only in the service of your God.",
+        reference: "Mosiah 2:17"
+    },
+    {
+        text: "Counsel with the Lord in all thy doings, and he will direct thee for good.",
+        reference: "Alma 37:37"
+    }
+];
+// Stores questions for personal spiritual reflection.
+const reflectionPrompts = [
+    "Where have you seen God's hand in your life this week?",
+    "What blessings are you especially grateful for today?",
+    "How can you serve someone this week?",
+    "What scripture has brought you comfort recently?",
+    "What is one way you can strengthen your faith today?",
+    "How can you show more kindness and patience?"
+];
+// Stores questions that encourage meaningful family conversations.
+const conversationStarters = [
+    "What was your favorite moment today?",
+    "What is something new you would like to learn?",
+    "What is your favorite family memory?",
+    "What made you laugh this week?",
+    "What adventure would you like our family to try?",
+    "What is something you appreciate about someone here?",
+    "What family tradition would you like to start?",
+    "What is one thing we could do to help someone?"
+];
+
+
 
 
 
@@ -48,6 +92,7 @@ const allActivities =[
 let favoriteActivities=[];
 let completedActivities=[];
 let gardenView="saved";
+let selectedCategory="";
 
 
 // ==================================================
@@ -55,11 +100,9 @@ let gardenView="saved";
 // Purpose: Select HTML elements so JavaScript can read or update them.
 // ==================================================
 
-// Elements are selected inside the functions that use them; shared pages may have different controls.
 
 
-
-// ==================================================
+==================================================
 // 7. DETECT THE CURRENT PAGE
 // Purpose: Identify which page is open so the correct activities can be used.
 // ==================================================
