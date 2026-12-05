@@ -782,9 +782,16 @@ function setupEventListeners() {
     }
     document.addEventListener("click", event => {
         const favorite = event.target.closest("[data-favorite]");
+
         const complete = event.target.closest("[data-complete]");
+        const category =event.target.closet("[data-category]");
+
         if (favorite) toggleFavorite(Number(favorite.dataset.favorite));
+
         if (complete) toggleCompleted(Number(complete.dataset.complete));
+        if (category){
+            selectCategory(category.dataset.category);
+        }
     });
     document.querySelector("#saved-tab")?.addEventListener("click", () => {
         gardenView = "saved";
