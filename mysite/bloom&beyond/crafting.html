@@ -52,28 +52,20 @@
 
    
     <main>
-
-        <!-- SECTION 1: TODO: Add the Handmade Happiness hero content. -->
         <section id="crafting-intro" class="page-intro">
-
-            <!-- TODO: Add .page-intro to this section. Inside it, build .hero-image and .hero-content containers.
-                 Use images/crafting-handmade.jpg, the heading Handmade Happiness, and your own welcome text.
-                 Add a labeled .btn link pointing to #crafting-projects. Keep image and text inside this section. -->
             <div class="hero-image">
                 <img src="images/crafting-handmade.jpg"
                 alt="crafting-icon">
             </div>
 
-        </section>
-
-
         <div class="hero-content">
             <h1>Handmade Happiness</h1>
             <p>Discover the joy of creating, find a new hobby, or bring your imagination to life!</p>
         </div>
-        <a href="crafting-projects" class="btn">
+        <a href="#crafting-projects" class="btn">
             Explore Crafting Projects
         </a>
+        </section>
         <div id="search-results" aria-live="polite"></div>
 
 
@@ -87,7 +79,6 @@
                 <img src="images/pattle.svg" alt="">
                 <span>Painting</span>
             </button>
-        </div>
         <button type="button"
                         class="category-card"
                         data-category="Paper Crafts"
@@ -154,6 +145,7 @@
                             <option value="Yarn">Yarn</option>
 
                         </select>
+               </div>
                 <div class="filter-group">
                     <label for="difficulty">Difficulty</label>
                      <select id="difficulty" name="difficulty">
@@ -207,7 +199,6 @@
                     </div>
             
 
-               </div>
             <div class="filter-buttons">
                 <button type="submit">Find Projects</button>
                 <button type="reset">Reset</button>
@@ -219,25 +210,25 @@
 
         <section id="surprise">
             <img src="images/sparkles.svg"
-            class="generator-icn"
+            class="generator-icon"
             alt=""
             loading="lazy">
             <h2>Not sure what to make?</h2>
-            <div id="suprise-result" aria-live="polite"></div>
-            <button type="button" id="suprise-button">
+            <div id="surprise-result" aria-live="polite"></div>
+            <button type="button" id="surprise-button">
                 Pick a Project
             </button>
         </section>
 
 
         <section id="crafting-projects">
-            <h2> Reccomended Crafting Projects</h2>
+            <h2> Recommended Crafting Projects</h2>
             <p id="results-count"
             class="results-count"
             aria-live="polite">
         </p>
 
-            <div id="crafting-grid" id="crafting-grid"
+            <div id="crafting-grid"
             class="activity-grid"
             aria-live="polite">         
 
@@ -250,7 +241,7 @@
     </main>
 
 
-    <!-- ========== FOOTER ========== -->
+    <
     <footer>
 
     <p>Bloom &amp; Beyond | Find Joy &bull;

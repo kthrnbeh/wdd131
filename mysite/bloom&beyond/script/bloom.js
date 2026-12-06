@@ -241,6 +241,7 @@ function filterActivities(activities, filters) {
             activity.difficulty === filters.difficulty) &&
 
         (!filters.season ||
+            activity.season === "Year Round" ||
             activity.season === filters.season) &&
 
         (!filters.topic ||
@@ -607,7 +608,8 @@ function createActivityCard(activity, inGarden = false) {
                 ${inGarden ? `
                     <button type="button"
                         class="complete-button"
-                        data-complete="${activity.id}">
+                        data-complete="${activity.id}"
+                        aria-pressed="${completed}">
 
                         ${completed ? "Mark Incomplete" : "Complete"}
 

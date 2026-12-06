@@ -45,6 +45,8 @@ export const gardenActivities = [
 export const faithActivities = [
      {
     id:11,
+    topic: "Gratitude",
+    ageGroup: "All Ages",
     title: "Gratitude Journal",
     mood: "Reflective",
     category: "Faith",
@@ -56,6 +58,8 @@ export const faithActivities = [
     },
     {
     id:12,
+    topic: "Gratitude",
+    ageGroup: "All Ages",
     title: "Gratitude Journal",
     mood: "Reflective",
     category: "Faith",
@@ -67,10 +71,10 @@ export const faithActivities = [
     },
      {
         id: 13,
+        topic: "Service",
         title: "Acts of service",
         mood: "Relaxed",
         category: "Faith",
-        type: "Outdoor Fun",
         description: "Service one another",
         time: 30,
         ageGroup: "All Ages",
@@ -82,6 +86,8 @@ export const faithActivities = [
     },
     {
         id: 14,
+        topic: "Scripture Study",
+        ageGroup: "All Ages",
         title: "Scripture Study",
         category: "Faith",
         mood: "Reflective",
@@ -97,6 +103,10 @@ export const faithActivities = [
 export const craftingActivities = [
 {
     id:3,
+    topic: "Paper Crafts",
+    materials: ["Paper"],
+    difficulty: "Beginner",
+    season: "Year Round",
     title: "Paper Flowers",
     mood: "Creative",
     category: "Crafting",
@@ -108,6 +118,10 @@ export const craftingActivities = [
     },
     {
         id: 15,
+        topic: "Painting",
+        materials: ["Paper", "Paint"],
+        difficulty: "Beginner",
+        season: "Year Round",
         title: "Watercolor Art",
         category: "Crafting",
         mood: "Creative",
@@ -119,6 +133,10 @@ export const craftingActivities = [
     },
     {
         id: 16,
+        topic: "Handmade Gifts",
+        materials: ["Fabric", "Thread"],
+        difficulty: "Intermediate",
+        season: "Year Round",
         title: "Floral Embroidery",
         category: "Crafting",
         mood: "Creative",

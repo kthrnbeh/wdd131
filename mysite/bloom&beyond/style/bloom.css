@@ -605,8 +605,8 @@ margin-top: auto;
     background-color: var(--accent1);
     color: var(--accent3);
 }
-.garden-tabs button [aria-pressed ="true"] {
-    outline:3px solid (var(--accent3));
+.garden-tabs button[aria-pressed="true"] {
+    outline: 3px solid var(--accent3);
     outline-offset: 2px;
 
 }
@@ -859,4 +859,10 @@ footer a:hover {
         display: none;
         margin-left:auto;
     }
+}
+
+.generator-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
 }
