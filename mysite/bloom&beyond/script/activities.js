@@ -113,7 +113,7 @@ export const craftingActivities = [
     description:" Create beautiful decorations",
     time: 30,
     image: "images/paper-flowers.jpg",
-    url: "https://www.thecraftaholicwitch.com/paper-flowers/?utm_source=bloomandbeyond",
+    url: "https://www.redtedart.com/paper-crafts/",
     featured: true
     },
     {
@@ -128,7 +128,7 @@ export const craftingActivities = [
         description: "",
         time: 30,
         image: "images/watercolorart-crafing.jpg",
-        url: "",
+        url: "https://www.craftpassion.com/arts-crafts-tutorials/painting-crafts/",
         featured: false
     },
     {
@@ -143,7 +143,7 @@ export const craftingActivities = [
         description: "",
         time: 30,
         image: "images/flowerembrodiery-crafing.jpg",
-        url: "",
+        url: "https://diyjoy.com/crafts-craft-projects/",
         featured: false
     }
 ];
