@@ -24,7 +24,7 @@ export const gardenActivities = [
         mood: "Creative",
         time: 20,
         image: "images/garden-wildflowers.jpg",
-        url: "",
+        url: url: "https://www.kew.org/read-and-watch/how-to-press-flowers",
         featured: false
     },
     {
@@ -35,7 +35,7 @@ export const gardenActivities = [
         mood: "Relaxed",
         time: 60,
         image: "images/butterfly-garden.jpg",
-        url: "",
+    url: "https://nwf.org/Native-Plant-Habitats/Resources/Tips-Tools-and-Videos/Attracting-Butterflies",
         featured: false
     }
 ];
@@ -56,19 +56,6 @@ export const faithActivities = [
     url: "https://ggia.berkeley.edu/practice/gratitude_journal?utm_source=bloomandbeyond",
     featured: true
     },
-    {
-    id:12,
-    topic: "Gratitude",
-    ageGroup: "All Ages",
-    title: "Gratitude Journal",
-    mood: "Reflective",
-    category: "Faith",
-     description:"Reflect on things you're grateful for.",
-    time: 30,
-    image: "images/gratitude-journal-faith.jpg",
-    url: "https://ggia.berkeley.edu/practice/gratitude_journal?utm_source=bloomandbeyond",
-    featured: true
-    },
      {
         id: 13,
         topic: "Service",
@@ -81,7 +68,7 @@ export const faithActivities = [
         budget: "Free",
         setting: "Outdoor",
         image: "images/actsofservice-faith.jpg",
-        url: "",
+        url: "https://www.justserve.org/",
         featured: false
     },
     {
@@ -94,7 +81,7 @@ export const faithActivities = [
         description: "",
         time: 30,
         image: "images/scripturestudy-faith.jpg",
-        url: "",
+        url: "https://www.churchofjesuschrist.org/study/scriptures?lang=eng",
         featured: false
     }
 ];
@@ -182,7 +169,7 @@ export const familyActivities = [
         budget: "Low Cost",
         setting: "Indoor",
         image: "images/baketogether-fam.jpg",
-        url: "",
+        url: "https://www.kingarthurbaking.com/videos/baking-with-kids",
         featured: false
     },
 
@@ -199,7 +186,7 @@ export const familyActivities = [
         budget: "Free",
         setting: "Outdoor",
         image: "images/naturewalk-fam.jpg",
-        url: "",
+        url: "https://www.woodlandtrust.org.uk/blog/nature-scavenger-hunts",
         featured: false
     },
     {
@@ -214,7 +201,7 @@ export const familyActivities = [
         budget: "Free",
         setting: "Outdoor",
         image: "images/actsofservice-faith.jpg",
-        url: "",
+        url: "https://www.justserve.org/",
         featured: false
     }
 
