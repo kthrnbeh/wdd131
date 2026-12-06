@@ -74,83 +74,104 @@
         <a href="crafting-projects" class="btn">
             Explore Crafting Projects
         </a>
-        <div id="search-results"></div>
+        <div id="search-results" aria-live="polite"></div>
 
 
         <!-- SECTION 2: Add craft categories using the existing SVG icons. -->
         <section id="crafting-categories">
 
             <div class="category-grid">
-                <!-- TODO: Add a heading such as Discover Your Creativity, then type="button" category controls.
-                     Suggested labels: Painting, Paper Crafts, Seasonal Crafts, Handmade Gifts.
-                     Each needs data-category and aria-pressed="false". Its data-category must exactly match activity.topic.
-                     First assign a topic to each craft in activities.js; add suitable activities for categories with no matches.
-                     Reuse .category-card. Use existing icons only where they fit; icons are optional. -->
+                <button type="button" class="category-card"
+                data-category="Painting"
+                aria-pressed="false">
+                <img src="images/pattle.svg" alt="">
+                <span>Painting</span>
+            </button>
+        </div>
+        <button type="button"
+                        class="category-card"
+                        data-category="Paper Crafts"
+                        aria-pressed="false">
+
+                    <!-- Displays the scissors icon. -->
+                    <img src="images/scissors.svg" alt="">
+
+                    <span>Paper Crafts</span>
+
+                </button>
+
+
+                <!-- Filters projects with the Seasonal Crafts topic. -->
+                <button type="button"
+                        class="category-card"
+                        data-category="Seasonal Crafts"
+                        aria-pressed="false">
+
+                    <!-- Displays the flower icon. -->
+                    <img src="images/flower.svg" alt="">
+
+                    <span>Seasonal Crafts</span>
+
+                </button>
+
+
+                <!-- Filters projects with the Handmade Gifts topic. -->
+                <button type="button"
+                        class="category-card"
+                        data-category="Handmade Gifts"
+                        aria-pressed="false">
+
+                    <!-- Displays the gift icon. -->
+                    <img src="images/gift.svg" alt="">
+
+                    <span>Handmade Gifts</span>
+
+                </button>
 
             </div>
 
         </section>
 
 
-        <!-- SECTION 3: Add materials, difficulty, season, and time filter controls. -->
+       
         <section id="filters">
 
             <form id="filter-form">
-                <!-- TODO: Add a panel heading, then labeled dropdowns in .filter-group containers.
-                     IDs supported by JavaScript: materials, difficulty, season, time, and optional sort.
-                     Give every filter an empty first option. Match option values exactly to the data.
-                     In activities.js, add materials, difficulty, and season to each craft before testing these filters.
-                     time means maximum minutes. Optional sort values: name and time; empty means original order.
-                     Add a .filter-buttons container with a submit button (Find Projects) and a reset button.
-                     Existing JavaScript reads these fields and displays results in #crafting-grid. -->
+               
 
             </form>
 
         </section>
 
 
-        <!-- SECTION 4: Add the What Can I Make? random craft generator. -->
         <section id="surprise">
 
-            <!-- TODO: Add What Can I Make?, a short invitation, and a type="button" control with id="surprise-button".
-                 Keep #surprise-result below the button; consider aria-live="polite" on the output.
-                 The shared generator already picks a craft matching the selected filters and category.
-                 Later, give this panel a rose background using CSS scoped to this page. -->
-
-            <div id="surprise-result">
-
-                <!-- JavaScript will display a random craft. -->
-
+            
             </div>
 
         </section>
 
 
-        <!-- SECTION 5: Display recommended craft projects and an empty-results message. -->
         <section id="crafting-projects">
 
             <div id="crafting-grid">
-                <!-- TODO: Add a section heading such as Recommended Craft Projects before this grid.
-                     Consider adding .activity-grid and aria-live="polite" to the grid.
-                     Optional: add a paragraph with id="results-count" outside the grid.
-                     Leave the grid empty; JavaScript supplies the cards, Save buttons, and empty-state message. -->
+             
 
             </div>
 
             <div id="empty-results">
 
-                <!-- displayActivities() already writes an empty-results message into the activity grid. Only use this separate container if you decide it is needed. -->
+                
 
             </div>
 
         </section>
 
 
-        <!-- SECTION 6: Optional creative inspiration content. -->
+        <
         <section id="inspiration">
 
-            <!-- Optional: add your own short creative tip after the core page works.
-                 This section is not needed to match the screenshot; you may remove the empty section if you skip it. -->
+          
 
         </section>
 
