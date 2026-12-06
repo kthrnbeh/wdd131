@@ -77,8 +77,8 @@
         <div id="search-results" aria-live="polite"></div>
 
 
-        <!-- SECTION 2: Add craft categories using the existing SVG icons. -->
-        <section id="crafting-categories">
+       
+         <section id="crafting-categories">
 
             <div class="category-grid">
                 <button type="button" class="category-card"
@@ -131,24 +131,102 @@
             </div>
 
         </section>
-
-
-       
         <section id="filters">
+            <h2>Find your Next Project</h2>
+            <p>Choose the supplies, skill level, and time that works best for you.</p>
 
             <form id="filter-form">
-               
+               <div class="filter-group">
+                <label for="materials">Materials</label>
+                <select id="materials" name="materials">
 
+                            <!-- Empty value means any material is allowed. -->
+                            <option value="">Any materials</option>
+
+                            <option value="Paper">Paper</option>
+
+                            <option value="Paint">Paint</option>
+
+                            <option value="Fabric">Fabric</option>
+
+                            <option value="Thread">Thread</option>
+
+                            <option value="Yarn">Yarn</option>
+
+                        </select>
+                <div class="filter-group">
+                    <label for="difficulty">Difficulty</label>
+                     <select id="difficulty" name="difficulty">
+
+                            <option value="">Any difficulty</option>
+
+                            <option value="Beginner">Beginner</option>
+
+                            <option value="Intermediate">Intermediate</option>
+
+                            <option value="Advanced">Advanced</option>
+
+                        </select>
+                </div>
+                <div class="filter-group">
+                    <label for="season">Season</label>
+
+                        <!-- Matches the season property in activities.js. -->
+                        <select id="season" name="season">
+
+                            <option value="">Any season</option>
+
+                            <option value="Spring">Spring</option>
+
+                            <option value="Summer">Summer</option>
+
+                            <option value="Fall">Fall</option>
+
+                            <option value="Winter">Winter</option>
+
+                            <option value="Year Round">Year Round</option>
+                        </select>
+                </div>
+                 <div class="filter-group">
+
+                        <label for="time">Available Time</label>
+                        <select id="time" name="time">
+
+                            <option value="">Any time</option>
+
+                            <option value="15">15 minutes</option>
+
+                            <option value="30">30 minutes</option>
+
+                            <option value="60">1 hour</option>
+
+                            <option value="120">2 hours</option>
+
+                        </select>
+
+                    </div>
+            
+
+               </div>
+            <div class="filter-buttons">
+                <button type="submit">Find Projects</button>
+                <button type="reset">Reset</button>
+            </div>
             </form>
 
         </section>
 
 
         <section id="surprise">
-
-            
-            </div>
-
+            <img src="images/sparkles.svg"
+            class="generator-icn"
+            alt=""
+            loading="lazy">
+            <h2>Not sure what to make?</h2>
+            <div id="suprise-result" aria-live="polite"></div>
+            <button type="button" id="suprise-button">
+                Pick a Project
+            </button>
         </section>
 
 

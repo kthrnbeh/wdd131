@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Bloom &amp; Beyond</title>
+    <meta name="description" content="Find scripture inspiration, reflection questions, and meaningful faith activities.">
+    <title>Bloom &amp; Beyond - Faith</title>
 
     <link rel="stylesheet" href="style/bloom.css">
     <script src="script/bloom.js" type="module"></script>
@@ -25,9 +26,6 @@
             <p>Discover how you flourish</p>
 
         </div>
-
-
-
 
         <nav id="site-navigation" class="site-navigation">
             <a href="index.html">Home</a>
@@ -49,156 +47,112 @@
 
     </header>
 
-
-    <!-- Faith learning outline: Parent containers are provided below.
-         Fill them with your own headings, images, labels, fields, links, and buttons.
-         The shared header and footer remain complete. -->
-
-    <!-- ========== MAIN CONTENT ========== -->
     <main>
-
-        <!-- ==========================================
-             1. FAITH INTRODUCTION
-             Purpose: Welcome visitors to Rooted in Faith.
-             ========================================== -->
         <section id="faith-intro" class="page-intro">
-
             <div class="hero-image">
-                <!-- TODO: Add your image using images/faith-hero.jpg and descriptive alt text. -->
+                <img src="images/faith-hero.jpg" alt="A peaceful setting for scripture study and reflection">
             </div>
-
             <div class="hero-content">
-                <!-- TODO: Add the Rooted in Faith heading, your welcome paragraph,
-                     and an Explore Your Faith link pointing to #faith-activities with class="btn". -->
+                <h1>Rooted in Faith</h1>
+                <p>Strengthen your faith, find moments of peace, and draw closer to God through meaningful daily experiences.</p>
+                <a href="#faith-activities" class="btn">Explore Your Faith</a>
             </div>
-
         </section>
 
-        <!-- ==========================================
-             2. SEARCH RESULTS
-             Purpose: Hold the results created by JavaScript.
-             ========================================== -->
-        <div id="search-results" aria-live="polite">
-            <!-- Leave empty. JavaScript adds the search heading and activity cards. -->
-        </div>
+        <div id="search-results" aria-live="polite"></div>
 
-        <!-- ==========================================
-             3. SCRIPTURE AND REFLECTION
-             Purpose: Group the two inspiration panels.
-             ========================================== -->
         <div class="faith-panels">
-            <!-- TODO in CSS: Stack these panels on phones and place them side by side on wider screens. -->
-
             <section id="scripture-inspiration">
-                <!-- TODO: Add a Daily Scripture heading and an optional decorative icon.
-                     Plan a pale gold panel with a white output box. -->
-
-                <div id="scripture-result" aria-live="polite">
-                    <!-- Leave empty. JavaScript adds both the scripture and its reference. -->
-                </div>
-
-                <!-- TODO: Add a New Scripture button with type="button" and id="scripture-button". -->
+                <h2>Daily Scripture</h2>
+                <div id="scripture-result" aria-live="polite"></div>
+                <button type="button" id="scripture-button">New Scripture</button>
             </section>
 
             <section id="reflection">
-                <!-- TODO: Add a Personal Reflection heading and an optional decorative icon.
-                     Plan a pale rose panel with a white output box. -->
-
-                <div id="reflection-result" aria-live="polite">
-                    <!-- Leave empty. JavaScript adds a reflection question. -->
-                </div>
-
-                <!-- TODO: Add a New Reflection button with type="button" and id="reflection-button". -->
+                <h2>Personal Reflection</h2>
+                <div id="reflection-result" aria-live="polite"></div>
+                <button type="button" id="reflection-button">New Reflection</button>
             </section>
-
         </div>
 
-        <!-- ==========================================
-             4. FAITH CATEGORIES
-             Purpose: Let visitors choose an activity topic.
-             ========================================== -->
         <section id="faith-categories">
-            <!-- TODO: Add the heading Explore Your Faith. -->
-
+            <h2>Explore Your Faith</h2>
             <div class="category-grid">
-                <!-- TODO: Add category buttons for Scripture Study, Prayer, Family Lessons, and Service.
-                     Each needs type="button", class="category-card", data-category, and aria-pressed="false".
-                     Match data-category exactly to the activity.topic values you add in activities.js.
-                     Add your own button text and optional icons; make sure each topic has matching activities. -->
+                <button type="button" class="category-card" data-category="Scripture Study" aria-pressed="false">Scripture Study</button>
+                <button type="button" class="category-card" data-category="Prayer" aria-pressed="false">Prayer</button>
+                <button type="button" class="category-card" data-category="Family Lessons" aria-pressed="false">Family Lessons</button>
+                <button type="button" class="category-card" data-category="Service" aria-pressed="false">Service</button>
             </div>
-
         </section>
 
-        <!-- ==========================================
-             5. STUDY FILTERS
-             Purpose: Help visitors find suitable activities.
-             ========================================== -->
         <section id="filters">
-            <!-- TODO: Add the heading Find Spiritual Inspiration. -->
-
+            <h2>Find Spiritual Inspiration</h2>
             <form id="filter-form">
-
                 <div class="filter-group">
-                    <!-- TODO: Add a Gospel Topic label and a select with id="topic" and name="topic".
-                         Use an empty first option for any topic; match other values to activity.topic. -->
+                    <label for="topic">Gospel Topic</label>
+                    <select id="topic" name="topic">
+                        <option value="">Any topic</option>
+                        <option value="Scripture Study">Scripture Study</option>
+                        <option value="Prayer">Prayer</option>
+                        <option value="Family Lessons">Family Lessons</option>
+                        <option value="Service">Service</option>
+                    </select>
                 </div>
 
                 <div class="filter-group">
-                    <!-- TODO: Add a Study Time label and a select with id="time" and name="time".
-                         Use an empty first option, then minute values such as 15, 30, and 60.
-                         JavaScript treats the chosen number as the maximum available minutes. -->
+                    <label for="time">Study Time</label>
+                    <select id="time" name="time">
+                        <option value="">Any time</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                    </select>
                 </div>
 
                 <div class="filter-group">
-                    <!-- TODO: Add an Age Group label and a select with id="age-group" and name="ageGroup".
-                         Use an empty first option; match other values to activity.ageGroup.
-                         Activities marked All Ages also match specific age choices. -->
+                    <label for="age-group">Age Group</label>
+                    <select id="age-group" name="ageGroup">
+                        <option value="">Any age group</option>
+                        <option value="Children">Children</option>
+                        <option value="Teens">Teens</option>
+                        <option value="Adults">Adults</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort">Sort Activities</label>
+                    <select id="sort" name="sort">
+                        <option value="">Default order</option>
+                        <option value="name">Alphabetical</option>
+                        <option value="time">Shortest time</option>
+                    </select>
                 </div>
 
                 <div class="filter-buttons">
-                    <!-- TODO: Add a Find Activities button with type="submit" and a Reset button with type="reset". -->
+                    <button type="submit">Find Activities</button>
+                    <button type="reset">Reset</button>
                 </div>
-
             </form>
-
-            <!-- TODO in activities.js: Add matching topic and ageGroup properties to each faith activity.
-                 Category buttons and the topic dropdown both apply; conflicting choices give no matches. -->
         </section>
 
-        <!-- ==========================================
-             6. FAITH ACTIVITIES
-             Purpose: Hold the activity cards created by JavaScript.
-             ========================================== -->
         <section id="faith-activities">
-            <!-- TODO: Add the heading Grow in Faith.
-                 Optional: Add a paragraph with id="results-count", class="results-count", and aria-live="polite". -->
-
-            <div id="faith-grid" class="activity-grid" aria-live="polite">
-                <!-- Leave empty. JavaScript supplies activity cards, Save buttons, and the no-results message. -->
-            </div>
-
+            <h2>Grow in Faith</h2>
+            <p>Find meaningful ways to learn, reflect, and serve.</p>
+            <p id="results-count" class="results-count" aria-live="polite"></p>
+            <div id="faith-grid" class="activity-grid" aria-live="polite"></div>
         </section>
 
-        <!-- ==========================================
-             7. SPIRITUAL RESOURCES
-             Purpose: Help visitors find further study resources.
-             ========================================== -->
         <section id="resources">
-            <!-- TODO: Add the heading Spiritual Resources. Plan a pale gold panel. -->
-
+            <h2>Spiritual Resources</h2>
             <div class="resource-grid">
-                <!-- TODO: Add your own verified links for Scriptures, Come, Follow Me,
-                     Gospel Library, and General Conference. Give each link clear text.
-                     Optional icons belong inside the links. No JavaScript is needed.
-                     TODO in CSS: Use one column on phones and two on wider screens, with white link backgrounds. -->
+                <a>Scriptures</a>
+                <a>Come, Follow Me</a>
+                <a>Gospel Library</a>
+                <a>General Conference</a>
             </div>
-
         </section>
-
     </main>
 
-
-    <!-- ========== FOOTER ========== -->
     <footer>
 
     <p>Bloom &amp; Beyond | Find Joy &bull;
@@ -206,8 +160,6 @@
         Connect as a Family</p>
 
 </footer>
-
-
 
 </body>
 </html>
