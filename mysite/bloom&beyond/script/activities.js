@@ -24,7 +24,7 @@ export const gardenActivities = [
         mood: "Creative",
         time: 20,
         image: "images/garden-wildflowers.jpg",
-        url: url: "https://www.kew.org/read-and-watch/how-to-press-flowers",
+        url: "https://www.kew.org/read-and-watch/how-to-press-flowers",
         featured: false
     },
     {
